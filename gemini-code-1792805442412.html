@@ -3,44 +3,52 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#080b09">
+<meta name="theme-color" content="#070708">
 <meta name="description" content="Martín Silva — Diseño Industrial. Portfolio personal.">
 <title>Martín Silva — Diseño Industrial</title>
 <style>
 :root {
-  --bg: #080b09;
-  --bg2: #0c120e;
-  --text: #eeefe9;
-  --muted: #8d958c;
-  --line: rgba(220, 235, 219, 0.08);
-  --glass-bg: rgba(18, 28, 21, 0.28);
-  --glass-bg-hover: rgba(24, 38, 28, 0.42);
-  --glass-border: rgba(220, 235, 219, 0.1);
-  --glass-border-hover: rgba(220, 235, 219, 0.22);
-  --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
-  --accent-green: #7c927d;
-  --accent-light: #839a84;
-  --seg-empty: rgba(220, 235, 219, 0.1);
-  --seg-glow: rgba(131, 154, 132, 0.6);
+  --bg: #070708;
+  --bg2: #0f1012;
+  --text: #f4f5f7;
+  --muted: #8b8f96;
+  --line: rgba(255, 255, 255, 0.09);
+  --glass-bg: rgba(20, 21, 25, 0.42);
+  --glass-bg-hover: rgba(30, 32, 38, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.14);
+  --glass-border-hover: rgba(255, 255, 255, 0.34);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.24), inset 0 -1px 0 rgba(255, 255, 255, 0.04);
+  --glass-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  --chrome-accent: #d4d8df;
+  --chrome-bright: #ffffff;
+  --chrome-grad: linear-gradient(135deg, #ffffff 0%, #c4c9d1 26%, #595e68 50%, #eef1f5 76%, #8c919b 100%);
+  --chrome-bar: linear-gradient(90deg, #7f848e 0%, #ffffff 50%, #b5bac4 100%);
+  --seg-empty: rgba(255, 255, 255, 0.09);
+  --seg-glow: rgba(255, 255, 255, 0.55);
+  --header-bg: rgba(7, 7, 8, 0.72);
   --sans: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --trans-base: background-color 1.8s cubic-bezier(0.16, 1, 0.3, 1), color 1.8s cubic-bezier(0.16, 1, 0.3, 1), border-color 1.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --trans-base: background-color 1.4s cubic-bezier(0.16, 1, 0.3, 1), color 1.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 1.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-theme="light"] {
-  --bg: #f6f7f4;
-  --bg2: #eaece7;
-  --text: #111813;
-  --muted: #646e63;
-  --line: rgba(30, 45, 33, 0.1);
-  --glass-bg: rgba(255, 255, 255, 0.42);
-  --glass-bg-hover: rgba(255, 255, 255, 0.65);
-  --glass-border: rgba(50, 75, 55, 0.12);
-  --glass-border-hover: rgba(50, 75, 55, 0.25);
-  --glass-shadow: 0 12px 30px rgba(20, 35, 24, 0.05);
-  --accent-green: #2a402d;
-  --accent-light: #3e5a42;
-  --seg-empty: rgba(50, 75, 55, 0.12);
-  --seg-glow: rgba(62, 90, 66, 0.6);
+  --bg: #f1f2f4;
+  --bg2: #e4e6ea;
+  --text: #0c0d0f;
+  --muted: #5d626b;
+  --line: rgba(12, 13, 15, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.52);
+  --glass-bg-hover: rgba(255, 255, 255, 0.78);
+  --glass-border: rgba(12, 13, 15, 0.12);
+  --glass-border-hover: rgba(12, 13, 15, 0.28);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(12, 13, 15, 0.05);
+  --glass-shadow: 0 16px 36px rgba(15, 18, 24, 0.07);
+  --chrome-accent: #2c3038;
+  --chrome-bright: #0c0d0f;
+  --chrome-grad: linear-gradient(135deg, #0c0d0f 0%, #5b606b 28%, #9ca2ad 50%, #1c1f24 76%, #6e7480 100%);
+  --chrome-bar: linear-gradient(90deg, #1a1c20 0%, #7d838e 50%, #2a2d34 100%);
+  --seg-empty: rgba(12, 13, 15, 0.11);
+  --seg-glow: rgba(12, 13, 15, 0.38);
+  --header-bg: rgba(241, 242, 244, 0.78);
 }
 
 *{box-sizing:border-box}
@@ -61,38 +69,26 @@ body{
 a{color:inherit;text-decoration:none}
 .wrap{width:min(1380px,calc(100% - 48px));margin:auto;position:relative;z-index:2}
 
-/* CANVAS DE LA MEDUSA (Pantalla completa, fijo) */
-#jellyfishCanvas {
+/* CANVAS ESCULTURA MORFOLÓGICA CROMADA (Fondo fijo) */
+#chromeSculptureCanvas {
   position: fixed;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100vw;
   height: 100vh;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* CANVAS DE LAS ALGAS (Anclado al fondo del documento) */
-#algaeCanvas {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 650px;
   pointer-events: none;
   z-index: 0;
 }
 
-/* FLASH OVERLAY (CAMBIO DE TEMA) */
+/* FLASH OVERLAY ESPECULAR (CAMBIO DE TEMA) */
 .flash-wave-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
-  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.9) 0%, rgba(200, 220, 205, 0.5) 40%, transparent 80%);
+  background: radial-gradient(circle at center, rgba(255, 255, 255, 0.95) 0%, rgba(210, 214, 222, 0.45) 42%, transparent 78%);
   mix-blend-mode: overlay;
-  transition: opacity 2s cubic-bezier(0.1, 0.8, 0.2, 1), transform 2s cubic-bezier(0.1, 0.8, 0.2, 1);
+  transition: opacity 1.6s cubic-bezier(0.1, 0.8, 0.2, 1), transform 1.6s cubic-bezier(0.1, 0.8, 0.2, 1);
   transform: scale(0.5);
 }
 .flash-wave-overlay.triggering {
@@ -100,7 +96,7 @@ a{color:inherit;text-decoration:none}
   transform: scale(2.8);
 }
 
-/* OVERLAY DE PANTALLA COMPLETA - TRANSICIÓN ENTRE PÁGINAS */
+/* OVERLAY DE PANTALLA COMPLETA - TRANSICIÓN LIQUID GLASS ENTRE PÁGINAS */
 #glassTransitionOverlay {
   position: fixed;
   top: 50%;
@@ -112,12 +108,12 @@ a{color:inherit;text-decoration:none}
   border-radius: 50%;
   transform: translate(-50%, -50%) scale(0);
   opacity: 0;
-  background: rgba(220, 235, 219, 0.08);
-  backdrop-filter: blur(40px) saturate(160%);
-  -webkit-backdrop-filter: blur(40px) saturate(160%);
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(44px) saturate(140%);
+  -webkit-backdrop-filter: blur(44px) saturate(140%);
   border: 1px solid var(--glass-border-hover);
-  box-shadow: 0 0 80px rgba(0,0,0,0.3);
-  transition: transform 0.8s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.8s cubic-bezier(0.7, 0, 0.2, 1), border-radius 0.8s cubic-bezier(0.7, 0, 0.2, 1);
+  box-shadow: 0 0 90px rgba(0, 0, 0, 0.45);
+  transition: transform 0.75s cubic-bezier(0.7, 0, 0.2, 1), opacity 0.75s cubic-bezier(0.7, 0, 0.2, 1), border-radius 0.75s cubic-bezier(0.7, 0, 0.2, 1);
 }
 
 #glassTransitionOverlay.active {
@@ -127,20 +123,28 @@ a{color:inherit;text-decoration:none}
   border-radius: 0%;
 }
 
-/* ACCENT LIQUID GLASS REFINADO */
+/* LIQUID GLASS CON REFLEJO ESPECULAR CROMADO */
 .liquid-glass {
   background: var(--glass-bg);
-  backdrop-filter: blur(14px) saturate(130%);
-  -webkit-backdrop-filter: blur(14px) saturate(130%);
+  backdrop-filter: blur(18px) saturate(135%);
+  -webkit-backdrop-filter: blur(18px) saturate(135%);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-shadow);
-  border-radius: 24px;
-  transition: var(--trans-base), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+  box-shadow: var(--glass-shadow), var(--glass-specular);
+  border-radius: 28px;
+  transition: var(--trans-base), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease, background 0.4s ease;
 }
 
 .liquid-glass:hover {
   background: var(--glass-bg-hover);
   border-color: var(--glass-border-hover);
+}
+
+/* ACENTO TIPOGRÁFICO CROMADO */
+.chrome-text {
+  background: var(--chrome-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 /* HEADER MINIMALISTA & DESPLEGABLE MÓVIL */
@@ -152,14 +156,10 @@ header {
   top: 0;
   z-index: 100;
   border-bottom: 1px solid var(--line);
-  background: rgba(8, 11, 9, 0.75);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: var(--header-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
   transition: var(--trans-base);
-}
-
-[data-theme="light"] header {
-  background: rgba(246, 247, 244, 0.8);
 }
 
 .header-container {
@@ -169,8 +169,20 @@ header {
   width: 100%;
 }
 
-.wordmark{font-size:15px;font-weight:650;letter-spacing:-.045em;min-height:44px;display:inline-flex;align-items:center;}
-.wordmark span{color:var(--accent-light)}
+.wordmark {
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.wordmark span {
+  background: var(--chrome-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
 
 .nav-actions {
   display: flex;
@@ -190,20 +202,24 @@ nav.desktop-nav a {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  transition: color 0.25s ease;
 }
 
 nav.desktop-nav a:hover, .text-link:hover { color: var(--text); }
 
-/* TOGGLE BOTÓN SUTIL */
+/* TOGGLE BOTÓN CROMADO */
 .theme-btn {
-  background: transparent;
-  border: 1px solid var(--line);
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
   color: var(--text);
   padding: 8px 16px;
   min-height: 44px;
-  border-radius: 22px;
+  border-radius: 999px;
   font-size: 11px;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
   display: inline-flex;
@@ -213,7 +229,7 @@ nav.desktop-nav a:hover, .text-link:hover { color: var(--text); }
 }
 .theme-btn:hover {
   border-color: var(--glass-border-hover);
-  background: rgba(220, 235, 219, 0.05);
+  background: var(--glass-bg-hover);
 }
 .theme-btn svg {
   width: 14px;
@@ -228,12 +244,12 @@ nav.desktop-nav a:hover, .text-link:hover { color: var(--text); }
 /* BOTÓN HAMBURGUESA */
 .menu-toggle {
   display: none;
-  background: transparent;
-  border: 1px solid var(--line);
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
   color: var(--text);
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 14px;
   align-items: center;
   justify-content: center;
   cursor: pointer;
@@ -242,7 +258,7 @@ nav.desktop-nav a:hover, .text-link:hover { color: var(--text); }
 }
 .menu-toggle:hover {
   border-color: var(--glass-border-hover);
-  background: rgba(220, 235, 219, 0.05);
+  background: var(--glass-bg-hover);
 }
 .menu-toggle svg {
   width: 20px;
@@ -261,13 +277,13 @@ nav.desktop-nav a:hover, .text-link:hover { color: var(--text); }
   top: 70px;
   left: 0;
   right: 0;
-  background: var(--bg);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
+  background: var(--header-bg);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
   border-bottom: 1px solid var(--line);
   padding: 24px 24px 32px;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   z-index: 99;
   transform: translateY(-10px);
   opacity: 0;
@@ -286,7 +302,7 @@ nav.desktop-nav a:hover, .text-link:hover { color: var(--text); }
   font-weight: 500;
   color: var(--muted);
   padding: 12px 16px;
-  border-radius: 12px;
+  border-radius: 14px;
   min-height: 48px;
   display: flex;
   align-items: center;
@@ -294,7 +310,7 @@ nav.desktop-nav a:hover, .text-link:hover { color: var(--text); }
 }
 
 .mobile-menu a:hover, .mobile-menu a:active {
-  background: rgba(220, 235, 219, 0.06);
+  background: var(--glass-bg-hover);
   color: var(--text);
 }
 
@@ -307,7 +323,12 @@ nav.desktop-nav a:hover, .text-link:hover { color: var(--text); }
   padding: 48px 0 32px;
   position: relative;
 }
-.eyebrow{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
 .hero-copy {
   display: block;
@@ -315,17 +336,46 @@ nav.desktop-nav a:hover, .text-link:hover { color: var(--text); }
   margin-top: 24px;
 }
 
-h1{font-size:clamp(48px, 12vw, 210px);line-height:.85;letter-spacing:-.085em;font-weight:500;margin:16px 0 24px;word-break:break-word;}
-h1 span{color:var(--accent-green)}
-.intro{font-size:clamp(15px, 1.6vw, 18px);color:var(--muted);max-width:380px;line-height:1.6;margin:0;}
-.hero-bottom{display:flex;align-items:center;justify-content:space-between;margin-top:40px;gap:20px}
-.scroll-note{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+h1 {
+  font-size: clamp(48px, 12vw, 210px);
+  line-height: 0.85;
+  letter-spacing: -0.085em;
+  font-weight: 500;
+  margin: 16px 0 24px;
+  word-break: break-word;
+}
+h1 span {
+  background: var(--chrome-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.intro {
+  font-size: clamp(15px, 1.6vw, 18px);
+  color: var(--muted);
+  max-width: 380px;
+  line-height: 1.6;
+  margin: 0;
+}
+.hero-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+  gap: 20px;
+}
+.scroll-note {
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
 
-.text-link{
-  font-size:13px;
-  border-bottom:1px solid var(--accent-light);
-  padding-bottom:4px;
-  transition:color .2s, border-color .2s;
+.text-link {
+  font-size: 13px;
+  border-bottom: 1px solid var(--glass-border-hover);
+  padding-bottom: 4px;
+  transition: color 0.2s, border-color 0.2s;
   cursor: pointer;
   background: transparent;
   border-top: none;
@@ -348,26 +398,22 @@ h1 span{color:var(--accent-green)}
   stroke-linejoin: round;
   transition: transform 0.25s ease;
 }
-.text-link:hover{color:var(--text); border-color: var(--text);}
-.text-link:hover svg {
-  transform: translate(2px, -2px);
-}
-.text-link.back-btn:hover svg {
-  transform: translateX(-3px);
-}
+.text-link:hover { color: var(--text); border-color: var(--text); }
+.text-link:hover svg { transform: translate(2px, -2px); }
+.text-link.back-btn:hover svg { transform: translateX(-3px); }
 
 /* HERO DASHBOARD */
 .hero-dashboard {
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 20px;
   margin-top: 48px;
   width: 100%;
 }
 
 .hero-academic {
-  padding: 24px 32px;
-  border-radius: 20px;
+  padding: 26px 32px;
+  border-radius: 26px;
 }
 
 .academic-grid {
@@ -387,7 +433,7 @@ h1 span{color:var(--accent-green)}
   display: flex;
   justify-content: space-between;
   font-size: 12px;
-  margin-bottom: 8px;
+  margin-bottom: 10px;
   color: var(--muted);
   letter-spacing: -0.01em;
 }
@@ -403,23 +449,23 @@ h1 span{color:var(--accent-green)}
 .progress-segment {
   flex: 1;
   background: var(--seg-empty);
-  border-radius: 3px;
+  border-radius: 999px;
   transition: background 0.3s ease;
 }
 .progress-segment.filled {
-  background: var(--accent-light);
-  box-shadow: 0 0 10px rgba(131, 154, 132, 0.25);
+  background: var(--chrome-bar);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.22);
 }
 [data-theme="light"] .progress-segment.filled {
-  box-shadow: 0 0 10px rgba(62, 90, 66, 0.25);
+  box-shadow: 0 0 10px rgba(12, 13, 15, 0.18);
 }
 
 @keyframes pulse-level {
-  0%, 100% { background: var(--seg-empty); box-shadow: none; opacity: 0.5; }
-  50% { background: var(--accent-light); box-shadow: 0 0 12px var(--seg-glow); opacity: 1; }
+  0%, 100% { background: var(--seg-empty); box-shadow: none; opacity: 0.45; }
+  50% { background: var(--chrome-accent); box-shadow: 0 0 14px var(--seg-glow); opacity: 1; }
 }
 .progress-segment.blinking-level {
-  animation: pulse-level 2s infinite ease-in-out;
+  animation: pulse-level 2.2s infinite ease-in-out;
 }
 
 /* SKILLS EN HERO */
@@ -431,12 +477,12 @@ h1 span{color:var(--accent-green)}
 }
 
 .hero-skill-card {
-  padding: 10px 16px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
   gap: 12px;
-  border-radius: 16px;
-  transition: transform 0.3s ease, background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+  border-radius: 20px;
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
   cursor: default;
 }
 
@@ -448,12 +494,17 @@ h1 span{color:var(--accent-green)}
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: 8px;
-  background: rgba(220, 235, 219, 0.05);
-  border: 1px solid var(--line);
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
   color: var(--text);
+}
+
+[data-theme="light"] .hero-skill-icon {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.9), rgba(220, 224, 230, 0.5));
 }
 
 .hero-skill-icon svg {
@@ -463,7 +514,7 @@ h1 span{color:var(--accent-green)}
 }
 
 .hero-skill-info h3 {
-  margin: 0 0 2px;
+  margin: 0 0 3px;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: -0.01em;
@@ -479,26 +530,26 @@ h1 span{color:var(--accent-green)}
   width: 11px;
   height: 11px;
   fill: currentColor;
-  opacity: 0.25;
+  opacity: 0.22;
   transition: opacity 0.3s ease, color 0.3s ease;
 }
 
 .star-icon.filled {
   opacity: 1;
-  color: var(--accent-light);
+  color: var(--chrome-bright);
 }
 
 .star-icon.half {
-  opacity: 1; 
+  opacity: 1;
   color: var(--muted);
 }
 .star-icon.half .filled-half {
-  color: var(--accent-light);
+  color: var(--chrome-bright);
 }
 
 @keyframes twinkle {
   0% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.4; transform: scale(0.8); }
+  50% { opacity: 0.45; transform: scale(0.82); }
   100% { opacity: 1; transform: scale(1); }
 }
 
@@ -513,11 +564,28 @@ h1 span{color:var(--accent-green)}
 .hero-skill-card:hover .star-icon:nth-child(5), .hero-skill-card:hover .star-icon:nth-child(5) .filled-half { animation-delay: 0.6s; }
 
 /* SECCIONES & CARDS */
-.section-head{display:flex;justify-content:space-between;align-items:baseline;padding:24px 0;border-top:1px solid var(--line);color:var(--muted);transition:var(--trans-base)}
-.section-head h2{font-weight:450;font-size:14px;letter-spacing:-.02em;margin:0;color:var(--text)}
-.section-head span{font-size:11px;color:var(--muted)}
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  transition: var(--trans-base);
+}
+.section-head h2 {
+  font-weight: 450;
+  font-size: 14px;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: var(--text);
+}
+.section-head span {
+  font-size: 11px;
+  color: var(--muted);
+}
 
-.projects{padding:24px 0 60px}
+.projects { padding: 24px 0 60px; }
 .project-card {
   padding: clamp(24px, 5vw, 48px);
   margin-top: 20px;
@@ -526,7 +594,7 @@ h1 span{color:var(--accent-green)}
   gap: 20px;
   position: relative;
   overflow: hidden;
-  border-radius: 24px;
+  border-radius: 32px;
 }
 
 .project-header {
@@ -540,7 +608,7 @@ h1 span{color:var(--accent-green)}
 .project-title h3 {
   font-size: clamp(24px, 5vw, 48px);
   font-weight: 450;
-  letter-spacing: -.04em;
+  letter-spacing: -0.04em;
   line-height: 1.1;
   margin: 10px 0 8px;
 }
@@ -549,25 +617,30 @@ h1 span{color:var(--accent-green)}
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
-  margin-top: 12px;
+  margin-top: 14px;
 }
 
 .tag {
   font-size: 10px;
-  letter-spacing: .08em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  padding: 6px 12px;
-  border-radius: 20px;
-  background: rgba(220, 235, 219, 0.05);
-  border: 1px solid var(--line);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular);
   color: var(--muted);
+}
+
+[data-theme="light"] .tag {
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.85), rgba(230, 232, 236, 0.5));
 }
 
 .project-desc {
   color: var(--muted);
   font-size: clamp(14px, 1.4vw, 16px);
   max-width: 680px;
-  line-height: 1.6;
+  line-height: 1.65;
 }
 
 .project-footer {
@@ -580,16 +653,10 @@ h1 span{color:var(--accent-green)}
 }
 
 /* VISTA DETALLE PROYECTO */
-.page-view {
-  display: block;
-}
-.page-view.hidden {
-  display: none;
-}
+.page-view { display: block; }
+.page-view.hidden { display: none; }
 
-.project-detail-hero {
-  padding: 32px 0 40px;
-}
+.project-detail-hero { padding: 32px 0 40px; }
 
 .back-btn {
   display: inline-flex;
@@ -606,162 +673,181 @@ h1 span{color:var(--accent-green)}
 }
 
 .tech-card {
-  padding: 20px;
-  border-radius: 20px;
+  padding: 22px;
+  border-radius: 24px;
 }
 .tech-card h4 {
   margin: 0 0 8px;
   font-size: 11px;
-  letter-spacing: .12em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--accent-light);
+  color: var(--chrome-accent);
 }
 .tech-card p {
   margin: 0;
   font-size: 13px;
   color: var(--muted);
+  line-height: 1.55;
 }
 
-/* ESTILOS DEL MINIJUEGO "FIND THE JELLY" (ESTÉTICA INTEGRADA) */
-.game-container {
-  background: var(--bg2);
-  width: 100%;
-  height: 65vh;
-  min-height: 400px;
-  border-radius: 24px;
-  position: relative;
-  overflow: hidden;
-  margin: 32px 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.renders-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin: 24px 0 40px;
+}
+
+.render-placeholder {
+  aspect-ratio: 16 / 10;
+  border-radius: 26px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
-  box-shadow: inset 0 0 80px rgba(0,0,0,0.2), 0 20px 60px rgba(0,0,0,0.4);
-  font-family: var(--sans);
-}
-
-#game-title {
-  color: var(--text);
-  font-weight: 500;
-  font-size: 12px;
-  letter-spacing: 0.2em;
-  margin-top: 32px;
-  z-index: 2;
-  text-align: center;
-}
-
-#game-feedback {
-  font-size: 13px;
-  letter-spacing: 0.3em;
-  color: var(--muted);
-  height: 20px;
-  margin-top: 12px;
-  z-index: 2;
-  font-weight: 600;
-  transition: color 0.3s ease;
-}
-
-#game-area {
-  position: absolute;
-  inset: 0;
-  cursor: crosshair;
-  z-index: 1;
-}
-
-#gameCanvas {
-  width: 100%;
-  height: 100%;
-  display: block;
-}
-
-#game-pearl {
-  position: absolute;
-  width: 12px;
-  height: 12px;
-  background: var(--text);
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  box-shadow: 0 0 24px 12px var(--seg-glow), inset 0 0 4px #fff;
-  pointer-events: none;
-  display: none;
-  z-index: 4;
-}
-
-#game-pearl.visible { 
-  display: block; 
-  animation: popReveal 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-}
-
-@keyframes popReveal { 
-  from { transform: translate(-50%, -50%) scale(0); opacity: 0; } 
-  to { transform: translate(-50%, -50%) scale(1); opacity: 1; } 
-}
-
-#game-win-screen {
-  position: absolute;
-  inset: 0;
-  background: var(--bg2);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  box-shadow: var(--glass-shadow), var(--glass-specular);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  z-index: 10;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.6s ease;
+  gap: 12px;
+  color: var(--muted);
+  transition: border-color 0.35s ease, transform 0.35s ease;
 }
 
-#game-win-screen.visible {
-  opacity: 1;
-  pointer-events: auto;
+.render-placeholder:hover {
+  border-color: var(--glass-border-hover);
+  transform: translateY(-3px);
 }
 
-#game-quote {
-  font-size: clamp(16px, 3vw, 24px);
-  letter-spacing: 0.02em;
-  font-weight: 400;
-  color: var(--text);
-  margin-bottom: 32px;
-  text-align: center;
-  max-width: 80%;
-  line-height: 1.5;
+.render-placeholder svg {
+  width: 28px;
+  height: 28px;
+  opacity: 0.6;
 }
-#game-quote span {
-  color: var(--accent-light);
+
+.render-label {
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
+
+.proposal-block {
+  padding: clamp(24px, 4vw, 40px);
+  border-radius: 28px;
+  margin-top: 24px;
+}
+
+.proposal-block h3 {
+  margin: 0 0 16px;
+  font-size: clamp(20px, 2.6vw, 28px);
+  font-weight: 450;
+  letter-spacing: -0.03em;
+}
+
+.proposal-block p {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 780px;
+}
+
+.proposal-block p:last-child { margin-bottom: 0; }
 
 /* ABOUT & CONTACT */
-.about{padding:40px 0 90px;display:grid;grid-template-columns:1fr 1.3fr;gap:6vw; position: relative; z-index: 2;}
-.about-label{font-size:11px;color:var(--muted)}
-.about-copy{font-size:clamp(22px,3.4vw,45px);line-height:1.2;letter-spacing:-.045em;font-weight:400;max-width:700px;margin:0}
-.about-copy span{color:var(--accent-light)}
-.contact{border-top:1px solid var(--line);padding:48px 0 40px;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;transition:var(--trans-base); position: relative; z-index: 2;}
-.contact h2{font-size:clamp(40px,8vw,100px);line-height:.9;letter-spacing:-.075em;font-weight:450;margin:12px 0 0}
-.contact-right{display:flex;flex-direction:column;align-items:flex-start;gap:16px}
-.contact-links{display:flex;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
-.phone{font-size:13px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center;}
-footer{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;font-size:11px;color:var(--muted);letter-spacing:.04em;transition:var(--trans-base); position: relative; z-index: 2;}
+.about {
+  padding: 40px 0 90px;
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 6vw;
+  position: relative;
+  z-index: 2;
+}
+.about-label { font-size: 11px; color: var(--muted); }
+.about-copy {
+  font-size: clamp(22px, 3.4vw, 45px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  font-weight: 400;
+  max-width: 700px;
+  margin: 0;
+}
+.about-copy span {
+  background: var(--chrome-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.contact {
+  border-top: 1px solid var(--line);
+  padding: 48px 0 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  transition: var(--trans-base);
+  position: relative;
+  z-index: 2;
+}
+.contact h2 {
+  font-size: clamp(40px, 8vw, 100px);
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+  font-weight: 450;
+  margin: 12px 0 0;
+}
+.contact-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+.contact-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--muted);
+}
+.phone {
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 20px 0 28px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.04em;
+  transition: var(--trans-base);
+  position: relative;
+  z-index: 2;
+}
 
 /* ADAPTACIONES ESPECÍFICAS PARA MÓVIL */
-@media(max-width: 768px){
-  .wrap{width:calc(100% - 32px)}
+@media(max-width: 768px) {
+  .wrap { width: calc(100% - 32px); }
   header { height: 64px; }
   .mobile-menu { top: 64px; display: flex; }
   .desktop-nav { display: none; }
   .menu-toggle { display: flex; }
   .theme-btn #themeLabel { display: none; }
   .theme-btn { padding: 8px 12px; }
-  .hero{min-height:auto;padding:32px 0 24px}
-  h1{font-size:clamp(48px, 14vw, 76px);margin-top:12px}
-  .hero-bottom{margin-top:32px; flex-direction: row; justify-content: space-between;}
-  .about{grid-template-columns:1fr;gap:16px;padding-bottom:60px}
-  .about-copy{font-size:clamp(22px, 6vw, 28px)}
-  .contact{align-items:flex-start;flex-direction:column;padding-top:36px;gap:28px}
-  .renders-grid{grid-template-columns:1fr}
-  .tech-grid{grid-template-columns:1fr}
-  
+  .hero { min-height: auto; padding: 32px 0 24px; }
+  h1 { font-size: clamp(48px, 14vw, 76px); margin-top: 12px; }
+  .hero-bottom { margin-top: 32px; flex-direction: row; justify-content: space-between; }
+  .about { grid-template-columns: 1fr; gap: 16px; padding-bottom: 60px; }
+  .about-copy { font-size: clamp(22px, 6vw, 28px); }
+  .contact { align-items: flex-start; flex-direction: column; padding-top: 36px; gap: 28px; }
+  .renders-grid { grid-template-columns: 1fr; }
+  .tech-grid { grid-template-columns: 1fr; }
   .hero-academic { padding: 20px; }
   .academic-grid { gap: 20px; grid-template-columns: 1fr; }
 }
@@ -769,8 +855,8 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify
 </head>
 <body>
 
-<!-- CANVAS FONDO PARA LA MEDUSA ANIMADA BIOLUMINISCENTE -->
-<canvas id="jellyfishCanvas"></canvas>
+<!-- CANVAS FONDO: ESCULTURA MORFOLÓGICA CROMADA -->
+<canvas id="chromeSculptureCanvas"></canvas>
 
 <!-- OVERLAYS PARA EFECTOS DE TRANSICIÓN -->
 <div class="flash-wave-overlay" id="flashWave"></div>
@@ -815,9 +901,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify
 <div class="wrap">
   <!-- VISTA PRINCIPAL PORTFOLIO -->
   <div id="home-view" class="page-view" style="position: relative;">
-    
-    <!-- CANVAS DE ALGAS SIN ROCAS AL FONDO -->
-    <canvas id="algaeCanvas"></canvas>
 
     <main>
       <section class="hero" id="inicio">
@@ -1148,31 +1231,6 @@ footer{border-top:1px solid var(--line);padding:20px 0 28px;display:flex;justify
     </main>
   </div>
 
-  <!-- VISTA SECRETA: MINIJUEGO "FIND THE JELLY" -->
-  <div id="fish-tank-view" class="page-view hidden">
-    <main class="project-detail-hero">
-      <button class="text-link back-btn" onclick="transitionToHome(event)">
-        <svg viewBox="0 0 24 24"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-        Volver a la superficie
-      </button>
-
-      <div class="game-container">
-        <h2 id="game-title">I LOST SOMETHING... CAN YOU FIND IT?</h2>
-        <div id="game-feedback"></div>
-        
-        <div id="game-area">
-          <canvas id="gameCanvas"></canvas>
-          <div id="game-pearl"></div>
-        </div>
-
-        <div id="game-win-screen">
-          <h3 id="game-quote">Frase</h3>
-          <button id="game-restart" class="theme-btn" style="background: var(--glass-bg);">JUGAR DE NUEVO</button>
-        </div>
-      </div>
-    </main>
-  </div>
-
   <footer>
     <span>© 2026 Martín Silva</span>
     <span>Diseño Industrial · Buenos Aires</span>
@@ -1193,7 +1251,6 @@ const closeSvg = `<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/>
 // MENÚ DESPLEGABLE MÓVIL
 const menuToggle = document.getElementById('menuToggle');
 const mobileMenu = document.getElementById('mobileMenu');
-const menuIcon = document.getElementById('menuIcon');
 
 menuToggle.addEventListener('click', () => {
   const isOpen = mobileMenu.classList.toggle('open');
@@ -1228,11 +1285,11 @@ themeToggleBtn.addEventListener('click', () => {
       themeIcon.innerHTML = sunIconSvg;
       themeLabel.textContent = 'Modo Día';
     }
-  }, 900);
+  }, 750);
 
   setTimeout(() => {
     flashWave.classList.remove('triggering');
-  }, 2000);
+  }, 1600);
 });
 
 // TRANSICIÓN FULLSCREEN LIQUID GLASS DE NAVEGACIÓN
@@ -1240,8 +1297,8 @@ const glassOverlay = document.getElementById('glassTransitionOverlay');
 
 function executeLiquidGlassTransition(callback) {
   glassOverlay.classList.add('active');
-  setTimeout(() => { callback(); }, 400);
-  setTimeout(() => { glassOverlay.classList.remove('active'); }, 850);
+  setTimeout(() => { callback(); }, 380);
+  setTimeout(() => { glassOverlay.classList.remove('active'); }, 800);
 }
 
 // LÓGICA DE NAVEGACIÓN SPA
@@ -1274,591 +1331,193 @@ function transitionToHomeMobile(e, sectionId) {
   transitionToHome(e, sectionId);
 }
 
-// FRASES MOTIVADORAS PARA EL MINIJUEGO
-const gameQuotes = [
-  "El éxito es la suma de pequeños esfuerzos repetidos <span>día tras día.</span>",
-  "No te detengas hasta que te sientas <span>orgulloso.</span>",
-  "El único límite para tu impacto es tu <span>imaginación.</span>",
-  "La creatividad es la inteligencia <span>divirtiéndose.</span>",
-  "Cada gran diseño comienza con una <span>historia aún mejor.</span>",
-  "Haz de cada detalle un <span>universo de posibilidades.</span>",
-  "Si puedes imaginarlo, puedes <span>diseñarlo.</span>",
-  "El fracaso es la oportunidad de comenzar de nuevo con <span>más inteligencia.</span>",
-  "Los grandes logros nacen de grandes <span>sacrificios.</span>",
-  "Confía en el proceso, la magia <span>toma su tiempo.</span>",
-  "No busques errores, busca <span>soluciones.</span>",
-  "Tu motivación determina cuánto estás <span>dispuesto a hacer.</span>",
-  "Un buen diseño es obvio, un gran diseño es <span>transparente.</span>",
-  "La perseverancia es el motor del <span>talento.</span>",
-  "Atrévete a explorar los rincones oscuros de tu <span>creatividad.</span>",
-  "Todo lo que quieres está al otro lado del <span>miedo.</span>",
-  "Haz que tu trabajo hable por <span>sí mismo.</span>",
-  "Las ideas audaces avanzan siempre hacia <span>adelante.</span>",
-  "Diseña tu vida con la misma pasión que diseñas tus <span>proyectos.</span>",
-  "La inspiración existe, pero tiene que encontrarte <span>trabajando.</span>"
-];
-
-// LÓGICA DEL MINIJUEGO SECRETO CON MEDUSA EN CANVAS
-let treasureX = 0;
-let treasureY = 0;
-let isGameOver = false;
-let gameClickTarget = { x: -2000, y: -2000 };
-
-const gameArea = document.getElementById('game-area');
-const gameCanvas = document.getElementById('gameCanvas');
-const gCtx = gameCanvas.getContext('2d');
-const gameFeedback = document.getElementById('game-feedback');
-const gamePearl = document.getElementById('game-pearl');
-const gameWinScreen = document.getElementById('game-win-screen');
-const gameQuote = document.getElementById('game-quote');
-
-// Datos de la medusa miniatura para el juego
-let gJelly = {
-  x: 0, y: 0, vx: 0, vy: 0, angle: 0, targetAngle: 0, baseRadius: 18, 
-  opacity: 0.9, pulsePhase: 0, pulseSpeed: 0.04, contraction: 0,
-  numMarginalTentacles: 12, numOralArms: 4, tentacleSegments: 10, oralArmSegments: 9,
-  marginalTentacles: [], oralArms: []
-};
-
-function initFindTheJellyGame() {
-  const rect = gameArea.getBoundingClientRect();
-  gameCanvas.width = rect.width;
-  gameCanvas.height = rect.height;
-  
-  treasureX = Math.random() * (rect.width - 80) + 40;
-  treasureY = Math.random() * (rect.height - 120) + 60;
-  
-  isGameOver = false;
-  gamePearl.classList.remove('visible');
-  gameWinScreen.classList.remove('visible');
-  gameFeedback.textContent = '';
-  
-  gJelly.x = rect.width / 2;
-  gJelly.y = rect.height / 2;
-  gameClickTarget.x = gJelly.x;
-  gameClickTarget.y = gJelly.y;
-  
-  // Reiniciar tentáculos
-  gJelly.marginalTentacles = [];
-  gJelly.oralArms = [];
-  for (let i = 0; i < gJelly.numMarginalTentacles; i++) {
-    const pts = [];
-    for (let s = 0; s < gJelly.tentacleSegments; s++) pts.push({ x: gJelly.x, y: gJelly.y, oldX: gJelly.x, oldY: gJelly.y });
-    gJelly.marginalTentacles.push(pts);
-  }
-  for (let i = 0; i < gJelly.numOralArms; i++) {
-    const pts = [];
-    for (let s = 0; s < gJelly.oralArmSegments; s++) pts.push({ x: gJelly.x, y: gJelly.y, oldX: gJelly.x, oldY: gJelly.y });
-    gJelly.oralArms.push(pts);
-  }
-}
-
-function transitionToSecretTank() {
-  closeMobileMenu();
-  executeLiquidGlassTransition(() => {
-    document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
-    document.getElementById('fish-tank-view').classList.remove('hidden');
-    window.scrollTo({ top: 0, behavior: 'instant' });
-    initFindTheJellyGame();
-    if (!gameLoopRunning) animateGameCanvas();
-  });
-}
-
-gameArea.addEventListener('mousedown', (e) => handleGameInteraction(e.clientX, e.clientY));
-gameArea.addEventListener('touchstart', (e) => {
-  e.preventDefault(); 
-  handleGameInteraction(e.touches[0].clientX, e.touches[0].clientY);
-}, { passive: false });
-
-function handleGameInteraction(clientX, clientY) {
-  if (isGameOver) return;
-  const rect = gameArea.getBoundingClientRect();
-  const clickX = clientX - rect.left;
-  const clickY = clientY - rect.top;
-  
-  // La medusa reacciona al click
-  gameClickTarget.x = clickX;
-  gameClickTarget.y = clickY;
-  
-  const distToTreasure = Math.sqrt(Math.pow(clickX - treasureX, 2) + Math.pow(clickY - treasureY, 2));
-
-  if (distToTreasure < 45) {
-    gameFeedback.textContent = 'HOT!';
-    gameFeedback.style.color = '#fff';
-    gamePearl.style.left = treasureX + 'px';
-    gamePearl.style.top = treasureY + 'px';
-    gamePearl.classList.add('visible');
-    
-    isGameOver = true;
-    setTimeout(() => { 
-      gameQuote.innerHTML = gameQuotes[Math.floor(Math.random() * gameQuotes.length)];
-      gameWinScreen.classList.add('visible'); 
-    }, 1200);
-  } else if (distToTreasure < 140) {
-    gameFeedback.textContent = 'HOT';
-    gameFeedback.style.color = 'var(--text)';
-  } else if (distToTreasure < 300) {
-    gameFeedback.textContent = 'WARM';
-    gameFeedback.style.color = 'var(--accent-light)';
-  } else {
-    gameFeedback.textContent = 'COLD';
-    gameFeedback.style.color = 'var(--muted)';
-  }
-}
-document.getElementById('game-restart').addEventListener('click', initFindTheJellyGame);
-
-// Render loop exclusivo del juego
-let gameLoopRunning = false;
-function animateGameCanvas() {
-  gameLoopRunning = true;
-  if (document.getElementById('fish-tank-view').classList.contains('hidden')) {
-    requestAnimationFrame(animateGameCanvas);
-    return;
-  }
-  
-  const w = gameCanvas.width;
-  const h = gameCanvas.height;
-  gCtx.clearRect(0, 0, w, h);
-  
-  // Lógica de movimiento hacia el click
-  const dx = gameClickTarget.x - gJelly.x;
-  const dy = gameClickTarget.y - gJelly.y;
-  const dist = Math.sqrt(dx * dx + dy * dy);
-  
-  if (dist > 15) {
-    gJelly.targetAngle = Math.atan2(dx, -dy);
-    gJelly.pulseSpeed = 0.06; // Nada más rápido
-  } else {
-    gJelly.pulseSpeed = 0.035; // Reposo
-  }
-
-  gJelly.pulsePhase += gJelly.pulseSpeed;
-  const rawSin = Math.sin(gJelly.pulsePhase);
-  gJelly.contraction = Math.pow(Math.max(0, rawSin), 2.2);
-
-  if (gJelly.contraction > 0.85 && dist > 15) {
-    const thrust = 0.5;
-    gJelly.vx += Math.sin(gJelly.angle) * thrust;
-    gJelly.vy -= Math.cos(gJelly.angle) * thrust;
-  }
-
-  gJelly.vx *= 0.94;
-  gJelly.vy *= 0.94;
-  gJelly.x += gJelly.vx;
-  gJelly.y += gJelly.vy;
-
-  let angleDiff = gJelly.targetAngle - gJelly.angle;
-  while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
-  while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
-  gJelly.angle += angleDiff * 0.08;
-
-  // Lógica de tentáculos (Adaptada para el minijuego)
-  const cosA = Math.cos(gJelly.angle);
-  const sinA = Math.sin(gJelly.angle);
-  const rad = gJelly.baseRadius * (1 - gJelly.contraction * 0.25);
-
-  gJelly.marginalTentacles.forEach((tentacle, idx) => {
-    const relIdx = (idx / (gJelly.numMarginalTentacles - 1)) - 0.5; 
-    const offsetAngle = relIdx * Math.PI * 0.85;
-    const anchorX = gJelly.x + Math.sin(gJelly.angle + offsetAngle) * rad;
-    const anchorY = gJelly.y - Math.cos(gJelly.angle + offsetAngle) * (rad * 0.4);
-
-    let prevX = anchorX; let prevY = anchorY;
-    tentacle.forEach((seg, sIdx) => {
-      seg.oldX = seg.x; seg.oldY = seg.y;
-      const wave = Math.sin(gJelly.pulsePhase * 1.5 + sIdx * 0.4 + idx) * (1.0 + sIdx * 0.2);
-      seg.x += (seg.x - seg.oldX)*0.88 + sinA * 0.1 + wave * 0.2;
-      seg.y += (seg.y - seg.oldY)*0.88 - cosA * -0.2 + 0.1; 
-
-      const segLen = 2.8;
-      const dS = Math.sqrt(Math.pow(seg.x - prevX, 2) + Math.pow(seg.y - prevY, 2)) || 1;
-      seg.x = prevX + ((seg.x - prevX) / dS) * segLen;
-      seg.y = prevY + ((seg.y - prevY) / dS) * segLen;
-      prevX = seg.x; prevY = seg.y;
-    });
-  });
-
-  gJelly.oralArms.forEach((arm, idx) => {
-    const armOffset = (idx - 1.5) * 3;
-    const anchorX = gJelly.x + cosA * armOffset;
-    const anchorY = gJelly.y + sinA * armOffset + rad * 0.2;
-
-    let prevX = anchorX; let prevY = anchorY;
-    arm.forEach((seg, sIdx) => {
-      seg.oldX = seg.x; seg.oldY = seg.y;
-      const wave = Math.sin(gJelly.pulsePhase + sIdx * 0.35 + idx * 1.5) * (1.5 + sIdx * 0.3);
-      seg.x += (seg.x - seg.oldX)*0.82 + wave * 0.25;
-      seg.y += (seg.y - seg.oldY)*0.82 + 0.1;
-
-      const segLen = 3.8;
-      const dS = Math.sqrt(Math.pow(seg.x - prevX, 2) + Math.pow(seg.y - prevY, 2)) || 1;
-      seg.x = prevX + ((seg.x - prevX) / dS) * segLen;
-      seg.y = prevY + ((seg.y - prevY) / dS) * segLen;
-      prevX = seg.x; prevY = seg.y;
-    });
-  });
-
-  // Dibujar Medusa (Estética de la web)
-  const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-  const op = gJelly.opacity;
-  const strokeRim = isDark ? `rgba(180, 240, 215, ${op * 0.85})` : `rgba(35, 65, 45, ${op * 0.75})`;
-  const bodyGlow  = isDark ? `rgba(100, 210, 160, ${op * 0.22})` : `rgba(50, 95, 65, ${op * 0.16})`;
-  const innerCore = isDark ? `rgba(220, 255, 235, ${op * 0.9})`  : `rgba(20, 50, 30, ${op * 0.85})`;
-  const armColor  = isDark ? `rgba(130, 220, 180, ${op * 0.35})` : `rgba(45, 80, 55, ${op * 0.25})`;
-  const tentacleCol = isDark ? `rgba(160, 235, 205, ${op * 0.4})` : `rgba(40, 75, 50, ${op * 0.3})`;
-
-  gCtx.save();
-  gCtx.lineWidth = 2.5; gCtx.strokeStyle = armColor; gCtx.lineCap = 'round';
-  gJelly.oralArms.forEach((arm, aIdx) => {
-    gCtx.beginPath(); gCtx.moveTo(arm[0].x, arm[0].y);
-    for (let i = 1; i < arm.length - 1; i++) {
-      gCtx.quadraticCurveTo(arm[i].x, arm[i].y, (arm[i].x + arm[i + 1].x)/2, (arm[i].y + arm[i + 1].y)/2);
-    }
-    gCtx.stroke();
-    gCtx.beginPath(); gCtx.lineWidth = 1; gCtx.strokeStyle = bodyGlow;
-    for (let i = 2; i < arm.length; i += 2) gCtx.arc(arm[i].x + (aIdx%2===0?1:-1)*2, arm[i].y, 1.2, 0, Math.PI * 2);
-    gCtx.stroke();
-  });
-
-  gCtx.lineWidth = 0.7; gCtx.strokeStyle = tentacleCol;
-  gJelly.marginalTentacles.forEach((tentacle) => {
-    gCtx.beginPath(); gCtx.moveTo(tentacle[0].x, tentacle[0].y);
-    for (let i = 1; i < tentacle.length - 1; i++) {
-      gCtx.quadraticCurveTo(tentacle[i].x, tentacle[i].y, (tentacle[i].x + tentacle[i + 1].x)/2, (tentacle[i].y + tentacle[i + 1].y)/2);
-    }
-    gCtx.stroke();
-  });
-
-  gCtx.translate(gJelly.x, gJelly.y);
-  gCtx.rotate(gJelly.angle);
-  const squishY = 1 - gJelly.contraction * 0.35; 
-  const squishX = 1 + gJelly.contraction * 0.2;  
-
-  gCtx.shadowBlur = isDark ? 12 : 6; gCtx.shadowColor = strokeRim;
-  const gonadR = gJelly.baseRadius * 0.32;
-  gCtx.fillStyle = innerCore;
-  for (let g = 0; g < 4; g++) {
-    const gAngle = (g * Math.PI / 2) + Math.PI / 4;
-    gCtx.beginPath();
-    gCtx.ellipse(Math.cos(gAngle)*(gonadR*0.85), Math.sin(gAngle)*(gonadR*0.6*squishY), gonadR*0.4, gonadR*0.28, gAngle, 0, Math.PI * 2);
-    gCtx.fill();
-  }
-
-  gCtx.lineWidth = 0.6; gCtx.strokeStyle = bodyGlow;
-  for (let c = 0; c < 8; c++) {
-    const cAngle = (c * Math.PI / 4) - Math.PI / 2;
-    gCtx.beginPath(); gCtx.moveTo(0, -rad * 0.2);
-    gCtx.quadraticCurveTo(Math.cos(cAngle)*rad*0.6*squishX, Math.sin(cAngle)*rad*0.6*squishY, Math.cos(cAngle)*rad*0.9*squishX, Math.sin(cAngle)*rad*0.75*squishY);
-    gCtx.stroke();
-  }
-
-  gCtx.beginPath();
-  gCtx.moveTo(-rad * squishX, 0);
-  gCtx.bezierCurveTo(-rad * 1.05 * squishX, -rad * 1.35 * squishY, rad * 1.05 * squishX, -rad * 1.35 * squishY, rad * squishX, 0);
-  const lobes = 6; const lobeStep = (rad * 2 * squishX) / lobes;
-  for (let l = lobes; l >= 0; l--) {
-    const lx = -rad * squishX + l * lobeStep;
-    gCtx.quadraticCurveTo(lx + lobeStep / 2, 5 * squishY, lx, Math.sin((l / lobes) * Math.PI) * (3 * squishY));
-  }
-  gCtx.closePath();
-
-  const grad = gCtx.createRadialGradient(0, -rad * 0.4, rad * 0.1, 0, 0, rad * 1.1);
-  grad.addColorStop(0, innerCore); grad.addColorStop(0.45, bodyGlow); grad.addColorStop(1, 'rgba(0,0,0,0)');
-  gCtx.fillStyle = grad; gCtx.fill();
-  gCtx.lineWidth = 1; gCtx.strokeStyle = strokeRim; gCtx.stroke();
-  gCtx.restore();
-
-  requestAnimationFrame(animateGameCanvas);
-}
-
-
 /* =========================================================================
-   SISTEMA DE ALGAS FLUIDAS (SIN ROCAS)
+   SISTEMA MORFOLÓGICO CROMADO (INSPIRADO EN ESCULTURA / MODERN FURNITURE)
+   Lazos orgánicos continuos en metal pulido con reflejos especulares
    ========================================================================= */
-(function initAlgaeBackground() {
-  const canvas = document.getElementById('algaeCanvas');
+(function initMorphologicalChrome() {
+  const canvas = document.getElementById('chromeSculptureCanvas');
   const ctx = canvas.getContext('2d');
-  let w, h;
-  
-  function resize() {
-    w = canvas.width = window.innerWidth;
-    h = canvas.height = 650; 
-  }
-  window.addEventListener('resize', resize);
-  resize();
-
-  const algae = [];
-  const algaeCount = window.innerWidth > 768 ? 16 : 8;
-  
-  for (let i = 0; i < algaeCount; i++) {
-    algae.push({
-      x: Math.random() * w,
-      baseWidth: Math.random() * 18 + 12,
-      segments: Math.floor(Math.random() * 6 + 7),
-      segmentHeight: Math.random() * 55 + 45,
-      swayPhase: Math.random() * Math.PI * 2,
-      swaySpeed: Math.random() * 0.007 + 0.003,
-      swayAmount: Math.random() * 1.6 + 0.9,
-    });
-  }
-
-  let globalTime = 0;
-
-  function drawAlgaeOnly() {
-    requestAnimationFrame(drawAlgaeOnly);
-    
-    if (document.getElementById('home-view').classList.contains('hidden')) return;
-
-    ctx.clearRect(0, 0, w, h);
-    globalTime++;
-
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const algColor = isDark ? 'rgba(130, 210, 165, 0.14)' : 'rgba(45, 75, 52, 0.09)';
-    const glowColor = isDark ? 'rgba(100, 245, 190, 0.08)' : 'transparent'; 
-
-    algae.forEach(alg => {
-      ctx.beginPath();
-      const pts = [];
-      
-      for (let i = 0; i <= alg.segments; i++) {
-         const phase = globalTime * alg.swaySpeed + alg.swayPhase - i * 0.28;
-         const xOffset = Math.sin(phase) * (i * i * alg.swayAmount * 0.12);
-         pts.push({ x: alg.x + xOffset, y: h - (i * alg.segmentHeight), w: alg.baseWidth * Math.max(0.1, (1 - i / alg.segments)) });
-      }
-      
-      ctx.moveTo(pts[0].x + pts[0].w, pts[0].y);
-      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x + pts[i].w, pts[i].y);
-      for (let i = pts.length - 1; i >= 0; i--) ctx.lineTo(pts[i].x - pts[i].w, pts[i].y);
-      
-      ctx.closePath();
-      ctx.fillStyle = algColor;
-      ctx.fill();
-
-      if (isDark) {
-        ctx.strokeStyle = glowColor;
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      }
-    });
-  }
-  drawAlgaeOnly();
-})();
-
-
-/* =========================================================================
-   SISTEMA DE MEDUSA BIOLUMINISCENTE Y PLANCTON EN CANVAS FIJO
-   ========================================================================= */
-(function initHyperrealisticJellyfish() {
-  const canvas = document.getElementById('jellyfishCanvas');
-  const ctx = canvas.getContext('2d');
-  let width = (canvas.width = window.innerWidth);
-  let height = (canvas.height = window.innerHeight);
+  let w = (canvas.width = window.innerWidth);
+  let h = (canvas.height = window.innerHeight);
 
   window.addEventListener('resize', () => {
-    width = canvas.width = window.innerWidth;
-    height = canvas.height = window.innerHeight;
+    w = canvas.width = window.innerWidth;
+    h = canvas.height = window.innerHeight;
   });
 
-  let mouse = { x: -2000, y: -2000, active: false };
+  const pointer = { x: w * 0.65, y: h * 0.4, tx: w * 0.65, ty: h * 0.4 };
   window.addEventListener('mousemove', (e) => {
-    mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true;
-  });
-  window.addEventListener('mouseleave', () => { mouse.active = false; });
-
-  const plankton = Array.from({ length: 35 }, () => ({
-    x: Math.random() * width, y: Math.random() * height,
-    size: Math.random() * 1.8 + 0.6, alpha: Math.random() * 0.5 + 0.2,
-    vx: (Math.random() - 0.5) * 0.3, vy: (Math.random() - 0.5) * 0.3, pulse: Math.random() * Math.PI * 2
-  }));
-
-  const jelly = {
-    x: width * 0.75, y: height * 0.35, vx: 0, vy: -0.2, angle: 0, targetAngle: 0, baseRadius: 28, 
-    opacity: 0.85, targetOpacity: 0.85, pulsePhase: 0, pulseSpeed: 0.035, contraction: 0, 
-    numMarginalTentacles: 16, numOralArms: 4, tentacleSegments: 14, oralArmSegments: 12,
-    marginalTentacles: [], oralArms: []
-  };
-
-  for (let i = 0; i < jelly.numMarginalTentacles; i++) {
-    const pts = [];
-    for (let s = 0; s < jelly.tentacleSegments; s++) pts.push({ x: jelly.x, y: jelly.y, oldX: jelly.x, oldY: jelly.y });
-    jelly.marginalTentacles.push(pts);
-  }
-  for (let i = 0; i < jelly.numOralArms; i++) {
-    const pts = [];
-    for (let s = 0; s < jelly.oralArmSegments; s++) pts.push({ x: jelly.x, y: jelly.y, oldX: jelly.x, oldY: jelly.y });
-    jelly.oralArms.push(pts);
-  }
-
-  window.addEventListener('click', (e) => {
-    if (document.getElementById('home-view').classList.contains('hidden')) return;
-    const dist = Math.sqrt(Math.pow(e.clientX - jelly.x, 2) + Math.pow(e.clientY - jelly.y, 2));
-    if (dist < 120) transitionToSecretTank();
+    pointer.tx = e.clientX;
+    pointer.ty = e.clientY;
   });
 
-  function update() {
-    const dx = jelly.x - mouse.x; const dy = jelly.y - mouse.y;
-    const dist = Math.sqrt(dx * dx + dy * dy);
-    let isEscaping = false;
+  let scrollY = 0;
+  window.addEventListener('scroll', () => {
+    scrollY = window.scrollY;
+  }, { passive: true });
 
-    if (mouse.active && dist < 150) {
-      isEscaping = true; jelly.targetOpacity = 0.7; 
-      const escapeAngle = Math.atan2(dy, dx) + (Math.random() - 0.5) * 0.2;
-      jelly.vx += Math.cos(escapeAngle) * 1.8; jelly.vy += Math.sin(escapeAngle) * 1.8;
-      jelly.pulseSpeed = 0.35; 
-    } else {
-      jelly.targetOpacity = 0.88;
-      if (jelly.pulseSpeed > 0.035) jelly.pulseSpeed *= 0.95; 
-      if (jelly.pulseSpeed < 0.035) jelly.pulseSpeed = 0.035;
+  // Anillos morfológicos continuos (topología celular tipo mobiliario escultórico)
+  const structures = [
+    {
+      cx: 0.72, cy: 0.34, rx: 0.28, ry: 0.21,
+      rot: -0.18, lobes: 3, amp: 0.14, speed: 0.0045, phase: 0.2,
+      thickness: 34, depth: 1.0
+    },
+    {
+      cx: 0.64, cy: 0.56, rx: 0.34, ry: 0.17,
+      rot: 0.12, lobes: 4, amp: 0.12, speed: 0.0038, phase: 1.9,
+      thickness: 28, depth: 0.85
+    },
+    {
+      cx: 0.78, cy: 0.72, rx: 0.22, ry: 0.15,
+      rot: -0.25, lobes: 3, amp: 0.16, speed: 0.0052, phase: 3.4,
+      thickness: 24, depth: 0.75
+    },
+    {
+      cx: 0.24, cy: 0.78, rx: 0.26, ry: 0.18,
+      rot: 0.22, lobes: 3, amp: 0.13, speed: 0.004, phase: 4.7,
+      thickness: 26, depth: 0.65
     }
+  ];
 
-    jelly.opacity += (jelly.targetOpacity - jelly.opacity) * 0.05;
-    jelly.pulsePhase += jelly.pulseSpeed;
-    jelly.contraction = Math.pow(Math.max(0, Math.sin(jelly.pulsePhase)), 2.2);
+  function buildMorphPath(s, t, offsetScale = 1) {
+    const minDim = Math.min(w, h);
+    const parallaxY = -scrollY * 0.08 * s.depth;
+    const mouseShiftX = ((pointer.x / w) - 0.5) * 32 * s.depth;
+    const mouseShiftY = ((pointer.y / h) - 0.5) * 24 * s.depth;
 
-    if (jelly.contraction > 0.85) {
-      const thrust = 0.38 * (1 + jelly.contraction * 0.5);
-      jelly.vx += Math.sin(jelly.angle) * thrust; jelly.vy -= Math.cos(jelly.angle) * thrust;
-    }
+    const centerX = w * s.cx + mouseShiftX;
+    const centerY = h * s.cy + parallaxY + mouseShiftY;
+    const baseRx = Math.max(w * s.rx, minDim * 0.26) * offsetScale;
+    const baseRy = Math.max(h * s.ry, minDim * 0.16) * offsetScale;
 
-    jelly.vx *= 0.965; jelly.vy *= 0.965;
-    jelly.x += jelly.vx; jelly.y += jelly.vy;
+    const steps = 96;
+    const pts = [];
+    const cosR = Math.cos(s.rot);
+    const sinR = Math.sin(s.rot);
 
-    if (!isEscaping && Math.random() < 0.02) jelly.targetAngle += (Math.random() - 0.5) * 0.6;
+    for (let i = 0; i < steps; i++) {
+      const a = (i / steps) * Math.PI * 2;
+      const morph =
+        1 +
+        Math.sin(a * s.lobes + t * s.speed * 60 + s.phase) * s.amp +
+        Math.cos(a * (s.lobes - 1) - t * s.speed * 42) * (s.amp * 0.55);
 
-    const moveSpeed = Math.sqrt(jelly.vx * jelly.vx + jelly.vy * jelly.vy);
-    if (moveSpeed > 0.15) {
-      let angleDiff = Math.atan2(jelly.vx, -jelly.vy) - jelly.angle;
-      while (angleDiff < -Math.PI) angleDiff += Math.PI * 2;
-      while (angleDiff > Math.PI) angleDiff -= Math.PI * 2;
-      jelly.angle += angleDiff * 0.06;
-    } else {
-      jelly.angle += (jelly.targetAngle - jelly.angle) * 0.03;
-    }
+      const lx = Math.cos(a) * baseRx * morph;
+      const ly = Math.sin(a) * baseRy * morph;
 
-    const margin = 80;
-    if (jelly.x < margin) jelly.vx += 0.08; if (jelly.x > width - margin) jelly.vx -= 0.08;
-    if (jelly.y < margin) jelly.vy += 0.08; if (jelly.y > height - margin) jelly.vy -= 0.08;
-
-    const cosA = Math.cos(jelly.angle); const sinA = Math.sin(jelly.angle);
-    const rad = jelly.baseRadius * (1 - jelly.contraction * 0.25);
-
-    jelly.marginalTentacles.forEach((tentacle, idx) => {
-      const relIdx = (idx / (jelly.numMarginalTentacles - 1)) - 0.5; 
-      const offsetAngle = relIdx * Math.PI * 0.85;
-      let prevX = jelly.x + Math.sin(jelly.angle + offsetAngle) * rad;
-      let prevY = jelly.y - Math.cos(jelly.angle + offsetAngle) * (rad * 0.4);
-
-      tentacle.forEach((seg, sIdx) => {
-        const vxSec = (seg.x - seg.oldX) * 0.88; const vySec = (seg.y - seg.oldY) * 0.88;
-        seg.oldX = seg.x; seg.oldY = seg.y;
-        const wave = Math.sin(jelly.pulsePhase * 1.5 + sIdx * 0.4 + idx) * (1.2 + sIdx * 0.2);
-        seg.x += vxSec + sinA * 0.15 + wave * 0.25; seg.y += vySec - cosA * -0.25 + 0.1; 
-        const dS = Math.sqrt(Math.pow(seg.x - prevX, 2) + Math.pow(seg.y - prevY, 2)) || 1;
-        seg.x = prevX + ((seg.x - prevX) / dS) * 3.2; seg.y = prevY + ((seg.y - prevY) / dS) * 3.2;
-        prevX = seg.x; prevY = seg.y;
+      pts.push({
+        x: centerX + (lx * cosR - ly * sinR),
+        y: centerY + (lx * sinR + ly * cosR)
       });
-    });
-
-    jelly.oralArms.forEach((arm, idx) => {
-      let prevX = jelly.x + cosA * ((idx - 1.5) * 4);
-      let prevY = jelly.y + sinA * ((idx - 1.5) * 4) + rad * 0.2;
-
-      arm.forEach((seg, sIdx) => {
-        const vxSec = (seg.x - seg.oldX) * 0.82; const vySec = (seg.y - seg.oldY) * 0.82;
-        seg.oldX = seg.x; seg.oldY = seg.y;
-        const wave = Math.sin(jelly.pulsePhase + sIdx * 0.35 + idx * 1.5) * (2.0 + sIdx * 0.3);
-        seg.x += vxSec + wave * 0.3; seg.y += vySec + 0.15;
-        const dS = Math.sqrt(Math.pow(seg.x - prevX, 2) + Math.pow(seg.y - prevY, 2)) || 1;
-        seg.x = prevX + ((seg.x - prevX) / dS) * 4.2; seg.y = prevY + ((seg.y - prevY) / dS) * 4.2;
-        prevX = seg.x; prevY = seg.y;
-      });
-    });
-
-    plankton.forEach(p => {
-      p.x += p.vx; p.y += p.vy; p.pulse += 0.02;
-      if (p.x < 0) p.x = width; if (p.x > width) p.x = 0;
-      if (p.y < 0) p.y = height; if (p.y > height) p.y = 0;
-    });
-  }
-
-  function draw() {
-    ctx.clearRect(0, 0, width, height);
-    if (jelly.opacity <= 0.01) return;
-
-    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-    const op = jelly.opacity;
-    const strokeRim = isDark ? `rgba(180, 240, 215, ${op * 0.85})` : `rgba(35, 65, 45, ${op * 0.75})`;
-    const bodyGlow  = isDark ? `rgba(100, 210, 160, ${op * 0.22})` : `rgba(50, 95, 65, ${op * 0.16})`;
-    const innerCore = isDark ? `rgba(220, 255, 235, ${op * 0.9})`  : `rgba(20, 50, 30, ${op * 0.85})`;
-    const armColor  = isDark ? `rgba(130, 220, 180, ${op * 0.35})` : `rgba(45, 80, 55, ${op * 0.25})`;
-    const tentacleCol = isDark ? `rgba(160, 235, 205, ${op * 0.4})` : `rgba(40, 75, 50, ${op * 0.3})`;
-    const planktonCol = isDark ? `rgba(160, 230, 190,` : `rgba(50, 85, 60,`;
-
-    plankton.forEach(p => {
-      ctx.beginPath(); ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-      ctx.fillStyle = `${planktonCol}${p.alpha * (0.6 + Math.sin(p.pulse) * 0.4) * op})`;
-      ctx.fill();
-    });
-
-    ctx.save(); ctx.lineWidth = 3.5; ctx.strokeStyle = armColor; ctx.lineCap = 'round';
-    jelly.oralArms.forEach((arm, aIdx) => {
-      ctx.beginPath(); ctx.moveTo(arm[0].x, arm[0].y);
-      for (let i = 1; i < arm.length - 1; i++) ctx.quadraticCurveTo(arm[i].x, arm[i].y, (arm[i].x + arm[i + 1].x)/2, (arm[i].y + arm[i + 1].y)/2);
-      ctx.stroke();
-      ctx.beginPath(); ctx.lineWidth = 1.5; ctx.strokeStyle = bodyGlow;
-      for (let i = 2; i < arm.length; i += 2) ctx.arc(arm[i].x + (aIdx%2===0?1:-1)*3, arm[i].y, 1.8, 0, Math.PI * 2);
-      ctx.stroke();
-    });
-
-    ctx.lineWidth = 0.85; ctx.strokeStyle = tentacleCol;
-    jelly.marginalTentacles.forEach((tentacle) => {
-      ctx.beginPath(); ctx.moveTo(tentacle[0].x, tentacle[0].y);
-      for (let i = 1; i < tentacle.length - 1; i++) ctx.quadraticCurveTo(tentacle[i].x, tentacle[i].y, (tentacle[i].x + tentacle[i + 1].x)/2, (tentacle[i].y + tentacle[i + 1].y)/2);
-      ctx.stroke();
-    });
-
-    ctx.translate(jelly.x, jelly.y); ctx.rotate(jelly.angle);
-    const squishY = 1 - jelly.contraction * 0.35; const squishX = 1 + jelly.contraction * 0.2;  
-
-    ctx.shadowBlur = isDark ? 16 : 8; ctx.shadowColor = strokeRim;
-    const gonadR = jelly.baseRadius * 0.32; ctx.fillStyle = innerCore;
-    for (let g = 0; g < 4; g++) {
-      const gAngle = (g * Math.PI / 2) + Math.PI / 4;
-      ctx.beginPath(); ctx.ellipse(Math.cos(gAngle)*(gonadR*0.85), Math.sin(gAngle)*(gonadR*0.6*squishY), gonadR*0.4, gonadR*0.28, gAngle, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    ctx.lineWidth = 0.7; ctx.strokeStyle = bodyGlow;
-    for (let c = 0; c < 8; c++) {
-      const cAngle = (c * Math.PI / 4) - Math.PI / 2;
-      ctx.beginPath(); ctx.moveTo(0, -jelly.baseRadius * 0.2);
-      ctx.quadraticCurveTo(Math.cos(cAngle)*jelly.baseRadius*0.6*squishX, Math.sin(cAngle)*jelly.baseRadius*0.6*squishY, Math.cos(cAngle)*jelly.baseRadius*0.92*squishX, Math.sin(cAngle)*jelly.baseRadius*0.75*squishY);
-      ctx.stroke();
     }
 
     ctx.beginPath();
-    ctx.moveTo(-jelly.baseRadius * squishX, 0);
-    ctx.bezierCurveTo(-jelly.baseRadius * 1.05 * squishX, -jelly.baseRadius * 1.35 * squishY, jelly.baseRadius * 1.05 * squishX, -jelly.baseRadius * 1.35 * squishY, jelly.baseRadius * squishX, 0);
-    const lobes = 6; const lobeStep = (jelly.baseRadius * 2 * squishX) / lobes;
-    for (let l = lobes; l >= 0; l--) {
-      const lx = -jelly.baseRadius * squishX + l * lobeStep;
-      ctx.quadraticCurveTo(lx + lobeStep / 2, 6 * squishY, lx, Math.sin((l / lobes) * Math.PI) * (3.5 * squishY));
+    for (let i = 0; i < pts.length; i++) {
+      const curr = pts[i];
+      const next = pts[(i + 1) % pts.length];
+      const midX = (curr.x + next.x) * 0.5;
+      const midY = (curr.y + next.y) * 0.5;
+      if (i === 0) {
+        const prev = pts[pts.length - 1];
+        ctx.moveTo((prev.x + curr.x) * 0.5, (prev.y + curr.y) * 0.5);
+      }
+      ctx.quadraticCurveTo(curr.x, curr.y, midX, midY);
     }
     ctx.closePath();
-
-    const grad = ctx.createRadialGradient(0, -jelly.baseRadius * 0.4, jelly.baseRadius * 0.1, 0, 0, jelly.baseRadius * 1.1);
-    grad.addColorStop(0, innerCore); grad.addColorStop(0.45, bodyGlow); grad.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = grad; ctx.fill();
-    ctx.lineWidth = 1.3; ctx.strokeStyle = strokeRim; ctx.stroke();
-    ctx.restore();
+    return { centerX, centerY, baseRx };
   }
 
-  function loop() { update(); draw(); requestAnimationFrame(loop); }
-  loop();
+  let tick = 0;
+
+  function render() {
+    tick++;
+    pointer.x += (pointer.tx - pointer.x) * 0.045;
+    pointer.y += (pointer.ty - pointer.y) * 0.045;
+
+    ctx.clearRect(0, 0, w, h);
+
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+
+    // Iluminación ambiental suave tipo estudio fotográfico
+    const ambGrad = ctx.createRadialGradient(
+      pointer.x, pointer.y, 40,
+      w * 0.5, h * 0.5, Math.max(w, h) * 0.85
+    );
+    if (isDark) {
+      ambGrad.addColorStop(0, 'rgba(255, 255, 255, 0.045)');
+      ambGrad.addColorStop(0.5, 'rgba(160, 166, 178, 0.015)');
+      ambGrad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+    } else {
+      ambGrad.addColorStop(0, 'rgba(255, 255, 255, 0.75)');
+      ambGrad.addColorStop(0.6, 'rgba(220, 224, 232, 0.25)');
+      ambGrad.addColorStop(1, 'rgba(200, 204, 212, 0)');
+    }
+    ctx.fillStyle = ambGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    structures.forEach((s) => {
+      ctx.save();
+      const geom = buildMorphPath(s, tick, 1);
+
+      // Gradiente metálico de cromo pulido que reacciona al ángulo del cursor
+      const lightAngle = Math.atan2(pointer.y - geom.centerY, pointer.x - geom.centerX);
+      const gx1 = geom.centerX - Math.cos(lightAngle) * geom.baseRx * 1.3;
+      const gy1 = geom.centerY - Math.sin(lightAngle) * geom.baseRx * 1.3;
+      const gx2 = geom.centerX + Math.cos(lightAngle) * geom.baseRx * 1.3;
+      const gy2 = geom.centerY + Math.sin(lightAngle) * geom.baseRx * 1.3;
+
+      const chromeGrad = ctx.createLinearGradient(gx1, gy1, gx2, gy2);
+      if (isDark) {
+        chromeGrad.addColorStop(0.0, 'rgba(28, 30, 35, 0.92)');
+        chromeGrad.addColorStop(0.22, 'rgba(215, 220, 230, 0.78)');
+        chromeGrad.addColorStop(0.36, 'rgba(42, 45, 52, 0.95)');
+        chromeGrad.addColorStop(0.54, 'rgba(255, 255, 255, 0.92)');
+        chromeGrad.addColorStop(0.72, 'rgba(72, 76, 86, 0.88)');
+        chromeGrad.addColorStop(0.88, 'rgba(228, 232, 240, 0.76)');
+        chromeGrad.addColorStop(1.0, 'rgba(24, 26, 30, 0.92)');
+      } else {
+        chromeGrad.addColorStop(0.0, 'rgba(40, 43, 50, 0.65)');
+        chromeGrad.addColorStop(0.24, 'rgba(255, 255, 255, 0.95)');
+        chromeGrad.addColorStop(0.42, 'rgba(78, 83, 92, 0.72)');
+        chromeGrad.addColorStop(0.60, 'rgba(255, 255, 255, 0.98)');
+        chromeGrad.addColorStop(0.78, 'rgba(54, 58, 66, 0.68)');
+        chromeGrad.addColorStop(1.0, 'rgba(195, 200, 208, 0.82)');
+      }
+
+      // Sombra volumétrica de la estructura tubular
+      ctx.shadowColor = isDark ? 'rgba(0, 0, 0, 0.85)' : 'rgba(20, 24, 32, 0.16)';
+      ctx.shadowBlur = 32;
+      ctx.shadowOffsetY = 14;
+
+      ctx.lineJoin = 'round';
+      ctx.lineCap = 'round';
+      ctx.lineWidth = s.thickness;
+      ctx.strokeStyle = chromeGrad;
+      ctx.stroke();
+
+      // Filo especular interno (brillo de cromo espejo)
+      ctx.shadowBlur = 0;
+      ctx.shadowOffsetY = 0;
+      ctx.lineWidth = 2.2;
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.42)' : 'rgba(255, 255, 255, 0.9)';
+      ctx.stroke();
+
+      // Contorno externo sutil de definición
+      ctx.lineWidth = 0.8;
+      ctx.strokeStyle = isDark ? 'rgba(255, 255, 255, 0.16)' : 'rgba(15, 18, 24, 0.22)';
+      ctx.stroke();
+
+      ctx.restore();
+    });
+
+    requestAnimationFrame(render);
+  }
+
+  render();
 })();
 </script>
 
 </body>
 </html>
-```<ElicitationsGroup>
-</ElicitationsGroup>
