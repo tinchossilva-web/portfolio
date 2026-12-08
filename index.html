@@ -8,11 +8,11 @@
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap');
 :root{--bg:#07090b;--ink:#f1f2f1;--muted:#92999d;--line:rgba(230,236,239,.2);--mono:'DM Mono',monospace;--sans:'Manrope',Arial,sans-serif}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}button{font:inherit;color:inherit}#world{position:fixed;inset:0;display:block;width:100%;height:100%;outline:none}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--ink);font-family:var(--sans)}button{font:inherit;color:inherit}#world{position:fixed;inset:0;display:block;width:100%;height:100%;outline:none;z-index:0}
 #ui{position:fixed;inset:0;pointer-events:none;z-index:5}.topbar{position:absolute;top:0;left:0;right:0;height:68px;padding:0 3.5vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.11);background:linear-gradient(180deg,rgba(4,5,6,.82),rgba(4,5,6,.08));backdrop-filter:blur(12px)}.brand{font-weight:700;font-size:12px;letter-spacing:.19em}.brand span{color:#aab1b5}.meta,.mono{font:9px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#a0a7aa}.topright{display:flex;align-items:center;gap:22px}.topright button,.ui-button{pointer-events:auto;border:1px solid var(--line);background:rgba(12,14,16,.7);padding:9px 13px;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:.2s}.topright button:hover,.ui-button:hover{background:#eceeed;color:#101315}.bottom-left{position:absolute;left:3.5vw;bottom:4vh;display:flex;flex-direction:column;gap:8px}.controls{font:9px var(--mono);letter-spacing:.1em;color:#a1a7aa;text-transform:uppercase;text-shadow:0 2px 10px #000}.bottom-right{position:absolute;right:3.5vw;bottom:4vh;text-align:right}.hint{font:10px var(--mono);letter-spacing:.13em;color:#e4e7e7;text-transform:uppercase;text-shadow:0 2px 12px #000;min-height:14px}.coords{font:8px var(--mono);letter-spacing:.12em;color:#858d91;margin-top:7px}.crosshair{position:absolute;left:50%;top:50%;width:18px;height:18px;transform:translate(-50%,-50%);opacity:.72}.crosshair:before,.crosshair:after{content:"";position:absolute;background:#f1f3f2;box-shadow:0 0 8px rgba(255,255,255,.4)}.crosshair:before{width:1px;height:18px;left:8px;top:0}.crosshair:after{height:1px;width:18px;top:8px;left:0}.space-label{position:absolute;left:3.5vw;top:88px;font:9px var(--mono);letter-spacing:.16em;color:#e4e7e7;text-transform:uppercase}.return-btn{position:absolute;right:3.5vw;top:84px;display:none}.touch-pad{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:none;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,42px);gap:5px;pointer-events:auto}.touch-pad button{border:1px solid rgba(255,255,255,.25);background:rgba(8,10,12,.55);font-size:17px;touch-action:none}.touch-pad button:active{background:rgba(230,235,236,.25)}
-.layer{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:rgba(4,5,6,.62);backdrop-filter:blur(13px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;pointer-events:auto}.layer.show{opacity:1;visibility:visible}.intro-card{width:min(680px,88vw);padding:clamp(28px,5vw,64px);border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(25,29,32,.96),rgba(7,9,10,.96));box-shadow:0 25px 120px rgba(0,0,0,.65)}.eyebrow{font:9px var(--mono);letter-spacing:.2em;color:#aeb5b8;text-transform:uppercase}.intro-card h1{font-size:clamp(48px,9vw,108px);font-weight:400;letter-spacing:-.085em;line-height:.86;margin:23px 0 22px}.intro-card h1 span{display:block;color:#969fa3}.intro-card p{max-width:430px;color:#b3b9bb;font-size:13px;line-height:1.8}.intro-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px}.start{border:1px solid rgba(255,255,255,.62);background:#e9eceb;color:#101315;padding:14px 20px;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;cursor:pointer}.start:hover{background:#fff}.small-note{font:8px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#818a8e;text-align:right;line-height:1.8}
+.layer{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:rgba(4,5,6,.62);backdrop-filter:blur(13px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s;pointer-events:auto}.layer.show{opacity:1;visibility:visible}#intro{z-index:100;pointer-events:auto}#intro .intro-card{pointer-events:auto;position:relative;z-index:101}.intro-card{width:min(680px,88vw);padding:clamp(28px,5vw,64px);border:1px solid rgba(255,255,255,.2);background:linear-gradient(145deg,rgba(25,29,32,.96),rgba(7,9,10,.96));box-shadow:0 25px 120px rgba(0,0,0,.65)}.eyebrow{font:9px var(--mono);letter-spacing:.2em;color:#aeb5b8;text-transform:uppercase}.intro-card h1{font-size:clamp(48px,9vw,108px);font-weight:400;letter-spacing:-.085em;line-height:.86;margin:23px 0 22px}.intro-card h1 span{display:block;color:#969fa3}.intro-card p{max-width:430px;color:#b3b9bb;font-size:13px;line-height:1.8}.intro-bottom{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-top:32px}.start{position:relative;z-index:102;pointer-events:auto;touch-action:manipulation;-webkit-appearance:none;appearance:none;border:1px solid rgba(255,255,255,.62);background:#e9eceb;color:#101315;padding:14px 20px;font:10px var(--mono);letter-spacing:.13em;text-transform:uppercase;cursor:pointer}.start:hover{background:#fff}.small-note{font:8px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:#818a8e;text-align:right;line-height:1.8}
 #detail{position:fixed;inset:0;z-index:12;display:none;overflow:auto;padding:clamp(84px,11vh,130px) 8vw 60px;background:rgba(5,7,8,.95);backdrop-filter:blur(24px);pointer-events:auto}#detail.open{display:block;animation:fadein .35s ease}@keyframes fadein{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}.detail-top{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px}.detail h2{font-size:clamp(38px,6vw,76px);font-weight:400;letter-spacing:-.075em;line-height:.98;margin:32px 0 18px;max-width:900px}.detail-summary{font-size:14px;line-height:1.8;color:#b3b9bb;max-width:760px}.detail-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;margin-top:42px}.detail-image{min-height:260px;border:1px solid rgba(255,255,255,.16);background:radial-gradient(ellipse at 50% 35%,#475055,#111719 68%,#07090a);display:flex;align-items:center;justify-content:center;color:#dce0e0}.detail-mark{font-size:clamp(40px,8vw,100px);font-weight:300;letter-spacing:-.09em;text-shadow:0 10px 30px #000}.specs{display:grid;grid-template-columns:1fr 1fr;gap:20px}.spec{border-top:1px solid var(--line);padding-top:11px}.spec b{font:9px var(--mono);letter-spacing:.13em;color:#aab1b4}.spec p{font-size:12px;color:#c2c7c8;line-height:1.65;margin:8px 0 0}.detail-close{border:1px solid var(--line);background:transparent;padding:10px 13px;font:9px var(--mono);letter-spacing:.1em;cursor:pointer}.detail-close:hover{background:#e9eceb;color:#101315}
-#unsupported{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:#080a0c;padding:30px;text-align:center;color:#eee;font:13px var(--sans);line-height:1.8}
+#unsupported{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;background:#080a0c;padding:30px;text-align:center;color:#eee;font:13px var(--sans);line-height:1.8}
 @media(max-width:700px){.topbar{height:58px;padding:0 17px}.meta{display:none}.topright{gap:8px}.topright .mono{font-size:8px}.topright button{padding:8px}.space-label{top:72px;left:17px}.bottom-left{left:17px;bottom:14px}.bottom-right{right:17px;bottom:14px}.controls{font-size:8px}.touch-pad{display:grid}.detail-grid{grid-template-columns:1fr;gap:25px}.specs{grid-template-columns:1fr 1fr}.return-btn{right:17px;top:68px}.intro-bottom{align-items:flex-start;flex-direction:column}.small-note{text-align:left}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
@@ -24,14 +24,33 @@
  <div class="space-label" id="space-label">MUSEO / VESTÍBULO · ATRIO</div>
  <div class="crosshair"></div>
  <button class="ui-button return-btn" id="return">← VOLVER AL ATRIO</button>
- <div class="bottom-left"><div class="hint" id="interaction-hint">DESCUBRÍ EL RECORRIDO</div><div class="controls">W A S D — CAMINAR &nbsp; / &nbsp; SHIFT — CORRER &nbsp; / &nbsp; RATÓN — MIRAR &nbsp; / &nbsp; E — INSPECCIONAR</div></div>
+ <div class="bottom-left"><div class="hint" id="interaction-hint">DESCUBRÍ EL RECORRIDO</div><div class="controls">W A S D — CAMINAR &nbsp; / &nbsp; SHIFT — CORRER &nbsp; / &nbsp; RATÓN — MIRAR &nbsp; / &nbsp; E — INTERACTUAR / SENTARSE</div></div>
  <div class="bottom-right"><div class="hint" id="target-hint">ORIENTATE</div><div class="coords">34°32′ S / 58°26′ W<br>BUENOS AIRES · ARGENTINA</div></div>
  <div class="touch-pad" id="touch-pad"><span></span><button data-move="forward">↑</button><span></span><button data-move="left">←</button><button data-move="back">↓</button><button data-move="right">→</button></div>
 </div>
-<div class="layer show" id="intro"><div class="intro-card"><div class="eyebrow">MARTÍN SILVA / FADU · UBA / BUENOS AIRES</div><h1>Descendé.<br><span>Entrá al museo.</span></h1><p>Una estación subterránea, un andén y una puerta que cambia de escala. SILVA / MIND se descubre caminando: cruzá el acceso, atravesá el vagón y explorá las galerías a tu propio ritmo.</p><div class="intro-bottom"><button class="start" id="start">DESCENDER AL MUSEO ↗</button><div class="small-note">WASD PARA CAMINAR<br>SHIFT PARA CORRER<br>RATÓN PARA MIRAR<br>E PARA INSPECCIONAR</div></div></div></div>
+<div class="layer show" id="intro"><div class="intro-card"><div class="eyebrow">MARTÍN SILVA / FADU · UBA / BUENOS AIRES</div><h1>Descendé.<br><span>Entrá al museo.</span></h1><p>Una estación subterránea, un andén y una puerta que cambia de escala. SILVA / MIND se descubre caminando: cruzá el acceso, atravesá el vagón y explorá las galerías a tu propio ritmo.</p><div class="intro-bottom"><button class="start" id="start" type="button">DESCENDER AL MUSEO ↗</button><div class="small-note">WASD PARA CAMINAR<br>SHIFT PARA CORRER<br>RATÓN PARA MIRAR<br>E PARA INSPECCIONAR O SENTARTE</div></div></div></div>
 <div id="detail"><div class="detail-top"><span class="mono" id="detail-code">PIEZA / 001</span><button class="detail-close" id="close-detail">× CERRAR PIEZA</button></div><h2 id="detail-title"></h2><p class="detail-summary" id="detail-summary"></p><div class="detail-grid"><div class="detail-image"><div class="detail-mark" id="detail-mark">S/M</div></div><div class="specs" id="detail-specs"></div></div></div>
-<div class="layer" id="pause"><div class="intro-card"><div class="eyebrow">MUSEO / EN PAUSA</div><h1>Hacé una<br><span>pausa.</span></h1><p>El museo está en pausa. Volvé a entrar para continuar el recorrido.</p><div class="intro-bottom"><button class="start" id="resume">CONTINUAR ↗</button><div class="small-note">ESC PARA PAUSAR<br>WASD PARA CAMINAR<br>SHIFT PARA CORRER<br>RATÓN PARA MIRAR</div></div></div></div>
+<div class="layer" id="pause"><div class="intro-card"><div class="eyebrow">MUSEO / EN PAUSA</div><h1>Hacé una<br><span>pausa.</span></h1><p>El museo está en pausa. Volvé a entrar para continuar el recorrido.</p><div class="intro-bottom"><button class="start" id="resume" type="button">CONTINUAR ↗</button><div class="small-note">ESC PARA PAUSAR<br>WASD PARA CAMINAR<br>SHIFT PARA CORRER<br>RATÓN PARA MIRAR</div></div></div></div>
 <div id="unsupported">No se pudo cargar el entorno 3D. Revisá tu conexión a internet y volvé a abrir este archivo en Safari o Chrome.</div>
+<script>
+// El acceso queda enlazado de forma independiente al motor 3D para evitar botones inertes
+// si el navegador tarda en cargar WebGL o el bloqueo del puntero no está disponible.
+(() => {
+ const button = document.getElementById('start');
+ if (!button) return;
+ button.addEventListener('click', () => {
+  if (typeof window.__silvaStartMuseum === 'function') {
+   window.__silvaStartMuseum();
+  } else {
+   const issue = document.getElementById('unsupported');
+   if (issue) {
+    issue.textContent = 'El museo todavía no pudo iniciar el entorno 3D. Recargá el archivo y abrilo en Safari o Chrome con conexión a internet. Si el problema continúa, puede que WebGL esté desactivado en el navegador.';
+    issue.style.display = 'flex';
+   }
+  }
+ });
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (() => {
@@ -80,8 +99,16 @@
  const camera = new THREE.PerspectiveCamera(72,window.innerWidth/window.innerHeight,0.08,140);
  camera.position.set(0,3.98,32.8);
  camera.rotation.order = 'YXZ';
- const renderer = new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',alpha:false,stencil:false,depth:true});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.0));
+ let renderer;
+ try {
+  renderer = new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',alpha:false,stencil:false,depth:true});
+ } catch (error) {
+  console.error('No se pudo crear el contexto WebGL:', error);
+  $('unsupported').textContent='Tu navegador no pudo iniciar WebGL. Abrí este archivo en una versión actualizada de Safari o Chrome y verificá que la aceleración gráfica esté habilitada.';
+  $('unsupported').style.display='flex';
+  return;
+ }
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));
  renderer.setSize(window.innerWidth,window.innerHeight);
  renderer.outputColorSpace = THREE.SRGBColorSpace;
  renderer.shadowMap.enabled = false;
@@ -145,11 +172,14 @@
  const world = new THREE.Group(); scene.add(world);
  const interactables=[];
  const obstacles=[];
+ const solidWalls=[];
+ const seating=[];
+ let isSeated=false,seatedOn=null,seatMotion=null;
  let sculptureCore=null;
  const raycaster=new THREE.Raycaster();
  raycaster.far=9.5;
  const center=new THREE.Vector2(0,0);
- let yaw=0,pitch=-.16,currentRoom=-99,target=null,locked=false,dragging=false,lastPointer=null,modalOpen=false;
+ let yaw=0,pitch=-.16,currentRoom=-99,target=null,locked=false,gameActive=false,hadPointerLock=false,dragging=false,lastPointer=null,modalOpen=false;
  camera.rotation.set(pitch,yaw,0,'YXZ');
  const keys={};
  let prevTime=performance.now();
@@ -161,7 +191,16 @@
  function cachedGeometry(cache,key,create){let g=cache.get(key);if(!g){g=create();cache.set(key,g);}return g;}
  function box(parent,x,y,z,w,h,d,material,rotationY=0){
   const key=[w,h,d].join('|');const geometry=cachedGeometry(boxGeometryCache,key,()=>new THREE.BoxGeometry(w,h,d));
-  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.y=rotationY;mesh.castShadow=false;mesh.receiveShadow=false;parent.add(mesh);return mesh;
+  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.y=rotationY;mesh.castShadow=false;mesh.receiveShadow=false;parent.add(mesh);
+  // Los muros estructurales generan colisión física; paneles decorativos y piezas bajas no.
+  if((material===mats.wall||material===mats.wallLight)&&h>=2.4&&Math.max(w,d)>=2.8){
+   parent.updateWorldMatrix(true,false);
+   const center=new THREE.Vector3(x,0,z);parent.localToWorld(center);
+   const q=parent.getWorldQuaternion(new THREE.Quaternion()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),rotationY));
+   const ax=new THREE.Vector3(w/2,0,0).applyQuaternion(q),az=new THREE.Vector3(0,0,d/2).applyQuaternion(q);
+   solidWalls.push({x:center.x,z:center.z,hx:Math.abs(ax.x)+Math.abs(az.x),hz:Math.abs(ax.z)+Math.abs(az.z)});
+  }
+  return mesh;
  }
  function cyl(parent,x,y,z,rt,rb,h,material,segments=32){
   const key=[rt,rb,h,segments].join('|');const geometry=cachedGeometry(cylinderGeometryCache,key,()=>new THREE.CylinderGeometry(rt,rb,h,segments));
@@ -172,7 +211,7 @@
   const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.x=rotationX;mesh.castShadow=false;mesh.receiveShadow=false;parent.add(mesh);return mesh;
  }
  function makeTextTexture(lines,opts={}){
-  const c=document.createElement('canvas');c.width=1024;c.height=512;const ctx=c.getContext('2d');
+  const c=document.createElement('canvas');c.width=2048;c.height=1024;const ctx=c.getContext('2d');
   ctx.fillStyle=opts.bg||'#111619';ctx.fillRect(0,0,c.width,c.height);
   ctx.strokeStyle='rgba(225,232,234,.42)';ctx.lineWidth=2;ctx.strokeRect(18,18,c.width-36,c.height-36);
   ctx.fillStyle=opts.eyebrow||'#9ca7ab';ctx.font='22px monospace';ctx.letterSpacing='3px';ctx.fillText(opts.kicker||'SILVA / MIND',54,85);
@@ -186,41 +225,35 @@
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),material);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
  }
  function makeWayfindingTexture(title,subtitle,route='0',arrow='→'){
-  const c=document.createElement('canvas');c.width=1280;c.height=320;const ctx=c.getContext('2d');
-  const bg=ctx.createLinearGradient(0,0,0,320);bg.addColorStop(0,'#15191b');bg.addColorStop(1,'#0c0f11');ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
-  ctx.fillStyle='#778085';ctx.fillRect(0,0,c.width,5);ctx.fillRect(0,315,c.width,5);
-  ctx.fillStyle='#e7ebec';ctx.beginPath();ctx.arc(112,160,61,0,Math.PI*2);ctx.fill();
+  // Señalética de alta resolución, con proporciones y jerarquía consistentes.
+  const c=document.createElement('canvas');c.width=2560;c.height=480;const ctx=c.getContext('2d');
+  ctx.fillStyle='#101315';ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle='#747d81';ctx.fillRect(0,0,c.width,7);ctx.fillRect(0,473,c.width,7);
+  ctx.strokeStyle='rgba(235,240,241,.22)';ctx.lineWidth=2;ctx.strokeRect(14,14,c.width-28,c.height-28);
+  ctx.fillStyle='#e9edee';ctx.beginPath();ctx.arc(180,240,112,0,Math.PI*2);ctx.fill();
   const routeText=String(route).slice(0,3);ctx.fillStyle='#111416';ctx.textAlign='center';ctx.textBaseline='middle';
-  const routeSize=routeText.length>2?30:routeText.length>1?38:52;ctx.font=`700 ${routeSize}px Arial`;ctx.fillText(routeText,112,162);
-  ctx.fillStyle='#60696e';ctx.fillRect(215,61,2,198);
-  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#969fa3';ctx.font='bold 20px Arial';ctx.fillText('SILVA / MIND   ·   RED DE GALERÍAS',258,83);
-  let size=68;ctx.font=`700 ${size}px Arial`;while(ctx.measureText(title).width>800&&size>34){size-=2;ctx.font=`700 ${size}px Arial`;}
-  ctx.fillStyle='#f0f2f2';ctx.fillText(title,258,176);
-  ctx.fillStyle='#aeb6b9';ctx.font='25px Arial';ctx.fillText(subtitle,260,231);
-  ctx.fillStyle='#e8ebec';ctx.textAlign='center';ctx.font='bold 76px Arial';ctx.fillText(arrow,1175,193);
-  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=2;return tex;
- }
- function stationSign(parent,x,y,z,w,h,title,subtitle,route='0',rotationY=0,arrow='→'){
-  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rotationY;parent.add(g);
-  box(g,0,0,-.045,w+.14,h+.14,.11,mats.steelDark);
-  box(g,0,0,.014,w+.08,h+.08,.045,mats.black);
-  const tex=makeWayfindingTexture(title,subtitle,route,arrow);
-  const face=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));face.position.z=.04;g.add(face);
-  box(g,0,h/2+.047,.028,w+.10,.018,.035,mats.steel);
-  return g;
+  const routeSize=routeText.length>2?50:routeText.length>1?66:82;ctx.font=`700 ${routeSize}px Arial, Helvetica, sans-serif`;ctx.fillText(routeText,180,242);
+  ctx.fillStyle='#5a6367';ctx.fillRect(365,76,3,328);
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#9ca6aa';ctx.font='500 34px Arial, Helvetica, sans-serif';ctx.fillText('SILVA / MIND     ·     RED DE GALERÍAS',435,112);
+  let size=112;ctx.font=`700 ${size}px Arial, Helvetica, sans-serif`;
+  while(ctx.measureText(title).width>1700&&size>58){size-=3;ctx.font=`700 ${size}px Arial, Helvetica, sans-serif`;}
+  ctx.fillStyle='#f2f4f4';ctx.fillText(title,435,258);
+  ctx.fillStyle='#b5bdc0';ctx.font='500 42px Arial, Helvetica, sans-serif';ctx.fillText(subtitle,440,340);
+  ctx.fillStyle='#e8ecec';ctx.textAlign='center';ctx.font='bold 126px Arial, Helvetica, sans-serif';ctx.fillText(arrow,2370,284);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;return tex;
  }
  function makeDirectoryTexture(){
-  const c=document.createElement('canvas');c.width=900;c.height=1280;const ctx=c.getContext('2d');
+  const c=document.createElement('canvas');c.width=1600;c.height=2000;const ctx=c.getContext('2d');
   ctx.fillStyle='#101315';ctx.fillRect(0,0,c.width,c.height);
-  ctx.fillStyle='#7e878b';ctx.fillRect(0,0,900,7);ctx.fillRect(0,1273,900,7);
-  ctx.fillStyle='#aeb7ba';ctx.font='bold 25px Arial';ctx.fillText('SILVA / MIND   ·   BUENOS AIRES',58,88);
-  ctx.fillStyle='#f1f3f3';ctx.font='bold 70px Arial';ctx.fillText('DIRECTORIO',58,188);
-  ctx.fillStyle='#aeb7ba';ctx.font='23px Arial';ctx.fillText('MUSEO DIGITAL  /  RECORRIDO ABIERTO',61,238);
+  ctx.fillStyle='#788185';ctx.fillRect(0,0,c.width,10);ctx.fillRect(0,c.height-10,c.width,10);
+  ctx.fillStyle='#aeb7ba';ctx.font='500 42px Arial, Helvetica, sans-serif';ctx.fillText('SILVA / MIND     ·     BUENOS AIRES',100,145);
+  ctx.fillStyle='#f1f3f3';ctx.font='700 116px Arial, Helvetica, sans-serif';ctx.fillText('DIRECTORIO',100,300);
+  ctx.fillStyle='#aeb7ba';ctx.font='36px Arial, Helvetica, sans-serif';ctx.fillText('MUSEO DIGITAL  /  RECORRIDO ABIERTO',105,385);
   const rows=[['00','VESTÍBULO','PERFIL · MARTÍN SILVA'],['01','GRÁFICA','IMAGEN · COMUNICACIÓN'],['02','OBJETOS','DISEÑO INDUSTRIAL'],['03','EXPERIMENTOS','ESTUDIOS DIGITALES'],['04','ARCHIVO','PROCESO · INVESTIGACIÓN'],['05','LATE CALL','ARCHIVO DE MARCA']];
-  rows.forEach((r,i)=>{const y=354+i*139;ctx.fillStyle='#e7ebec';ctx.beginPath();ctx.arc(91,y-12,34,0,Math.PI*2);ctx.fill();ctx.fillStyle='#111416';ctx.font='bold 24px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(r[0],91,y-11);ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#f0f2f2';ctx.font='bold 37px Arial';ctx.fillText(r[1],155,y-4);ctx.fillStyle='#aeb7ba';ctx.font='21px Arial';ctx.fillText(r[2],157,y+31);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(58,y+61,780,1);});
-  ctx.fillStyle='#e7ebec';ctx.fillRect(58,1195,20,20);ctx.fillStyle='#e5e9ea';ctx.font='bold 20px Arial';ctx.fillText('ESTÁS AQUÍ  ·  ACCESO',96,1213);
-  ctx.fillStyle='#969fa3';ctx.font='19px Arial';ctx.fillText('FADU · UBA  /  ARGENTINA',58,1248);
-  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=2;return tex;
+  rows.forEach((r,i)=>{const y=560+i*220;ctx.fillStyle='#e7ebec';ctx.beginPath();ctx.arc(160,y-22,52,0,Math.PI*2);ctx.fill();ctx.fillStyle='#111416';ctx.font='700 37px Arial, Helvetica, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(r[0],160,y-20);ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#f0f2f2';ctx.font='700 62px Arial, Helvetica, sans-serif';ctx.fillText(r[1],275,y-4);ctx.fillStyle='#aeb7ba';ctx.font='34px Arial, Helvetica, sans-serif';ctx.fillText(r[2],278,y+52);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(100,y+98,1400,2);});
+  ctx.fillStyle='#e7ebec';ctx.fillRect(100,1900,32,32);ctx.fillStyle='#e5e9ea';ctx.font='700 31px Arial, Helvetica, sans-serif';ctx.fillText('ESTÁS AQUÍ  ·  ACCESO',160,1928);
+  ctx.fillStyle='#969fa3';ctx.font='29px Arial, Helvetica, sans-serif';ctx.fillText('FADU · UBA  /  ARGENTINA',100,1980);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();tex.generateMipmaps=true;tex.minFilter=THREE.LinearMipmapLinearFilter;tex.magFilter=THREE.LinearFilter;return tex;
  }
  function addStrip(parent,x,y,z,w,h,d,material){return box(parent,x,y,z,w,h,d,material);}
 
@@ -377,14 +410,12 @@
  box(profileBacking,0,0,0,3.85,.98,.18,mats.black);
  box(profileBacking,0,0,.11,3.72,.88,.035,mats.steelDark);
  stationSign(profileBacking,0,0,.14,3.48,.62,'MARTÍN SILVA','DISEÑO INDUSTRIAL  /  FADU · UBA','MS',0,'→');
- // Directorio de líneas montado como cartel esmaltado de estación.
- box(world,5.75,2.58,8.28,2.72,3.22,.18,mats.steelDark);
- box(world,5.75,.11,8.28,1.35,.20,.86,mats.steelDark);
- box(world,4.72,.55,8.28,.10,.92,.12,mats.steelDark);
- box(world,6.78,.55,8.28,.10,.92,.12,mats.steelDark);
- box(world,5.75,2.58,8.175,2.62,3.12,.08,mats.black);
+ // Directorio mural: acompaña la circulación y queda fuera del eje de entrada.
+ const directoryBoard=new THREE.Group();directoryBoard.position.set(21.72,2.72,7.0);directoryBoard.rotation.y=-Math.PI/2;world.add(directoryBoard);
+ box(directoryBoard,0,0,0,2.84,3.32,.20,mats.steelDark);
+ box(directoryBoard,0,0,.115,2.72,3.20,.065,mats.black);
  const directoryMat=new THREE.MeshBasicMaterial({map:makeDirectoryTexture(),side:THREE.DoubleSide});
- const directory=new THREE.Mesh(new THREE.PlaneGeometry(2.48,3.00),directoryMat);directory.position.set(5.75,2.58,8.38);world.add(directory);
+ const directory=new THREE.Mesh(new THREE.PlaneGeometry(2.62,3.08),directoryMat);directory.position.set(0,0,.16);directoryBoard.add(directory);
  // Isla escultórica central: volumen cromado suspendido, entre objeto y holograma.
  const monolith=new THREE.Group();monolith.position.set(0,0,-.7);world.add(monolith);
  cyl(monolith,0,.20,0,1.52,1.60,.32,mats.black,48);
@@ -402,27 +433,64 @@
  const holoRing2=new THREE.Mesh(new THREE.TorusGeometry(1.35,.008,6,120),holoRingMat);holoRing2.rotation.set(.8,.25,.1);holoRing2.position.y=.48;sculpture.add(holoRing2);
  // Placas escultóricas suspendidas en el vacío central para dar escala y profundidad.
  obstacles.push({x:0,z:-.7,r:1.72});
- // Mobiliario del atrio: bancos de silueta fluida y mesa escultórica en acero y negro mineral.
+ // Mobiliario del atrio: bancos topográficos, inspirados en la continuidad de la superficie y el paisaje.
+ // Referencia formal: asientos sinusoidales/topográficos en hormigón premoldeado, reinterpretados en grafito.
+ const benchMaterial=new THREE.MeshStandardMaterial({color:0x555b5e,roughness:.91,metalness:.035});
+ const benchEdgeMaterial=new THREE.MeshStandardMaterial({color:0x171b1d,roughness:.48,metalness:.62});
  function softPlanShape(length,width){
-  const a=length/2,b=width/2;const sh=new THREE.Shape();
-  sh.moveTo(-a+.34,-b);sh.bezierCurveTo(-a+.02,-b,-a,-b+.18,-a,-b+.42);
-  sh.bezierCurveTo(-a+.04,b-.12,-a+.02,b,-a+.36,b);
-  sh.bezierCurveTo(a-.26,b,a,b-.15,a,b-.38);
-  sh.bezierCurveTo(a-.04,-b+.15,a-.08,-b,a-.40,-b);sh.closePath();return sh;
+  const a=length/2,b=width/2,sh=new THREE.Shape();
+  sh.moveTo(-a+.38,-b);sh.bezierCurveTo(-a+.05,-b,-a,-b+.18,-a,-b+.42);
+  sh.bezierCurveTo(-a+.05,b-.12,-a+.02,b,-a+.38,b);
+  sh.bezierCurveTo(a-.28,b,a,b-.16,a,b-.40);
+  sh.bezierCurveTo(a-.05,-b+.15,a-.08,-b,a-.42,-b);sh.closePath();return sh;
  }
- function sculpturalBench(x,z,rotation=0){
-  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;world.add(g);
-  const topGeo=new THREE.ExtrudeGeometry(softPlanShape(3.35,.92),{depth:.24,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.075,bevelThickness:.07});
-  const top=new THREE.Mesh(topGeo,mats.black);top.rotation.x=-Math.PI/2;top.position.y=.58;g.add(top);
-  const edgeGeo=new THREE.ExtrudeGeometry(softPlanShape(3.40,.96),{depth:.035,bevelEnabled:true,bevelSegments:2,bevelSize:.025,bevelThickness:.018});
-  const edge=new THREE.Mesh(edgeGeo,mats.steelDark);edge.rotation.x=-Math.PI/2;edge.position.y=.56;g.add(edge);
-  [-1.15,1.15].forEach((sx)=>{
-   tubeBetween(g,[new THREE.Vector3(sx-.26,.05,-.18),new THREE.Vector3(sx-.18,.24,-.10),new THREE.Vector3(sx,.49,0),new THREE.Vector3(sx+.17,.57,.12)],.065,mats.chrome,18);
-   tubeBetween(g,[new THREE.Vector3(sx+.26,.05,.18),new THREE.Vector3(sx+.18,.24,.10),new THREE.Vector3(sx,.49,0),new THREE.Vector3(sx-.17,.57,-.12)],.065,mats.chrome,18);
-  });
-  obstacles.push({x,z,r:1.25});return g;
+ function topographicBenchGeometry(length=4.8,width=1.35,phase=0){
+  const nx=48,nz=16,verts=[],indices=[],rows=nz+1;
+  const topY=(u,v)=>.50+.052*Math.sin(u*Math.PI*2.0+phase)+.028*Math.cos(u*Math.PI*3.1+v*2.2)+.018*Math.cos(v*Math.PI*2.0);
+  const coords=[];
+  for(let i=0;i<=nx;i++){
+   const u=i/nx,xx=(u-.5)*length;
+   const half=width*.5*(.91+.09*Math.cos(u*Math.PI*2.0+phase));
+   for(let j=0;j<=nz;j++){
+    const v=j/nz,zz=(v*2-1)*half;
+    coords.push([xx,zz,topY(u,v)]);
+   }
+  }
+  for(const [x,z,y] of coords)verts.push(x,y,z);
+  const topCount=verts.length/3;
+  for(const [x,z] of coords)verts.push(x,.105,z);
+  for(let i=0;i<nx;i++)for(let j=0;j<nz;j++){
+   const a=i*rows+j,b=(i+1)*rows+j,c=a+1,d=b+1;
+   indices.push(a,c,b,b,c,d);
+   const aa=topCount+a,bb=topCount+b,cc=topCount+c,dd=topCount+d;
+   indices.push(aa,bb,cc,bb,dd,cc);
+  }
+  // Cierres de los cuatro cantos: volumen macizo, no una lámina.
+  for(let i=0;i<nx;i++){
+   const a=i*rows,b=(i+1)*rows,aa=topCount+a,bb=topCount+b;
+   const c=i*rows+nz,d=(i+1)*rows+nz,cc=topCount+c,dd=topCount+d;
+   indices.push(a,b,aa,b,bb,aa,c,cc,d,d,cc,dd);
+  }
+  for(let j=0;j<nz;j++){
+   const a=j,b=j+1,aa=topCount+a,bb=topCount+b;
+   const c=nx*rows+j,d=nx*rows+j+1,cc=topCount+c,dd=topCount+d;
+   indices.push(a,aa,b,b,aa,bb,c,d,cc,d,dd,cc);
+  }
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(verts,3));geo.setIndex(indices);geo.computeVertexNormals();geo.computeBoundingSphere();return geo;
  }
- sculpturalBench(-4.15,-2.75,-.22);sculpturalBench(4.15,-2.75,.22);
+ function sculpturalBench(x,z,phase=0,rotation=0){
+  const length=4.8,width=1.36;const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;world.add(g);
+  const baseGeo=new THREE.ExtrudeGeometry(softPlanShape(length+.06,width+.06),{depth:.17,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.045,bevelThickness:.025});
+  const base=new THREE.Mesh(baseGeo,benchEdgeMaterial);base.rotation.x=-Math.PI/2;base.position.y=.015;g.add(base);
+  const seat=new THREE.Mesh(topographicBenchGeometry(length,width,phase),benchMaterial);seat.position.y=0;seat.castShadow=false;seat.receiveShadow=false;g.add(seat);
+  // Línea de apoyo continua y oscura: separa la masa de hormigón del pavimento.
+  const supportPts=[new THREE.Vector3(-2.1,.12,0),new THREE.Vector3(-1.25,.10,.06),new THREE.Vector3(0,.13,-.04),new THREE.Vector3(1.25,.10,.06),new THREE.Vector3(2.1,.12,0)];
+  tubeBetween(g,supportPts,.035,benchEdgeMaterial,28);
+  solidWalls.push({x,z,hx:length*.5,hz:width*.5});
+  const seatData={x,z,yaw:0,standZ:z+width*.5+.80,width,length,label:'BANCO TOPOGRÁFICO'};seating.push(seatData);
+  return g;
+ }
+ sculpturalBench(-5.35,6.0,.25,-.08);sculpturalBench(5.35,6.0,1.45,.08);
  function sculpturalTable(x,z){
   const g=new THREE.Group();g.position.set(x,0,z);world.add(g);
   const geo=new THREE.ExtrudeGeometry(softPlanShape(2.55,1.32),{depth:.16,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.09,bevelThickness:.07});
@@ -432,24 +500,8 @@
   [-.78,.78].forEach((sx)=>tubeBetween(g,[new THREE.Vector3(sx*1.3,.04,-.28),new THREE.Vector3(sx,.35,-.10),new THREE.Vector3(sx*.76,.76,0)],.065,mats.steelDark,18));
   obstacles.push({x,z,r:1.0});return g;
  }
- const atriumTable=sculpturalTable(5.3,4.2);
- function makeEyewear(x,z,variant=0){
-  const g=new THREE.Group();g.position.set(x,1.02,z);g.rotation.x=-Math.PI/2;g.rotation.z=variant===1?.12:variant===2?-.10:0;world.add(g);
-  const frameMat=variant===1?mats.chrome:mats.black;
-  const lensMat=new THREE.MeshPhysicalMaterial({color:variant===2?0x92999c:0x343a3d,transparent:true,opacity:.70,roughness:.18,metalness:.25,side:THREE.DoubleSide});
-  const radius=variant===2?.31:.24;
-  [-1,1].forEach(side=>{
-   const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,variant===1?.045:.032,8,32),frameMat);
-   ring.position.x=side*(variant===2?.40:.34);ring.scale.set(variant===0?1.25:variant===1?1.05:1.18,variant===1?.76:1,1);g.add(ring);
-   const lens=new THREE.Mesh(new THREE.CircleGeometry(radius*.94,28),lensMat);lens.position.set(ring.position.x,0,.005);lens.scale.copy(ring.scale);g.add(lens);
-  });
-  tubeBetween(g,[new THREE.Vector3(-.10,0,0),new THREE.Vector3(0,.045,.015),new THREE.Vector3(.10,0,0)],.026,mats.chrome,12);
-  [-1,1].forEach(side=>tubeBetween(g,[new THREE.Vector3(side*.66,0,0),new THREE.Vector3(side*.82,-.02,-.18),new THREE.Vector3(side*.78,-.03,-.43)],.023,mats.chrome,14));
-  const item={code:`ACCESORIO / ${String(variant+1).padStart(2,'0')}`,title:['Anteojos de forma envolvente','Anteojos escultóricos','Anteojos geométricos'][variant],desc:'Objeto experimental de la mesa del atrio. Pieza conceptual de accesorio; se presenta como estudio de forma, volumen y materialidad.',mark:'S/M',specs:[['TIPO','Accesorio experimental.'],['MATERIAL','Acabado cromado, negro y lentes ahumados.'],['ESTADO','Objeto de ambientación para explorar la identidad formal del museo.']]};
-  const hit=new THREE.Mesh(new THREE.BoxGeometry(1.12,.22,.72),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));hit.position.set(x,1.1,z);hit.userData={kind:'exhibit',item};world.add(hit);interactables.push(hit);
-  return g;
- }
- makeEyewear(4.65,4.12,0);makeEyewear(5.35,4.10,1);makeEyewear(6.03,4.18,2);
+ // La mesa queda como pieza de mobiliario; se retiran los anteojos del atrio.
+ sculpturalTable(5.35,2.25);
  // Arte mural negro con textura de hendido; es ambientación arquitectónica, no contenido de proyecto.
  function makeReliefTexture(){
   const c=document.createElement('canvas');c.width=768;c.height=512;const ctx=c.getContext('2d');
@@ -622,7 +674,7 @@
  }
  addMonstera(world,-19.1,8.3,1.02);
  addMonstera(world,19.0,8.0,.98);
- addMonstera(world,19.0,-23.0,.84);
+ addMonstera(world,6.8,-23.0,.84);
 
  // Exposiciones: piezas alineadas junto a la pared, agrupadas por sección.
  // OBJETOS ocupa el ala este; EXPERIMENTOS el ala oeste; ARCHIVO se despliega al fondo.
@@ -648,73 +700,106 @@
   return g;
  }
  // Los cuadros de relieve permanecen sobre el cerramiento perimetral y no invaden la circulación.
- // Late Call / sala de archivo de marca: un espacio tipo showroom con perchero y prendas de muestra.
- const lateCall=new THREE.Group();lateCall.position.set(-14.8,0,-14.1);world.add(lateCall);
- box(lateCall,0,.12,0,7.2,.24,5.4,mats.black);
- box(lateCall,0,.27,0,6.9,.035,5.1,mats.steelDark);
- // Cerramiento abierto tipo boutique/archivo, con entrada frontal amplia para descubrir el perchero.
- box(lateCall,-3.52,2.62,-.48,.18,5.24,4.12,mats.wallLight);
- box(lateCall,3.52,2.62,-.48,.18,5.24,4.12,mats.wallLight);
- box(lateCall,0,2.62,-2.58,7.05,5.24,.18,mats.wall);
- box(lateCall,0,5.22,-.48,7.05,.16,4.18,mats.black);
- box(lateCall,0,5.10,-.48,6.65,.025,3.85,mats.glow);
- // Pórtico de entrada a la sala de marca, resuelto en acero y negro.
- box(lateCall,-3.35,2.75,1.5,.12,5.45,.14,mats.steelDark);
- box(lateCall,3.35,2.75,1.5,.12,5.45,.14,mats.steelDark);
- box(lateCall,0,5.45,1.5,6.8,.16,.14,mats.steelDark);
- box(lateCall,-3.35,5.28,1.5,.06,.045,.06,mats.steel);
- const lcSign=stationSign(lateCall,0,4.85,1.65,4.8,.78,'LATE CALL','ARCHIVO DE MARCA  /  IDENTIDAD','05',0,'→');
- // Perchero industrial: base de acero, montantes, barra y perchas metálicas.
- box(lateCall,0,.12,-.2,5.1,.16,1.35,mats.steelDark);
- box(lateCall,-2.25,1.72,-.2,.07,3.05,.07,mats.chrome);
- box(lateCall,2.25,1.72,-.2,.07,3.05,.07,mats.chrome);
- box(lateCall,0,3.15,-.2,4.65,.075,.075,mats.chrome);
- box(lateCall,0,3.20,-.2,4.45,.02,.02,mats.glow);
+ // LATE CALL / sala de archivo de marca: galería propia en el extremo del recorrido.
+ // La escala y la disposición remiten a un showroom/archivo de indumentaria, no a una tienda convencional.
+ const lateCall=new THREE.Group();lateCall.position.set(14.2,0,-19.3);world.add(lateCall);
+ box(lateCall,0,.12,0,11.1,.24,10.0,mats.black);
+ box(lateCall,0,.27,0,10.85,.035,9.74,mats.steelDark);
+ box(lateCall,0,6.82,0,11.7,.28,10.5,mats.ceiling);
+ // Tres paños de muro macizos y una fachada partida que forma un acceso ancho y legible.
+ box(lateCall,-5.62,3.35,0,.30,6.7,10.25,mats.wallLight);
+ box(lateCall,5.62,3.35,0,.30,6.7,10.25,mats.wallLight);
+ box(lateCall,0,3.35,-5.02,11.55,6.7,.30,mats.wall);
+ box(lateCall,-4.05,3.35,5.02,3.45,6.7,.30,mats.wall);
+ box(lateCall,4.05,3.35,5.02,3.45,6.7,.30,mats.wall);
+ // Umbral frontal: dintel continuo, laterales gruesos y una entrada central de 4,7 m.
+ box(lateCall,0,6.12,5.02,11.7,.28,.34,mats.steelDark);
+ box(lateCall,0,.045,5.08,4.80,.07,.46,mats.glow);
+ stationSign(lateCall,0,5.48,5.20,4.45,.72,'LATE CALL','ARCHIVO DE MARCA  /  INDUMENTARIA','05',0,'→');
+ // Gran panel editorial de fondo, trabajado como pieza gráfica y relieve, no como cartel flotante.
+ box(lateCall,0,3.85,-4.80,8.5,3.45,.22,mats.black);
+ box(lateCall,0,3.85,-4.64,8.22,3.18,.055,mats.steelDark);
+ stationSign(lateCall,0,4.72,-4.58,7.65,.82,'LATE CALL','IDENTIDAD  ·  COLECCIÓN  ·  PROCESO','LC',Math.PI,'←');
+ // Perchero principal de acero: estructura continua y seis prendas volumétricas con capas y detalles utilitarios.
+ box(lateCall,0,.12,-.72,9.25,.16,1.48,mats.steelDark);
+ box(lateCall,-4.48,1.66,-.72,.095,3.0,.095,mats.chrome);
+ box(lateCall,4.48,1.66,-.72,.095,3.0,.095,mats.chrome);
+ box(lateCall,0,3.14,-.72,9.1,.085,.085,mats.chrome);
+ box(lateCall,0,3.18,-.72,8.9,.022,.022,mats.glow);
  function garmentShape(kind='tee'){
   const sh=new THREE.Shape();
   if(kind==='hoodie'){
-   sh.moveTo(-.28,1.25);sh.lineTo(-.48,1.12);sh.lineTo(-.78,.83);sh.lineTo(-.60,.53);sh.lineTo(-.43,.65);sh.lineTo(-.40,.08);sh.quadraticCurveTo(0,-.02,.40,.08);sh.lineTo(.43,.65);sh.lineTo(.60,.53);sh.lineTo(.78,.83);sh.lineTo(.48,1.12);sh.lineTo(.28,1.25);sh.quadraticCurveTo(0,1.12,-.28,1.25);
-   sh.moveTo(-.22,1.22);sh.quadraticCurveTo(0,1.62,.22,1.22);sh.quadraticCurveTo(0,1.06,-.22,1.22);
+   sh.moveTo(-.30,1.35);sh.lineTo(-.54,1.20);sh.lineTo(-.84,.91);sh.lineTo(-.66,.58);sh.lineTo(-.47,.72);sh.lineTo(-.43,.08);sh.quadraticCurveTo(0,-.02,.43,.08);sh.lineTo(.47,.72);sh.lineTo(.66,.58);sh.lineTo(.84,.91);sh.lineTo(.54,1.20);sh.lineTo(.30,1.35);sh.quadraticCurveTo(0,1.14,-.30,1.35);
+   sh.moveTo(-.22,1.29);sh.quadraticCurveTo(0,1.68,.22,1.29);sh.quadraticCurveTo(0,1.10,-.22,1.29);
+  }else if(kind==='jacket'){
+   sh.moveTo(-.32,1.34);sh.lineTo(-.58,1.18);sh.lineTo(-.90,.83);sh.lineTo(-.68,.57);sh.lineTo(-.46,.74);sh.lineTo(-.42,.05);sh.lineTo(.42,.05);sh.lineTo(.46,.74);sh.lineTo(.68,.57);sh.lineTo(.90,.83);sh.lineTo(.58,1.18);sh.lineTo(.32,1.34);sh.lineTo(0,1.18);sh.closePath();
   }else{
-   sh.moveTo(-.27,1.26);sh.lineTo(-.53,1.12);sh.lineTo(-.78,.82);sh.lineTo(-.58,.58);sh.lineTo(-.40,.72);sh.lineTo(-.38,.06);sh.quadraticCurveTo(0,-.02,.38,.06);sh.lineTo(.40,.72);sh.lineTo(.58,.58);sh.lineTo(.78,.82);sh.lineTo(.53,1.12);sh.lineTo(.27,1.26);sh.quadraticCurveTo(0,1.13,-.27,1.26);
+   sh.moveTo(-.30,1.34);sh.lineTo(-.57,1.17);sh.lineTo(-.82,.86);sh.lineTo(-.63,.58);sh.lineTo(-.45,.73);sh.lineTo(-.42,.06);sh.quadraticCurveTo(0,-.02,.42,.06);sh.lineTo(.45,.73);sh.lineTo(.63,.58);sh.lineTo(.82,.86);sh.lineTo(.57,1.17);sh.lineTo(.30,1.34);sh.quadraticCurveTo(0,1.15,-.30,1.34);
   }
   return sh;
  }
  const garmentMats=[
-  new THREE.MeshStandardMaterial({color:0x101315,roughness:.96,metalness:.01,side:THREE.DoubleSide}),
-  new THREE.MeshStandardMaterial({color:0xc7cdd0,roughness:.92,metalness:.02,side:THREE.DoubleSide}),
-  new THREE.MeshStandardMaterial({color:0x25303a,roughness:.94,metalness:.02,side:THREE.DoubleSide}),
-  new THREE.MeshStandardMaterial({color:0x43494d,roughness:.95,metalness:.01,side:THREE.DoubleSide})
+  new THREE.MeshStandardMaterial({color:0x101214,roughness:.96,metalness:.01,side:THREE.DoubleSide}),
+  new THREE.MeshStandardMaterial({color:0xb9bec0,roughness:.92,metalness:.02,side:THREE.DoubleSide}),
+  new THREE.MeshStandardMaterial({color:0x30363a,roughness:.94,metalness:.01,side:THREE.DoubleSide}),
+  new THREE.MeshStandardMaterial({color:0x62686b,roughness:.91,metalness:.02,side:THREE.DoubleSide}),
+  new THREE.MeshStandardMaterial({color:0x181c20,roughness:.95,metalness:.01,side:THREE.DoubleSide}),
+  new THREE.MeshStandardMaterial({color:0x858b8e,roughness:.92,metalness:.02,side:THREE.DoubleSide})
  ];
- function addHanger(x){
-  const points=[new THREE.Vector3(x,3.07,-.2),new THREE.Vector3(x,2.98,-.2),new THREE.Vector3(x-.33,2.78,-.2),new THREE.Vector3(x,2.70,-.2),new THREE.Vector3(x+.33,2.78,-.2)];
-  const curve=new THREE.CatmullRomCurve3(points);const wire=new THREE.Mesh(new THREE.TubeGeometry(curve,18,.014,5,false),mats.chrome);lateCall.add(wire);
-  const hookCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(x,3.07,-.2),new THREE.Vector3(x+.08,3.2,-.2),new THREE.Vector3(x+.04,3.28,-.2),new THREE.Vector3(x-.02,3.27,-.2)]);
-  lateCall.add(new THREE.Mesh(new THREE.TubeGeometry(hookCurve,10,.012,5,false),mats.chrome));
+ function addHanger(x,z=-.72){
+  const points=[new THREE.Vector3(x,3.06,z),new THREE.Vector3(x,2.98,z),new THREE.Vector3(x-.33,2.78,z),new THREE.Vector3(x,2.70,z),new THREE.Vector3(x+.33,2.78,z)];
+  const curve=new THREE.CatmullRomCurve3(points);lateCall.add(new THREE.Mesh(new THREE.TubeGeometry(curve,18,.016,6,false),mats.chrome));
+  const hookCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(x,3.06,z),new THREE.Vector3(x+.08,3.20,z),new THREE.Vector3(x+.04,3.28,z),new THREE.Vector3(x-.02,3.27,z)]);
+  lateCall.add(new THREE.Mesh(new THREE.TubeGeometry(hookCurve,10,.014,6,false),mats.chrome));
  }
- [-1.62,-.55,.55,1.62].forEach((x,i)=>{
+ function makeGarmentGraphic(index){
+  const c=document.createElement('canvas');c.width=640;c.height=520;const ctx=c.getContext('2d');
+  ctx.clearRect(0,0,c.width,c.height);const light=index%2===0?'#e1e4e5':'#9ca4a8';
+  ctx.strokeStyle=light;ctx.fillStyle=light;ctx.lineWidth=8;
+  if(index===0||index===3){ctx.strokeRect(26,25,588,470);ctx.font='bold 66px Arial';ctx.fillText('LATE CALL',54,110);ctx.font='bold 188px Arial';ctx.fillText('LC',45,330);ctx.fillRect(420,145,115,12);ctx.fillRect(420,180,78,12);ctx.font='28px monospace';ctx.fillText('ARCHIVE / 0'+(index+1),420,400);}
+  else if(index===2||index===5){ctx.beginPath();ctx.arc(320,260,150,0,Math.PI*2);ctx.stroke();ctx.beginPath();ctx.arc(320,260,98,0,Math.PI*2);ctx.stroke();ctx.font='bold 42px monospace';ctx.fillText('LC—0'+(index+1),90,470);}
+  else{ctx.fillRect(42,40,556,12);ctx.fillRect(42,72,310,8);ctx.font='bold 92px Arial';ctx.fillText('L / C',42,290);ctx.font='32px monospace';ctx.fillText('STUDY / 0'+(index+1),42,365);ctx.fillRect(42,410,190,8);}
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=renderer.capabilities.getMaxAnisotropy();return tex;
+ }
+ const garmentNames=['Capa de archivo 01','Remera gráfica 02','Buzo utilitario 03','Campera modular 04','Remera intervenida 05','Prenda experimental 06'];
+ const garmentXs=[-3.75,-2.25,-.75,.75,2.25,3.75];
+ garmentXs.forEach((x,i)=>{
   addHanger(x);
-  const type=i===2?'hoodie':'tee';const geo=new THREE.ExtrudeGeometry(garmentShape(type),{depth:.045,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.018,bevelThickness:.018});
-  const garment=new THREE.Mesh(geo,garmentMats[i]);garment.position.set(x,1.42,.0);lateCall.add(garment);
-  // Etiqueta de perchero y zona de inspección individual de cada prenda.
-  box(lateCall,x,2.05,.055,.18,.035,.02,mats.steelDark);
-  const garmentItem={code:`LATE CALL / PRENDA 0${i+1}`,title:['Remera de archivo 01','Remera de archivo 02','Buzo de archivo 03','Remera de archivo 04'][i],desc:'Prenda de muestra del archivo de Late Call. Esta silueta es provisional y después se reemplazará por una fotografía o modelo de una prenda real desarrollada durante el proyecto de marca.',mark:'LC',specs:[['PROYECTO','Late Call · identidad y desarrollo de marca.'],['PIEZA','Prenda de archivo en exhibición.'],['ESTADO','Modelo de referencia pendiente de reemplazo por la pieza real.'],['INSPECCIÓN','Cada prenda puede seleccionarse individualmente.']]};
-  const garmentHit=new THREE.Mesh(new THREE.BoxGeometry(1.02,1.55,.42),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));
-  garmentHit.position.set(x,2.1,.02);garmentHit.userData={kind:'exhibit',item:garmentItem};lateCall.add(garmentHit);interactables.push(garmentHit);
+  const kind=i===2||i===4?'hoodie':i===3?'jacket':'tee';
+  const geo=new THREE.ExtrudeGeometry(garmentShape(kind),{depth:.14,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:.026,bevelThickness:.024});
+  const garment=new THREE.Mesh(geo,garmentMats[i]);garment.position.set(x,1.36,-.72);garment.scale.set(i===3?1.0:.92,i===2?1.04:1,1);lateCall.add(garment);
+  // Gráfica editorial en monocromo, aplicaciones, costuras y capas utilitarias.
+  const graphicMat=new THREE.MeshBasicMaterial({map:makeGarmentGraphic(i),transparent:true,side:THREE.DoubleSide,depthWrite:false});
+  const graphic=new THREE.Mesh(new THREE.PlaneGeometry(i===0||i===3?.72:.54,i===0||i===3?.55:.42),graphicMat);graphic.position.set(x,2.12,-.565);lateCall.add(graphic);
+  const patchW=i===3?.42:.28,patchH=i===2?.34:.20;
+  box(lateCall,x+.22,2.13,-.585,patchW,patchH,.026,i%2?mats.steelDark:mats.black);
+  box(lateCall,x-.31,1.82,-.585,.09,.62,.025,mats.steelDark);
+  box(lateCall,x,2.92,-.70,.22,.045,.035,mats.steelDark);
+  const garmentItem={code:`LATE CALL / PRENDA ${String(i+1).padStart(2,'0')}`,title:garmentNames[i],desc:'Pieza de muestra del archivo de Late Call. La silueta, los volúmenes, las capas y los recursos gráficos son provisionales; más adelante se reemplazarán por fotografías o modelos de prendas reales desarrolladas durante el proyecto de marca.',mark:'LC',specs:[['PROYECTO','Late Call · identidad y desarrollo de marca.'],['PIEZA','Prenda de archivo en exhibición.'],['LENGUAJE','Volumen, superposición, uso utilitario y gráfica experimental.'],['ESTADO','Modelo de referencia pendiente de reemplazo por la pieza real.']]};
+  const garmentHit=new THREE.Mesh(new THREE.BoxGeometry(1.38,1.80,.64),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));
+  garmentHit.position.set(x,2.13,-.63);garmentHit.userData={kind:'exhibit',item:garmentItem};lateCall.add(garmentHit);interactables.push(garmentHit);
  });
- // La sala queda libre para caminar hasta el perchero e inspeccionar cada prenda.
- // Un banco bajo completa la pausa dentro de Late Call y refuerza el carácter de showroom.
- box(lateCall,0,.48,-2.05,3.2,.62,.72,mats.black);
- box(lateCall,0,.81,-2.05,3.12,.07,.68,mats.steelDark);
- obstacles.push({x:-14.8,z:-16.2,r:.72});
- // Señal de experimentos montada sobre el muro lateral; las otras secciones ya se leen en sus umbrales.
- stationSign(world,-21.67,5.15,-8.2,3.85,.60,'03 / EXPERIMENTOS','ESTUDIOS DIGITALES','03',Math.PI/2,'→');
+ // Segundo perchero mural, con prendas adicionales para dar profundidad al archivo.
+ box(lateCall,-4.95,.14,-2.95,.12,.18,3.15,mats.steelDark);
+ box(lateCall,-4.95,2.45,-2.95,.08,2.55,.08,mats.chrome);
+ box(lateCall,-4.95,3.72,-2.95,.08,.08,3.15,mats.chrome);
+ [-4.0,-3.0,-2.0].forEach((z,i)=>{
+  const g=new THREE.Group();g.position.set(-4.95,1.18,z);lateCall.add(g);
+  const sh=garmentShape(i===1?'hoodie':'tee');const geo=new THREE.ExtrudeGeometry(sh,{depth:.13,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.02,bevelThickness:.018});
+  const garment=new THREE.Mesh(geo,garmentMats[(i+2)%garmentMats.length]);garment.rotation.y=Math.PI/2;garment.scale.set(.62,.78,1);g.add(garment);
+  const item={code:`LATE CALL / DETALLE ${String(i+1).padStart(2,'0')}`,title:['Capa lateral 01','Buzo lateral 02','Capa lateral 03'][i],desc:'Prenda de muestra del archivo de Late Call, presentada en un segundo perchero de exhibición. Modelo tridimensional provisional.',mark:'LC',specs:[['PROYECTO','Late Call · archivo de marca.'],['TIPO','Prenda de indumentaria.'],['ESTADO','Referencia provisional para reemplazar por piezas reales.']]};
+  const hit=new THREE.Mesh(new THREE.BoxGeometry(.9,1.55,.75),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));hit.position.set(0,.88,0);hit.userData={kind:'exhibit',item};g.add(hit);interactables.push(hit);
+ });
+ // Acceso transitable con límites sólidos; el interior queda libre para rodear y observar las prendas.
+ // El volumen de la sala queda delimitado por muros físicos; el umbral central permanece libre.
+ // Se retira la monstera de la antigua ubicación, ahora ocupada por la expansión de Late Call.
 
  function updateSpace(){
   let idx=0;const x=camera.position.x,z=camera.position.z;
   if(z>12.75)idx=-1;
+  else if(x>9.2&&z<-13.0)idx=5;
   else if(z<=-20.2)idx=4;
-  else if(x<-9.2&&z<-12.0)idx=5;
+  else if(x<-9.2&&z<-12.0)idx=4;
   else if(x<-9.2&&z<=-2.0)idx=3;
   else if(x<-9.2)idx=1;
   else if(x>9.2)idx=2;
@@ -740,8 +825,13 @@
   return [newX,newZ];
  }
  function setCameraLook(){camera.rotation.set(pitch,yaw,0,'YXZ');}
- function collides(x,z){return obstacles.some(o=>Math.hypot(x-o.x,z-o.z)<o.r);}
+ function collides(x,z){
+  const radius=.34;
+  if(obstacles.some(o=>Math.hypot(x-o.x,z-o.z)<o.r))return true;
+  return solidWalls.some(w=>Math.abs(x-w.x)<w.hx+radius&&Math.abs(z-w.z)<w.hz+radius);
+ }
  function move(dt){
+  if(isSeated||seatMotion)return;
   const forward=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0);
   const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
   if(!forward&&!side)return;
@@ -755,30 +845,72 @@
  }
  let lastHintKey='';
  function updateTarget(){
-  raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(interactables,false);target=null;
-  if(hits.length&&hits[0].object.userData.kind==='exhibit')target=hits[0].object;
-  const key=target?'piece-'+target.userData.item.title:'none-'+currentRoom;
+  target=null;
+  if(seatMotion){
+   $('interaction-hint').textContent=isSeated?'SENTÁNDOTE':'LEVANTÁNDOTE';$('target-hint').textContent='ATRIO / MOBILIARIO';return;
+  }
+  if(isSeated){
+   $('interaction-hint').textContent='PRESIONÁ E PARA LEVANTARTE';$('target-hint').textContent='ASIENTO / '+seatedOn.label;return;
+  }
+  // El asiento se ofrece por proximidad para no exigir apuntar a un objeto muy bajo.
+  let nearestSeat=null,nearestDistance=2.35;
+  seating.forEach(seat=>{
+   const dx=camera.position.x-seat.x,dz=camera.position.z-seat.z;
+   const d=Math.hypot(dx,dz);
+   if(d<nearestDistance&&dz>-.25&&Math.abs(dx)<seat.length*.62){nearestDistance=d;nearestSeat=seat;}
+  });
+  if(nearestSeat)target={kind:'seat',seat:nearestSeat};
+  else{
+   raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(interactables,false);
+   if(hits.length&&hits[0].object.userData.kind==='exhibit')target={kind:'exhibit',item:hits[0].object.userData.item};
+  }
+  const key=target?(target.kind==='seat'?'seat-'+target.seat.x+'-'+target.seat.z:'piece-'+target.item.title):'none-'+currentRoom;
   if(key===lastHintKey)return;lastHintKey=key;
-  if(target){$('interaction-hint').textContent='PRESIONÁ E PARA INSPECCIONAR';$('target-hint').textContent='PIEZA / '+(target.userData.item.title||'OBJETO').toUpperCase();}
+  if(target&&target.kind==='seat'){$('interaction-hint').textContent='PRESIONÁ E PARA SENTARTE';$('target-hint').textContent='MOBILIARIO / BANCO TOPOGRÁFICO';}
+  else if(target){$('interaction-hint').textContent='PRESIONÁ E PARA INSPECCIONAR';$('target-hint').textContent='PIEZA / '+(target.item.title||'OBJETO').toUpperCase();}
   else if(currentRoom===-1){$('interaction-hint').textContent='SEGUÍ EL RECORRIDO HACIA EL VAGÓN';$('target-hint').textContent='ESTACIÓN 00 / SENTIDO MUSEO';}
   else{$('interaction-hint').textContent=currentRoom===0?'RODEÁ LA ESCULTURA Y DESCUBRÍ LAS GALERÍAS':'EXPLORÁ ESTA GALERÍA';$('target-hint').textContent=(roomNames[currentRoom]||'MUSEO')+' / EXPOSICIÓN';}
  }
- function interact(){if(target&&target.userData.kind==='exhibit')openDetail(target.userData.item);}
+ function sitOnSeat(seat){
+  isSeated=true;seatedOn=seat;seatMotion={from:camera.position.clone(),to:new THREE.Vector3(seat.x,1.12,seat.z+.02),start:performance.now(),duration:430};yaw=seat.yaw;pitch=-.08;setCameraLook();lastHintKey='';
+ }
+ function standUp(){
+  if(!isSeated||!seatedOn)return;
+  const seat=seatedOn;isSeated=false;seatedOn=null;seatMotion={from:camera.position.clone(),to:new THREE.Vector3(seat.x,1.68,seat.standZ),start:performance.now(),duration:390};yaw=seat.yaw;pitch=-.08;setCameraLook();lastHintKey='';updateSpace();
+ }
+ function interact(){
+  if(isSeated){standUp();return;}
+  if(target&&target.kind==='seat'){sitOnSeat(target.seat);return;}
+  if(target&&target.kind==='exhibit')openDetail(target.item);
+ }
  function openDetail(item){
   modalOpen=true;$('detail-code').textContent=item.code;$('detail-title').textContent=item.title;$('detail-summary').textContent=item.desc;$('detail-mark').textContent=item.mark||'S/M';
   $('detail-specs').innerHTML=item.specs.map(s=>`<div class="spec"><b>${escapeHTML(s[0])}</b><p>${escapeHTML(s[1])}</p></div>`).join('');$('detail').classList.add('open');if(document.pointerLockElement)document.exitPointerLock();
  }
  function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
- function closeDetail(){modalOpen=false;$('detail').classList.remove('open');if(!document.pointerLockElement)$('pause').classList.add('show');}
- function returnHall(){camera.position.set(0,floorHeightAt(10.2)+1.68,10.2);yaw=0;pitch=0;setCameraLook();updateSpace();}
- function startMuseum(){ $('intro').classList.remove('show');$('pause').classList.remove('show');if(canvas.requestPointerLock){canvas.requestPointerLock();}else{locked=true;}}
+ function closeDetail(){modalOpen=false;$('detail').classList.remove('open');if(!document.pointerLockElement){gameActive=false;$('pause').classList.add('show');}}
+ function returnHall(){isSeated=false;seatedOn=null;seatMotion=null;camera.position.set(0,floorHeightAt(10.2)+1.68,10.2);yaw=0;pitch=0;setCameraLook();updateSpace();}
+ function startMuseum(){
+  $('intro').classList.remove('show');
+  $('pause').classList.remove('show');
+  gameActive=true;
+  // Pointer Lock mejora la mirada en escritorio, pero no debe ser requisito para ingresar.
+  if(typeof canvas.requestPointerLock==='function'){
+   try{
+    const request=canvas.requestPointerLock();
+    if(request&&typeof request.catch==='function')request.catch(()=>{locked=false;});
+   }catch(error){locked=false;}
+  }
+  updateSpace();
+ }
  let lastFrame=0;
  function animate(now){
   requestAnimationFrame(animate);
   if(document.hidden){lastFrame=now;prevTime=now;return;}
   if(now-lastFrame<16)return;
   const dt=Math.min((now-lastFrame)/1000,.033);lastFrame=now;prevTime=now;
-  if(locked&&!modalOpen)move(dt);
+  if(seatMotion){const t=Math.min(1,(now-seatMotion.start)/seatMotion.duration),e=t*t*(3-2*t);camera.position.lerpVectors(seatMotion.from,seatMotion.to,e);if(t>=1)seatMotion=null;}
+  if(gameActive&&!modalOpen)move(dt);
   if(sculptureCore){sculptureCore.rotation.y+=dt*.12;sculptureCore.rotation.x=Math.sin(now*.00022)*.035;}
   updateSpace();updateTarget();renderer.render(scene,camera);
  }
@@ -787,22 +919,39 @@
  document.addEventListener('keydown',e=>{
   keys[e.code]=true;
   if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault();
-  if(e.code==='KeyE'&&!modalOpen)interact();
+  if(e.code==='KeyE'&&!e.repeat&&!modalOpen&&!seatMotion)interact();
   if(e.code==='Escape'&&modalOpen){closeDetail();}
  });
  document.addEventListener('keyup',e=>{keys[e.code]=false;});
  document.addEventListener('pointerlockchange',()=>{
   locked=document.pointerLockElement===canvas;
-  if(!locked&&!modalOpen&&!$('intro').classList.contains('show'))$('pause').classList.add('show');
-  else $('pause').classList.remove('show');
+  if(locked){hadPointerLock=true;$('pause').classList.remove('show');}
+  else if(hadPointerLock&&!modalOpen&&!$('intro').classList.contains('show')){gameActive=false;$('pause').classList.add('show');}
  });
  document.addEventListener('mousemove',e=>{if(!locked||modalOpen)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0022;pitch=Math.max(-1.35,Math.min(1.35,pitch));setCameraLook();});
- canvas.addEventListener('click',()=>{if(!locked&&!modalOpen&&!$('intro').classList.contains('show')&&!$('pause').classList.contains('show'))canvas.requestPointerLock?.();});
- // Control táctil para mirar y desplazarse en pantallas pequeñas.
- canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&& !locked){dragging=true;lastPointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);}});
- canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&dragging&&lastPointer){yaw-=(e.clientX-lastPointer.x)*.005;pitch-=(e.clientY-lastPointer.y)*.005;pitch=Math.max(-1.25,Math.min(1.25,pitch));lastPointer={x:e.clientX,y:e.clientY};setCameraLook();}});
+ canvas.addEventListener('click',()=>{
+  if(gameActive&&!locked&&!modalOpen&&!$('intro').classList.contains('show')&&!$('pause').classList.contains('show')&&typeof canvas.requestPointerLock==='function'){
+   try{const request=canvas.requestPointerLock();if(request&&typeof request.catch==='function')request.catch(()=>{locked=false;});}catch(error){locked=false;}
+  }
+ });
+ // Mirada por arrastre como alternativa al bloqueo del puntero (Safari, tablets y móviles).
+ canvas.addEventListener('pointerdown',e=>{
+  if(gameActive&&!locked&&!modalOpen&&!$('pause').classList.contains('show')){
+   dragging=true;lastPointer={x:e.clientX,y:e.clientY};
+   try{canvas.setPointerCapture(e.pointerId);}catch(error){}
+  }
+ });
+ canvas.addEventListener('pointermove',e=>{
+  if(!locked&&gameActive&&dragging&&lastPointer){
+   yaw-=(e.clientX-lastPointer.x)*.005;
+   pitch-=(e.clientY-lastPointer.y)*.005;
+   pitch=Math.max(-1.25,Math.min(1.25,pitch));
+   lastPointer={x:e.clientX,y:e.clientY};setCameraLook();
+  }
+ });
  canvas.addEventListener('pointerup',()=>{dragging=false;lastPointer=null;});
- $('start').addEventListener('click',startMuseum);$('resume').addEventListener('click',startMuseum);
+ canvas.addEventListener('pointercancel',()=>{dragging=false;lastPointer=null;});
+ window.__silvaStartMuseum=startMuseum;$('resume').addEventListener('click',startMuseum);
  $('close-detail').addEventListener('click',closeDetail);$('return').addEventListener('click',returnHall);
  $('help').addEventListener('click',()=>{if(locked)document.exitPointerLock();$('pause').classList.add('show');});
  document.querySelectorAll('[data-move]').forEach(btn=>{
@@ -811,7 +960,7 @@
   btn.addEventListener('pointerdown',on);btn.addEventListener('pointerup',off);btn.addEventListener('pointerleave',off);btn.addEventListener('pointercancel',off);
  });
  window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));
- window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.0));});
+ window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.25));});
  updateSpace();requestAnimationFrame(animate);
 })();
 </script>
