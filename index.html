@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#07090b">
-<title>SILVA MIND — The Digital Museum / 3D</title>
+<title>SILVA / MIND — Museo digital</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap');
 :root{--bg:#07090b;--ink:#f1f2f1;--muted:#92999d;--line:rgba(230,236,239,.2);--mono:'DM Mono',monospace;--sans:'Manrope',Arial,sans-serif}
@@ -20,18 +20,18 @@
 <body>
 <canvas id="world" aria-label="Museo tridimensional interactivo"></canvas>
 <div id="ui">
- <div class="topbar"><div class="brand">SILVA<span> / MIND</span></div><div class="meta">THE DIGITAL MUSEUM · BUENOS AIRES · 2026</div><div class="topright"><span class="mono" id="top-space">00 / ATRIUM</span><button id="help">CONTROLS</button></div></div>
- <div class="space-label" id="space-label">MUSEUM / ATRIUM</div>
+ <div class="topbar"><div class="brand">SILVA<span> / MIND</span></div><div class="meta">SILVA / MIND · BUENOS AIRES · ARGENTINA</div><div class="topright"><span class="mono" id="top-space">00 / ESTACIÓN SUBTERRÁNEA</span><button id="help">AYUDA</button></div></div>
+ <div class="space-label" id="space-label">MUSEO / VESTÍBULO · ATRIO</div>
  <div class="crosshair"></div>
- <button class="ui-button return-btn" id="return">← RETURN TO ATRIUM</button>
- <div class="bottom-left"><div class="hint" id="interaction-hint">EXPLORE THE SPACE</div><div class="controls">W A S D — MOVE &nbsp; / &nbsp; MOUSE — LOOK &nbsp; / &nbsp; E — INTERACT</div></div>
- <div class="bottom-right"><div class="hint" id="target-hint">FIND YOUR WAY</div><div class="coords">34°32′ S / 58°26′ W<br>FADU · UBA · BUENOS AIRES</div></div>
+ <button class="ui-button return-btn" id="return">← VOLVER AL ATRIO</button>
+ <div class="bottom-left"><div class="hint" id="interaction-hint">DESCUBRÍ EL RECORRIDO</div><div class="controls">W A S D — CAMINAR &nbsp; / &nbsp; SHIFT — CORRER &nbsp; / &nbsp; RATÓN — MIRAR &nbsp; / &nbsp; E — INSPECCIONAR</div></div>
+ <div class="bottom-right"><div class="hint" id="target-hint">ORIENTATE</div><div class="coords">34°32′ S / 58°26′ W<br>BUENOS AIRES · ARGENTINA</div></div>
  <div class="touch-pad" id="touch-pad"><span></span><button data-move="forward">↑</button><span></span><button data-move="left">←</button><button data-move="back">↓</button><button data-move="right">→</button></div>
 </div>
-<div class="layer show" id="intro"><div class="intro-card"><div class="eyebrow">MARTÍN SILVA · DESIGNER IN FORMATION</div><h1>A space to<br><span>explore.</span></h1><p>Un museo digital para recorrer ideas, objetos, imágenes y procesos. Caminá por el hall, elegí una sala y acercate a cada pieza.</p><div class="intro-bottom"><button class="start" id="start">ENTER THE MUSEUM ↗</button><div class="small-note">WASD PARA CAMINAR<br>MOUSE PARA MIRAR<br>E PARA INTERACTUAR</div></div></div></div>
-<div id="detail"><div class="detail-top"><span class="mono" id="detail-code">OBJECT / 001</span><button class="detail-close" id="close-detail">× CLOSE EXHIBIT</button></div><h2 id="detail-title"></h2><p class="detail-summary" id="detail-summary"></p><div class="detail-grid"><div class="detail-image"><div class="detail-mark" id="detail-mark">S/M</div></div><div class="specs" id="detail-specs"></div></div></div>
-<div class="layer" id="pause"><div class="intro-card"><div class="eyebrow">MUSEUM / PAUSED</div><h1>Take a<br><span>moment.</span></h1><p>El museo está en pausa. Volvé a entrar para continuar el recorrido.</p><div class="intro-bottom"><button class="start" id="resume">CONTINUE ↗</button><div class="small-note">ESC PARA PAUSAR<br>WASD PARA CAMINAR<br>MOUSE PARA MIRAR</div></div></div></div>
-<div id="unsupported">No se pudo cargar el motor 3D. Revisá tu conexión a internet y volvé a abrir este archivo en Safari o Chrome.</div>
+<div class="layer show" id="intro"><div class="intro-card"><div class="eyebrow">MARTÍN SILVA / FADU · UBA / BUENOS AIRES</div><h1>Descendé.<br><span>Entrá al museo.</span></h1><p>Una estación subterránea, un andén y una puerta que cambia de escala. SILVA / MIND se descubre caminando: cruzá el acceso, atravesá el vagón y explorá las galerías a tu propio ritmo.</p><div class="intro-bottom"><button class="start" id="start">DESCENDER AL MUSEO ↗</button><div class="small-note">WASD PARA CAMINAR<br>SHIFT PARA CORRER<br>RATÓN PARA MIRAR<br>E PARA INSPECCIONAR</div></div></div></div>
+<div id="detail"><div class="detail-top"><span class="mono" id="detail-code">PIEZA / 001</span><button class="detail-close" id="close-detail">× CERRAR PIEZA</button></div><h2 id="detail-title"></h2><p class="detail-summary" id="detail-summary"></p><div class="detail-grid"><div class="detail-image"><div class="detail-mark" id="detail-mark">S/M</div></div><div class="specs" id="detail-specs"></div></div></div>
+<div class="layer" id="pause"><div class="intro-card"><div class="eyebrow">MUSEO / EN PAUSA</div><h1>Hacé una<br><span>pausa.</span></h1><p>El museo está en pausa. Volvé a entrar para continuar el recorrido.</p><div class="intro-bottom"><button class="start" id="resume">CONTINUAR ↗</button><div class="small-note">ESC PARA PAUSAR<br>WASD PARA CAMINAR<br>SHIFT PARA CORRER<br>RATÓN PARA MIRAR</div></div></div></div>
+<div id="unsupported">No se pudo cargar el entorno 3D. Revisá tu conexión a internet y volvé a abrir este archivo en Safari o Chrome.</div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
 <script>
 (() => {
@@ -40,11 +40,8 @@
  const $ = id => document.getElementById(id);
  if (!window.THREE) { $('unsupported').style.display='flex'; return; }
 
- const roomCenters = [-14,-7,0,7,14];
- const roomWidth = 6.5;
- const wallLine = -11.5;
- const roomNames = ['POSTERS','OBJECTS','EXPERIMENTS','ARCHIVE','ABOUT'];
- const roomSubs = ['01 / GRAPHIC DESIGN','02 / INDUSTRIAL DESIGN','03 / DIGITAL & SPECULATIVE','04 / NOTES & PROCESS','05 / ABOUT THE AUTHOR'];
+ const roomNames = ['VESTÍBULO','GRÁFICA','OBJETOS','EXPERIMENTOS','ARCHIVO','LATE CALL'];
+ const roomSubs = ['00 / PERFIL Y BIENVENIDA','01 / DISEÑO GRÁFICO','02 / DISEÑO INDUSTRIAL','03 / EXPERIMENTACIÓN','04 / PROCESO Y NOTAS','05 / IDENTIDAD DE MARCA'];
  const roomDescriptions = [
   'Una sala para explorar composición, tipografía, imagen y sistemas visuales. Las piezas se presentan como obra gráfica: cada una tiene su propio ritmo, escala y presencia.',
   'Objetos pensados, modelados y desarrollados desde su forma hasta su lógica constructiva. Una colección de ejercicios de diseño industrial, materialidad y resolución.',
@@ -55,69 +52,125 @@
  const rooms = [
   [],
   [
-   {code:'MS—01 / MATERIAL STUDY',title:'Revestimiento modular reciclable',desc:'Sistema de placas para revestimiento interior desarrollado a partir de pulpa de cartón posconsumo y aglutinantes naturales.',shape:'panel',mark:'01',specs:[['MATERIAL','Pulpa de cartón recuperado y aglutinantes naturales.'],['GEOMETRÍA','Módulos en relieve inspirados en baldosas históricas.'],['PROCESO','Prensado en frío y matrices impresas en 3D.'],['INTENCIÓN','Transformar residuos urbanos en superficie arquitectónica.']]},
-   {code:'MS—02 / PRODUCT DESIGN',title:'Vaporera eléctrica modular',desc:'Una vaporera compacta que combina acero inoxidable, recipientes de vidrio apilables y una interfaz de control rotativa.',shape:'round',mark:'02',specs:[['CUERPO','Acero inoxidable satinado.'],['CONTENEDORES','Recipientes cilíndricos de vidrio.'],['INTERFAZ','Dial rotativo mecánico.'],['SISTEMA','Módulos apilables y guardado compacto.']]},
-   {code:'MS—03 / RESCUE EQUIPMENT',title:'KYRO-SYNC · Óptica de rescate',desc:'Linterna frontal para equipos de rescate y bomberos. Un sistema de comunicación inalámbrica sincroniza patrones lumínicos entre integrantes.',shape:'stack',mark:'03',specs:[['USO','Equipamiento para rescate y bomberos.'],['ÓPTICA','Lente principal y anillo perimetral de señalización.'],['COMUNICACIÓN','Sistema inalámbrico entre unidades.'],['ERGONOMÍA','Controles operables con guantes.']]},
-   {code:'MS—04 / CAD & MANUFACTURING',title:'Ensamble en chapa y aluminio',desc:'Desarrollo CAD de una figura articulada mediante procesos metalmecánicos: corte y plegado de chapa, piezas torneadas y uniones normalizadas.',shape:'figure',mark:'04',specs:[['MODELADO','Ensamble paramétrico en Fusion 360.'],['MATERIALES','Chapa de acero y aluminio.'],['PROCESOS','Corte, plegado y torneado.'],['UNIONES','Fijaciones mecánicas desmontables.']]}
+   {code:'MS—01 / ESTUDIO DE MATERIALES',title:'Revestimiento modular reciclable',desc:'Sistema de placas para revestimiento interior desarrollado a partir de pulpa de cartón posconsumo y aglutinantes naturales.',shape:'panel',mark:'01',specs:[['MATERIAL','Pulpa de cartón recuperado y aglutinantes naturales.'],['GEOMETRÍA','Módulos en relieve inspirados en baldosas históricas.'],['PROCESO','Prensado en frío y matrices impresas en 3D.'],['INTENCIÓN','Transformar residuos urbanos en superficie arquitectónica.']]},
+   {code:'MS—02 / DISEÑO DE PRODUCTO',title:'Vaporera eléctrica modular',desc:'Una vaporera compacta que combina acero inoxidable, recipientes de vidrio apilables y una interfaz de control rotativa.',shape:'round',mark:'02',specs:[['CUERPO','Acero inoxidable satinado.'],['CONTENEDORES','Recipientes cilíndricos de vidrio.'],['INTERFAZ','Mando giratorio mecánico.'],['SISTEMA','Módulos apilables y guardado compacto.']]},
+   {code:'MS—03 / EQUIPAMIENTO DE RESCATE',title:'KYRO-SYNC · Óptica de rescate',desc:'Linterna frontal para equipos de rescate y bomberos. Un sistema de comunicación inalámbrica sincroniza patrones lumínicos entre integrantes.',shape:'stack',mark:'03',specs:[['USO','Equipamiento para rescate y bomberos.'],['ÓPTICA','Lente principal y anillo perimetral de señalización.'],['COMUNICACIÓN','Sistema inalámbrico entre unidades.'],['ERGONOMÍA','Controles operables con guantes.']]},
+   {code:'MS—04 / DISEÑO Y FABRICACIÓN',title:'Ensamble en chapa y aluminio',desc:'Desarrollo de diseño asistido por computadora de una figura articulada mediante procesos metalmecánicos: corte y plegado de chapa, piezas torneadas y uniones normalizadas.',shape:'figure',mark:'04',specs:[['MODELADO','Ensamble paramétrico en Fusion 360.'],['MATERIALES','Chapa de acero y aluminio.'],['PROCESOS','Corte, plegado y torneado.'],['UNIONES','Fijaciones mecánicas desmontables.']]}
   ],
   [
-   {code:'EXP—01 / DIGITAL OBJECT',title:'Formas generadas digitalmente',desc:'Estudios de volumen, reflejo y geometría realizados mediante herramientas digitales.',shape:'round',mark:'E1',specs:[['MEDIO','Modelado y experimentación 3D.'],['FOCO','Forma, luz y materialidad.'],['ESTADO','Exploración visual.'],['ENFOQUE','Investigación formal.']]},
-   {code:'EXP—02 / VISUAL STUDY',title:'Estudios de superficie',desc:'Pruebas visuales sobre superficies metálicas, transparencias, contraste y percepción.',shape:'panel',mark:'E2',specs:[['MATERIAL','Cromado, vidrio y negro profundo.'],['MÉTODO','Estudio de iluminación y render.'],['FOCO','Percepción y reflejo.'],['ESTADO','En desarrollo.']]}
+   {code:'EXP—01 / OBJETO DIGITAL',title:'Formas generadas digitalmente',desc:'Estudios de volumen, reflejo y geometría realizados mediante herramientas digitales.',shape:'round',mark:'E1',specs:[['MEDIO','Modelado y experimentación 3D.'],['FOCO','Forma, luz y materialidad.'],['ESTADO','Exploración visual.'],['ENFOQUE','Investigación formal.']]},
+   {code:'EXP—02 / ESTUDIO VISUAL',title:'Estudios de superficie',desc:'Pruebas visuales sobre superficies metálicas, transparencias, contraste y percepción.',shape:'panel',mark:'E2',specs:[['MATERIAL','Cromado, vidrio y negro profundo.'],['MÉTODO','Estudio de iluminación y visualización.'],['FOCO','Percepción y reflejo.'],['ESTADO','En desarrollo.']]}
   ],
   [
-   {code:'ARC—01 / PROCESS',title:'Pensamiento en proceso',desc:'Bocetos, anotaciones y exploraciones que permiten seguir la evolución de una idea.',shape:'stack',mark:'A1',specs:[['CONTENIDO','Bocetos y pruebas.'],['PROPÓSITO','Hacer visible el proceso.'],['FORMATO','Archivo en crecimiento.'],['ESTADO','Abierto.']]}
+   {code:'ARC—01 / PROCESO',title:'Pensamiento en proceso',desc:'Bocetos, anotaciones y exploraciones que permiten seguir la evolución de una idea.',shape:'stack',mark:'A1',specs:[['CONTENIDO','Bocetos y pruebas.'],['PROPÓSITO','Hacer visible el proceso.'],['FORMATO','Archivo en crecimiento.'],['ESTADO','Abierto.']]}
   ],
   [
-   {code:'PROFILE / 2026',title:'Diseñador industrial en formación',desc:'Diseño Industrial · FADU · Universidad de Buenos Aires. Buenos Aires, Argentina.',shape:'figure',mark:'MS',specs:[['INTERESES','Diseño industrial, objetos, sistemas y comunicación visual.'],['HERRAMIENTAS','Fusion 360, Adobe Creative Cloud y modelado 3D.'],['ENFOQUE','Investigar, experimentar y materializar ideas.'],['CONTACTO','Agregá aquí tu correo y enlaces profesionales.']]}
-  ]
+   {code:'PERFIL / 2026',title:'Diseñador industrial en formación',desc:'Diseño Industrial · FADU · Universidad de Buenos Aires. Buenos Aires, Argentina.',shape:'figure',mark:'MS',specs:[['FORMACIÓN','Diseño Industrial en FADU, Universidad de Buenos Aires.'],['LUGAR','Buenos Aires, Argentina.'],['INTERESES','Objetos, sistemas, materialidad, tecnología y comunicación visual.'],['HERRAMIENTAS','Fusion 360, Adobe Creative Cloud y modelado 3D.'],['MÉTODO','Investigar, experimentar, prototipar y materializar ideas.'],['CONTACTO','Espacio reservado para correo y enlaces profesionales.']]}
+  ],
+  [] // Late Call se presenta como un espacio expositivo con perchero, no como una ficha genérica.
  ];
+ // Organización curatorial: los cuatro proyectos industriales quedan reunidos en OBJETOS;
+ // los estudios digitales y el archivo avanzan a sus secciones correspondientes.
+ const projectObjects=rooms[1], digitalStudies=rooms[2], processArchive=rooms[3];
+ rooms[1]=[]; rooms[2]=projectObjects; rooms[3]=digitalStudies; rooms[4]=processArchive;
 
  const scene = new THREE.Scene();
  scene.background = new THREE.Color(0x07090b);
- scene.fog = new THREE.FogExp2(0x080b0d,0.0125);
- const camera = new THREE.PerspectiveCamera(72,window.innerWidth/window.innerHeight,0.08,120);
- camera.position.set(0,1.68,7.7);
+ scene.fog = new THREE.FogExp2(0x090b0d,0.0065);
+ const camera = new THREE.PerspectiveCamera(72,window.innerWidth/window.innerHeight,0.08,140);
+ camera.position.set(0,3.98,32.8);
  camera.rotation.order = 'YXZ';
- const renderer = new THREE.WebGLRenderer({canvas,antialias:true,powerPreference:'high-performance'});
- renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));
+ const renderer = new THREE.WebGLRenderer({canvas,antialias:false,powerPreference:'high-performance',alpha:false,stencil:false,depth:true});
+ renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.0));
  renderer.setSize(window.innerWidth,window.innerHeight);
  renderer.outputColorSpace = THREE.SRGBColorSpace;
- renderer.shadowMap.enabled = true;
- renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+ renderer.shadowMap.enabled = false;
  renderer.toneMapping = THREE.ACESFilmicToneMapping;
- renderer.toneMappingExposure = 1.12;
+ renderer.toneMappingExposure = 0.96;
+
+
+ function createChromeEnvironment(){
+  const faces=[];
+  for(let face=0;face<6;face++){
+   const c=document.createElement('canvas');c.width=256;c.height=256;const ctx=c.getContext('2d');
+   const g=ctx.createLinearGradient(0,0,256,256);
+   g.addColorStop(0,'#080a0c');g.addColorStop(.28,'#3b4145');g.addColorStop(.48,'#d9dddf');g.addColorStop(.62,'#202528');g.addColorStop(.82,'#8d969a');g.addColorStop(1,'#090b0d');
+   ctx.fillStyle=g;ctx.fillRect(0,0,256,256);
+   for(let i=0;i<8;i++){
+    const x=(i*43+face*19)%256;
+    const grad=ctx.createLinearGradient(x-16,0,x+22,0);
+    grad.addColorStop(0,'rgba(255,255,255,0)');grad.addColorStop(.45,'rgba(255,255,255,.42)');grad.addColorStop(1,'rgba(255,255,255,0)');
+    ctx.fillStyle=grad;ctx.fillRect(x-16,0,38,256);
+   }
+   ctx.fillStyle='rgba(255,255,255,.12)';ctx.fillRect(0,30,256,2);ctx.fillRect(0,221,256,3);
+   faces.push(c);
+  }
+  const cube=new THREE.CubeTexture(faces);cube.colorSpace=THREE.SRGBColorSpace;cube.needsUpdate=true;return cube;
+ }
+ const chromeEnvironment=createChromeEnvironment();scene.environment=chromeEnvironment;scene.environmentIntensity=0.78;
 
  const mats = {
-  wall:new THREE.MeshStandardMaterial({color:0x171b1e,metalness:.48,roughness:.62}),
-  wallLight:new THREE.MeshStandardMaterial({color:0x252b2f,metalness:.62,roughness:.4}),
-  floor:new THREE.MeshStandardMaterial({color:0x101416,metalness:.78,roughness:.27}),
-  ceiling:new THREE.MeshStandardMaterial({color:0x0b0e10,metalness:.42,roughness:.66}),
-  steel:new THREE.MeshStandardMaterial({color:0xb6bec1,metalness:.94,roughness:.2}),
-  steelDark:new THREE.MeshStandardMaterial({color:0x40484c,metalness:.88,roughness:.29}),
-  black:new THREE.MeshStandardMaterial({color:0x080b0d,metalness:.55,roughness:.32}),
-  glass:new THREE.MeshPhysicalMaterial({color:0xc9d3d6,metalness:.3,roughness:.12,transparent:true,opacity:.42,transmission:.28,thickness:.4}),
-  glow:new THREE.MeshStandardMaterial({color:0xe3e9eb,emissive:0xc4d1d5,emissiveIntensity:2.1,metalness:.35,roughness:.22}),
-  art:new THREE.MeshStandardMaterial({color:0x9da7ab,metalness:.86,roughness:.24})
+  wall:new THREE.MeshStandardMaterial({color:0x1c2023,metalness:.08,roughness:.86}),
+  wallLight:new THREE.MeshStandardMaterial({color:0x292e31,metalness:.12,roughness:.78}),
+  floor:new THREE.MeshStandardMaterial({color:0x111416,metalness:.12,roughness:.58}),
+  ceiling:new THREE.MeshStandardMaterial({color:0x080a0c,metalness:.10,roughness:.82}),
+  steel:new THREE.MeshStandardMaterial({color:0xc7cdd0,metalness:.88,roughness:.23}),
+  steelDark:new THREE.MeshStandardMaterial({color:0x52595d,metalness:.82,roughness:.3}),
+  chrome:new THREE.MeshPhysicalMaterial({color:0xe2e5e6,metalness:1,roughness:.13,clearcoat:.72,clearcoatRoughness:.10,envMapIntensity:1.25}),
+  black:new THREE.MeshStandardMaterial({color:0x080a0c,metalness:.45,roughness:.34}),
+  glass:new THREE.MeshPhysicalMaterial({color:0xd7dcde,metalness:.12,roughness:.16,transparent:true,opacity:.44,transmission:.18,thickness:.4}),
+  glow:new THREE.MeshStandardMaterial({color:0xcbd0d2,emissive:0xb9c0c3,emissiveIntensity:.72,metalness:.04,roughness:.32}),
+  art:new THREE.MeshStandardMaterial({color:0xaeb7bb,metalness:.72,roughness:.28}),
+  warmGlow:new THREE.MeshStandardMaterial({color:0xcbd0d2,emissive:0xb9c0c3,emissiveIntensity:.62,metalness:.04,roughness:.38}),
+  plant:new THREE.MeshStandardMaterial({color:0x28583d,roughness:.78,metalness:.01,side:THREE.DoubleSide}),
+  plantLight:new THREE.MeshStandardMaterial({color:0x487b53,roughness:.76,metalness:.01,side:THREE.DoubleSide}),
+  plantVein:new THREE.MeshStandardMaterial({color:0x789a70,roughness:.82,metalness:.0}),
+  fabric:new THREE.MeshStandardMaterial({color:0x31383b,roughness:.94,metalness:.02,side:THREE.DoubleSide}),
+  darkGlass:new THREE.MeshPhysicalMaterial({color:0xc1c9cc,metalness:.12,roughness:.12,transparent:true,opacity:.25,transmission:.35,thickness:.16}),
+  relief:null
  };
+ // Acabado mineral mate: microtextura muy sutil para evitar paredes planas o plásticas.
+ function makeMineralTexture(){
+  const c=document.createElement('canvas');c.width=256;c.height=256;const ctx=c.getContext('2d');
+  const image=ctx.createImageData(256,256);let seed=173;
+  for(let i=0;i<image.data.length;i+=4){seed=(seed*1664525+1013904223)>>>0;const n=((seed>>>24)&255)-128;const v=116+n*.075;image.data[i]=v;image.data[i+1]=v+1;image.data[i+2]=v+2;image.data[i+3]=255;}
+  ctx.putImageData(image,0,0);
+  for(let i=0;i<180;i++){const x=(i*73)%256,y=(i*137)%256;ctx.fillStyle=i%2?'rgba(255,255,255,.025)':'rgba(0,0,0,.035)';ctx.fillRect(x,y,1+(i%3),1+(i%2));}
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(10,7);tex.anisotropy=2;return tex;
+ }
+ const mineralTexture=makeMineralTexture();
+ mats.wall.map=mineralTexture;mats.wall.bumpMap=mineralTexture;mats.wall.bumpScale=.028;
+ mats.wallLight.map=mineralTexture;mats.wallLight.bumpMap=mineralTexture;mats.wallLight.bumpScale=.018;
+ mats.wall.needsUpdate=true;mats.wallLight.needsUpdate=true;
  const world = new THREE.Group(); scene.add(world);
  const interactables=[];
- const obstacles=[{x:0,z:-3.4,r:1.65}];
+ const obstacles=[];
+ let sculptureCore=null;
  const raycaster=new THREE.Raycaster();
  raycaster.far=9.5;
  const center=new THREE.Vector2(0,0);
- let yaw=0,pitch=0,currentRoom=-1,target=null,locked=false,dragging=false,lastPointer=null,modalOpen=false;
+ let yaw=0,pitch=-.16,currentRoom=-99,target=null,locked=false,dragging=false,lastPointer=null,modalOpen=false;
+ camera.rotation.set(pitch,yaw,0,'YXZ');
  const keys={};
  let prevTime=performance.now();
 
- scene.add(new THREE.HemisphereLight(0xcbd7dd,0x111416,1.05));
- const ambient=new THREE.AmbientLight(0x879196,.22);scene.add(ambient);
- const keyLight=new THREE.DirectionalLight(0xdce5e8,1.55);keyLight.position.set(-10,12,9);keyLight.castShadow=true;keyLight.shadow.mapSize.set(2048,2048);keyLight.shadow.camera.left=-32;keyLight.shadow.camera.right=32;keyLight.shadow.camera.top=24;keyLight.shadow.camera.bottom=-35;keyLight.shadow.camera.near=.5;keyLight.shadow.camera.far=65;keyLight.shadow.bias=-.00025;scene.add(keyLight);
- const mainLight=new THREE.PointLight(0xe3e9eb,70,42,1.5);mainLight.position.set(0,5.4,-1);scene.add(mainLight);
- const rimLight=new THREE.PointLight(0x9aabb2,38,28,1.7);rimLight.position.set(0,4.8,-10);scene.add(rimLight);
+ scene.add(new THREE.HemisphereLight(0xdfe3e5,0x171a1c,.48));
+ const keyLight=new THREE.DirectionalLight(0xe5e9eb,.48);keyLight.position.set(-10,12,9);keyLight.castShadow=false;scene.add(keyLight);
 
- function box(parent,x,y,z,w,h,d,material,rotationY=0){const mesh=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),material);mesh.position.set(x,y,z);mesh.rotation.y=rotationY;mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
- function cyl(parent,x,y,z,rt,rb,h,material,segments=48){const mesh=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,segments),material);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
- function torus(parent,x,y,z,r,tube,material,rotationX=Math.PI/2){const mesh=new THREE.Mesh(new THREE.TorusGeometry(r,tube,12,64),material);mesh.position.set(x,y,z);mesh.rotation.x=rotationX;mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+ const boxGeometryCache=new Map(),cylinderGeometryCache=new Map(),torusGeometryCache=new Map();
+ function cachedGeometry(cache,key,create){let g=cache.get(key);if(!g){g=create();cache.set(key,g);}return g;}
+ function box(parent,x,y,z,w,h,d,material,rotationY=0){
+  const key=[w,h,d].join('|');const geometry=cachedGeometry(boxGeometryCache,key,()=>new THREE.BoxGeometry(w,h,d));
+  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.y=rotationY;mesh.castShadow=false;mesh.receiveShadow=false;parent.add(mesh);return mesh;
+ }
+ function cyl(parent,x,y,z,rt,rb,h,material,segments=32){
+  const key=[rt,rb,h,segments].join('|');const geometry=cachedGeometry(cylinderGeometryCache,key,()=>new THREE.CylinderGeometry(rt,rb,h,segments));
+  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.castShadow=false;mesh.receiveShadow=false;parent.add(mesh);return mesh;
+ }
+ function torus(parent,x,y,z,r,tube,material,rotationX=Math.PI/2){
+  const key=[r,tube,rotationX].join('|');const geometry=cachedGeometry(torusGeometryCache,key,()=>new THREE.TorusGeometry(r,tube,8,32));
+  const mesh=new THREE.Mesh(geometry,material);mesh.position.set(x,y,z);mesh.rotation.x=rotationX;mesh.castShadow=false;mesh.receiveShadow=false;parent.add(mesh);return mesh;
+ }
  function makeTextTexture(lines,opts={}){
   const c=document.createElement('canvas');c.width=1024;c.height=512;const ctx=c.getContext('2d');
   ctx.fillStyle=opts.bg||'#111619';ctx.fillRect(0,0,c.width,c.height);
@@ -132,62 +185,323 @@
   const tex=makeTextTexture(lines,meta);const material=new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide});
   const mesh=new THREE.Mesh(new THREE.PlaneGeometry(w,h),material);mesh.position.set(x,y,z);parent.add(mesh);return mesh;
  }
+ function makeWayfindingTexture(title,subtitle,route='0',arrow='→'){
+  const c=document.createElement('canvas');c.width=1280;c.height=320;const ctx=c.getContext('2d');
+  const bg=ctx.createLinearGradient(0,0,0,320);bg.addColorStop(0,'#15191b');bg.addColorStop(1,'#0c0f11');ctx.fillStyle=bg;ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle='#778085';ctx.fillRect(0,0,c.width,5);ctx.fillRect(0,315,c.width,5);
+  ctx.fillStyle='#e7ebec';ctx.beginPath();ctx.arc(112,160,61,0,Math.PI*2);ctx.fill();
+  const routeText=String(route).slice(0,3);ctx.fillStyle='#111416';ctx.textAlign='center';ctx.textBaseline='middle';
+  const routeSize=routeText.length>2?30:routeText.length>1?38:52;ctx.font=`700 ${routeSize}px Arial`;ctx.fillText(routeText,112,162);
+  ctx.fillStyle='#60696e';ctx.fillRect(215,61,2,198);
+  ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#969fa3';ctx.font='bold 20px Arial';ctx.fillText('SILVA / MIND   ·   RED DE GALERÍAS',258,83);
+  let size=68;ctx.font=`700 ${size}px Arial`;while(ctx.measureText(title).width>800&&size>34){size-=2;ctx.font=`700 ${size}px Arial`;}
+  ctx.fillStyle='#f0f2f2';ctx.fillText(title,258,176);
+  ctx.fillStyle='#aeb6b9';ctx.font='25px Arial';ctx.fillText(subtitle,260,231);
+  ctx.fillStyle='#e8ebec';ctx.textAlign='center';ctx.font='bold 76px Arial';ctx.fillText(arrow,1175,193);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=2;return tex;
+ }
+ function stationSign(parent,x,y,z,w,h,title,subtitle,route='0',rotationY=0,arrow='→'){
+  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rotationY;parent.add(g);
+  box(g,0,0,-.045,w+.14,h+.14,.11,mats.steelDark);
+  box(g,0,0,.014,w+.08,h+.08,.045,mats.black);
+  const tex=makeWayfindingTexture(title,subtitle,route,arrow);
+  const face=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:tex,side:THREE.DoubleSide}));face.position.z=.04;g.add(face);
+  box(g,0,h/2+.047,.028,w+.10,.018,.035,mats.steel);
+  return g;
+ }
+ function makeDirectoryTexture(){
+  const c=document.createElement('canvas');c.width=900;c.height=1280;const ctx=c.getContext('2d');
+  ctx.fillStyle='#101315';ctx.fillRect(0,0,c.width,c.height);
+  ctx.fillStyle='#7e878b';ctx.fillRect(0,0,900,7);ctx.fillRect(0,1273,900,7);
+  ctx.fillStyle='#aeb7ba';ctx.font='bold 25px Arial';ctx.fillText('SILVA / MIND   ·   BUENOS AIRES',58,88);
+  ctx.fillStyle='#f1f3f3';ctx.font='bold 70px Arial';ctx.fillText('DIRECTORIO',58,188);
+  ctx.fillStyle='#aeb7ba';ctx.font='23px Arial';ctx.fillText('MUSEO DIGITAL  /  RECORRIDO ABIERTO',61,238);
+  const rows=[['00','VESTÍBULO','PERFIL · MARTÍN SILVA'],['01','GRÁFICA','IMAGEN · COMUNICACIÓN'],['02','OBJETOS','DISEÑO INDUSTRIAL'],['03','EXPERIMENTOS','ESTUDIOS DIGITALES'],['04','ARCHIVO','PROCESO · INVESTIGACIÓN'],['05','LATE CALL','ARCHIVO DE MARCA']];
+  rows.forEach((r,i)=>{const y=354+i*139;ctx.fillStyle='#e7ebec';ctx.beginPath();ctx.arc(91,y-12,34,0,Math.PI*2);ctx.fill();ctx.fillStyle='#111416';ctx.font='bold 24px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(r[0],91,y-11);ctx.textAlign='left';ctx.textBaseline='alphabetic';ctx.fillStyle='#f0f2f2';ctx.font='bold 37px Arial';ctx.fillText(r[1],155,y-4);ctx.fillStyle='#aeb7ba';ctx.font='21px Arial';ctx.fillText(r[2],157,y+31);ctx.fillStyle='rgba(255,255,255,.18)';ctx.fillRect(58,y+61,780,1);});
+  ctx.fillStyle='#e7ebec';ctx.fillRect(58,1195,20,20);ctx.fillStyle='#e5e9ea';ctx.font='bold 20px Arial';ctx.fillText('ESTÁS AQUÍ  ·  ACCESO',96,1213);
+  ctx.fillStyle='#969fa3';ctx.font='19px Arial';ctx.fillText('FADU · UBA  /  ARGENTINA',58,1248);
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=2;return tex;
+ }
  function addStrip(parent,x,y,z,w,h,d,material){return box(parent,x,y,z,w,h,d,material);}
 
- // Architectural envelope: one atrium and five connected gallery rooms.
- box(world,0,-.18,-8.5,39,.36,40,mats.floor);
- box(world,0,6.45,-8.5,39,.25,40,mats.ceiling);
- // Perimeter shell.
- box(world,-19.45,3.1,-8.5,.38,6.2,39,mats.wall);
- box(world,19.45,3.1,-8.5,.38,6.2,39,mats.wall);
- box(world,0,3.1,11.25,39,6.2,.4,mats.wall);
- // Rear wall segmented to leave five real openings.
- const doorHalf=2.08;
- let lastX=-19.25;
- for(let i=0;i<roomCenters.length;i++){
-  const cx=roomCenters[i],left=cx-doorHalf,right=cx+doorHalf;
-  if(left>lastX)box(world,(lastX+left)/2,3.1,wallLine,(left-lastX),6.2,.42,mats.wall);
-  // Header above the opening.
-  box(world,cx,5.35,wallLine,doorHalf*2,.95,.42,mats.wall);
-  // Stainless portal frame and illuminated threshold.
-  box(world,cx-doorHalf,2.35,wallLine-.23,.10,4.7,.18,mats.steelDark);
-  box(world,cx+doorHalf,2.35,wallLine-.23,.10,4.7,.18,mats.steelDark);
-  box(world,cx,4.68,wallLine-.23,doorHalf*2,.10,.18,mats.steel);
-  box(world,cx,.035,wallLine-.23,doorHalf*2,.055,.65,mats.glow);
-  const sign=labelPlane(world,cx,3.95,wallLine+.08,3.35,.92,[roomNames[i],roomSubs[i]],{kicker:'GALLERY / 0'+(i+1),size:55});
-  sign.userData={kind:'door',room:i};interactables.push(sign);
-  lastX=right;
+ // ARQUITECTURA / PLANTA ABIERTA EN CIRCUITO
+ // El visitante entra a un vestíbulo de bienvenida y se orienta desde el atrio central.
+ const building = new THREE.Group(); world.add(building);
+ box(world,0,-.18,-7,44,.36,40,mats.floor);
+ // Zócalos continuos y remates de perímetro: el museo se lee como una envolvente construida.
+ box(world,-21.73,.16,-7,.09,.26,39.1,mats.steelDark);
+ box(world,21.73,.16,-7,.09,.26,39.1,mats.steelDark);
+ box(world,0,.16,-26.73,43.5,.26,.09,mats.steelDark);
+ box(world,0,7.18,-7,44,.28,40,mats.ceiling);
+ // Envolvente perimetral: laterales y fondo; el acceso principal permanece abierto.
+ box(world,-22,3.45,-7,.42,7,40,mats.wall);
+ box(world,22,3.45,-7,.42,7,40,mats.wall);
+ box(world,0,3.45,-27,44,7,.42,mats.wall);
+ // ACCESO / estación subterránea: descenso, pasillo de azulejos, molinetes y vagón.
+ const station=new THREE.Group();world.add(station);
+ box(station,0,-.18,23.0,6.7,.36,20.6,mats.floor);
+ box(station,0,6.28,23.0,6.7,.28,20.6,mats.ceiling);
+ box(station,-3.34,3.05,23.0,.30,6.1,20.6,mats.wallLight);
+ box(station,3.34,3.05,23.0,.30,6.1,20.6,mats.wallLight);
+ box(station,0,3.05,33.25,6.7,6.1,.26,mats.wall);
+ box(station,0,2.12,32.42,5.85,.36,2.35,mats.floor);
+ function makeSubwayTileTexture(){
+  const c=document.createElement('canvas');c.width=512;c.height=512;const ctx=c.getContext('2d');
+  ctx.fillStyle='#cfd3d4';ctx.fillRect(0,0,512,512);
+  const tw=128,th=64;
+  for(let row=0;row<8;row++)for(let col=-1;col<5;col++){
+   const x=col*tw+(row%2?tw/2:0),y=row*th;
+   const g=ctx.createLinearGradient(x,y,x+tw,y+th);g.addColorStop(0,'#f4f5f4');g.addColorStop(.52,'#e4e7e6');g.addColorStop(1,'#cbd0d1');
+   ctx.fillStyle=g;ctx.fillRect(x+2,y+2,tw-4,th-4);
+   ctx.strokeStyle='rgba(255,255,255,.42)';ctx.lineWidth=2;ctx.strokeRect(x+3,y+3,tw-6,th-6);
+  }
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(4,1.2);tex.anisotropy=2;return tex;
  }
- if(lastX<19.25)box(world,(lastX+19.25)/2,3.1,wallLine,19.25-lastX,6.2,.42,mats.wall);
- // Gallery partitions and back walls.
- roomCenters.forEach((cx,i)=>{
-  const zMid=-19.8;
-  box(world,cx-roomWidth/2,3.12,zMid,.28,6.2,16.8,mats.wall);
-  box(world,cx+roomWidth/2,3.12,zMid,.28,6.2,16.8,mats.wall);
-  box(world,cx,3.12,-28.2,roomWidth,6.2,.34,mats.wall);
-  // Ceiling light channel in each gallery.
-  box(world,cx,6.22,-19.4,1.45,.045,13.4,mats.steelDark);
-  box(world,cx,6.15,-19.4,.065,.035,11.8,mats.glow);
-  const light=new THREE.PointLight(0xd7e1e4,30,18,1.65);light.position.set(cx,5.15,-19.1);scene.add(light);
+ const tileMat=new THREE.MeshStandardMaterial({map:makeSubwayTileTexture(),color:0xffffff,roughness:.72,metalness:.04,side:THREE.DoubleSide});
+ const leftTile=new THREE.Mesh(new THREE.PlaneGeometry(20.2,4.7),tileMat);leftTile.position.set(-3.175,2.95,23.0);leftTile.rotation.y=Math.PI/2;station.add(leftTile);
+ const rightTile=new THREE.Mesh(new THREE.PlaneGeometry(20.2,4.7),tileMat);rightTile.position.set(3.175,2.95,23.0);rightTile.rotation.y=-Math.PI/2;station.add(rightTile);
+ const stairCount=13,stairStartZ=31.35,stairDepth=.78,stairRise=2.3/stairCount;
+ for(let i=0;i<stairCount;i++){
+  const z=stairStartZ-(i+.5)*stairDepth;
+  const y=2.3-(i+1)*stairRise;
+  box(station,0,y-.08,z,5.55,.16,.80,mats.steelDark);
+  box(station,0,y+.008,z,5.48,.025,.76,mats.wallLight);
+  box(station,-2.72,y+.10,z,.035,.04,.58,mats.glow);
+  box(station,2.72,y+.10,z,.035,.04,.58,mats.glow);
+ }
+ function tubeBetween(parent,points,radius,material,segments=24){
+  const curve=new THREE.CatmullRomCurve3(points);const mesh=new THREE.Mesh(new THREE.TubeGeometry(curve,segments,radius,7,false),material);parent.add(mesh);return mesh;
+ }
+ const railLeft=[new THREE.Vector3(-2.95,2.95,31.9),new THREE.Vector3(-2.95,2.4,28.5),new THREE.Vector3(-2.95,1.2,24.5),new THREE.Vector3(-2.95,.95,20.8)];
+ const railRight=railLeft.map(v=>new THREE.Vector3(-v.x,v.y,v.z));
+ tubeBetween(station,railLeft,.045,mats.chrome,42);tubeBetween(station,railRight,.045,mats.chrome,42);
+ box(station,-3.15,3.85,32.85,.14,4.5,.22,mats.steelDark);box(station,3.15,3.85,32.85,.14,4.5,.22,mats.steelDark);
+ box(station,0,6.05,32.85,6.4,.16,.22,mats.steelDark);
+ stationSign(station,0,5.45,32.68,4.25,.66,'SILVA / MIND','ACCESO AL MUSEO','0',0,'↓');
+ stationSign(station,0,4.95,20.45,4.10,.64,'ANDÉN 00','SENTIDO: ATRIO','0',0,'↓');
+ box(station,-2.72,.52,22.8,.70,.16,3.0,mats.black);
+ box(station,-2.72,.82,22.8,.64,.45,2.9,mats.steelDark);
+ box(station,-2.72,1.06,22.8,.62,.035,2.8,mats.black);
+ function makeTurnstile(x,z){
+  cyl(station,x,.88,z,.11,.12,1.75,mats.steelDark,20);
+  cyl(station,x,1.79,z,.20,.20,.12,mats.chrome,20);
+  for(let a=0;a<3;a++){
+   const ang=a*Math.PI*2/3;
+   box(station,x+Math.cos(ang)*.48,1.72,z+Math.sin(ang)*.48,.92,.045,.055,mats.chrome,ang);
+  }
+  box(station,x,2.02,z,.26,.09,.30,mats.black);
+ }
+ makeTurnstile(-1.72,18.15);makeTurnstile(1.72,18.15);
+ // Vagón de metro recreado como umbral de transición. Se atraviesa por el centro antes de entrar al atrio.
+ box(station,-2.91,2.05,15.35,.20,3.8,4.15,mats.steelDark);
+ box(station,2.91,2.05,15.35,.20,3.8,4.15,mats.steelDark);
+ box(station,0,3.96,15.35,5.95,.18,4.15,mats.steelDark);
+ box(station,0,.10,15.35,5.9,.12,4.15,mats.black);
+ [-1.1,0,1.1].forEach((z)=>{
+  box(station,-2.79,2.55,15.35+z,.045,1.25,.78,mats.glass);
+  box(station,2.79,2.55,15.35+z,.045,1.25,.78,mats.glass);
+  box(station,-2.82,3.20,15.35+z,.06,.06,.92,mats.chrome);
+  box(station,2.82,3.20,15.35+z,.06,.06,.92,mats.chrome);
  });
- // Linear floor inlays and atrium ceiling lights.
- for(let x=-18;x<=18;x+=3){box(world,x,.012,-1,.018,.018,21,mats.steelDark);}
- for(let z=8;z>=-10;z-=3){box(world,0,.014,z,37,.018,.018,mats.steelDark);}
- [-10,-3,4,11].forEach(x=>{
-  box(world,x,6.25,-1.5,.08,.06,13,mats.steelDark);
-  box(world,x,6.19,-1.5,.035,.025,11.5,mats.glow);
-  const l=new THREE.PointLight(0xdde6e8,21,16,1.8);l.position.set(x,5.8,-1.2);scene.add(l);
+ box(station,-2.24,.78,15.35,.86,.72,3.15,mats.black);
+ box(station,2.24,.78,15.35,.86,.72,3.15,mats.black);
+ box(station,-2.24,1.16,15.35,.88,.06,3.16,mats.steelDark);
+ box(station,2.24,1.16,15.35,.88,.06,3.16,mats.steelDark);
+ tubeBetween(station,[new THREE.Vector3(-1.6,3.72,17.1),new THREE.Vector3(-1.6,3.72,15.35),new THREE.Vector3(-1.6,3.72,13.7)],.035,mats.chrome,16);
+ tubeBetween(station,[new THREE.Vector3(1.6,3.72,17.1),new THREE.Vector3(1.6,3.72,15.35),new THREE.Vector3(1.6,3.72,13.7)],.035,mats.chrome,16);
+ stationSign(station,0,4.42,15.3,3.55,.58,'ÚLTIMA PARADA','ACCESO AL ATRIO','M',0,'↓');
+ // Marcos de puertas correderas del vagón, abiertos hacia el vestíbulo.
+ [17.45,13.24].forEach((z)=>{
+  box(station,-1.78,2.05,z,.10,3.15,.12,mats.chrome);
+  box(station,1.78,2.05,z,.10,3.15,.12,mats.chrome);
+  box(station,0,3.62,z,3.66,.10,.12,mats.steelDark);
  });
- // Central sculptural monolith in the atrium.
- const monolith=new THREE.Group();monolith.position.set(0,0,-3.4);world.add(monolith);
- box(monolith,0,.38,0,2.5,.72,2.5,mats.black);
- box(monolith,0,.78,0,2.25,.12,2.25,mats.steelDark);
- const core=box(monolith,0,2.05,0,1.14,2.42,1.14,mats.steel,-.12);
- box(monolith,-.22,2.05,.60,.08,2.15,.025,mats.glow,-.12);
- box(monolith,0,3.34,0,1.6,.1,1.6,mats.steelDark);
- torus(monolith,0,3.49,0,.42,.018,mats.glow,0);
- labelPlane(world,0,4.9,10.99,5.2,1.5,['SILVA / MIND','A DIGITAL MUSEUM'],{kicker:'MARTÍN SILVA · 2026',size:66});
-
+ box(station,0,5.95,24.6,.045,.03,12.2,mats.glow);
+ const stairLightA=new THREE.PointLight(0xe6e9eb,3.6,17,1.7);stairLightA.position.set(-1.4,4.7,27.8);scene.add(stairLightA);
+ const stairLightB=new THREE.PointLight(0xe6e9eb,3.0,17,1.7);stairLightB.position.set(1.5,3.5,22.0);scene.add(stairLightB);
+ const carLight=new THREE.PointLight(0xe6e9eb,2.5,10,1.8);carLight.position.set(0,3.6,15.4);scene.add(carLight);
+ // Umbral de acceso monumental.
+ box(world,-5.8,3.15,12.55,.18,6.2,.26,mats.steelDark);
+ box(world,5.8,3.15,12.55,.18,6.2,.26,mats.steelDark);
+ box(world,0,6.22,12.55,11.8,.18,.26,mats.steelDark);
+ box(world,0,.045,11.85,11.4,.07,.34,mats.glow);
+ // El atrio y las alas laterales se diferencian por cambios de techo, luz y ritmo estructural,
+ // no por cinco puertas repetidas. Los portales son umbrales abiertos a un circuito continuo.
+ function portalX(x,z,label,sub,rotation){
+  box(world,x,2.78,z-.0,.22,5.55,.22,mats.steelDark);
+  box(world,x,2.78,z+4.8,.22,5.55,.22,mats.steelDark);
+  box(world,x,5.55,z+2.4,.26,.24,5.02,mats.steel);
+  box(world,x,5.40,z+2.4,.075,.045,4.55,mats.glow);
+  stationSign(world,x+(rotation>0?.15:-.15),5.02,z+2.4,3.55,.68,label,sub,label.slice(0,2).replace(/[^0-9]/g,'')||'0',rotation,rotation>0?'→':'←');
+ }
+ portalX(-8.6,-2.1,'01 / GRÁFICA','IMAGEN  ·  COMUNICACIÓN',Math.PI/2);
+ portalX(8.6,-2.1,'02 / OBJETOS','DISEÑO INDUSTRIAL',-Math.PI/2);
+ // Umbral posterior hacia el archivo, de escala más baja y silenciosa.
+ box(world,-3.8,2.8,-8.8,.22,5.6,.22,mats.steelDark);
+ box(world,3.8,2.8,-8.8,.22,5.6,.22,mats.steelDark);
+ box(world,0,5.55,-8.8,7.8,.24,.22,mats.steel);
+ box(world,0,5.40,-8.8,7.15,.045,.075,mats.glow);
+ stationSign(world,0,5.02,-8.63,4.45,.68,'04 / ARCHIVO','PROCESO  ·  INVESTIGACIÓN','04',0,'↓');
+ // Pilastras enrasadas al cerramiento: ordenan el ritmo sin llenar el recorrido de columnas.
+ [-21.66,21.66].forEach(x=>{
+  [-22,-14,-6,2,10,18].forEach(z=>{
+   box(world,x,3.45,z,.12,6.72,.34,mats.wallLight);
+   box(world,x+(x<0?.07:-.07),3.45,z,.035,6.45,.37,mats.steelDark);
+  });
+ });
+ // Juntas estructurales del cielorraso, alineadas con la modulación de las galerías.
+ [-18,-9,0,9,18].forEach(z=>{
+  box(world,0,6.98,z,43.4,.10,.18,mats.steelDark);
+ });
+ // Cielorraso del atrio: un gran marco suspendido y luminarias lineales neutras.
+ box(world,0,7.02,1.2,17,.16,13.8,mats.black);
+ box(world,0,6.92,1.2,14.8,.025,11.7,mats.steelDark);
+ box(world,0,6.90,1.2,13.9,.012,10.9,mats.glow);
+ box(world,-8.15,3.42,1.2,.16,6.7,13.8,mats.steelDark);
+ box(world,8.15,3.42,1.2,.16,6.7,13.8,mats.steelDark);
+ // Iluminación general blanca; los focos se concentran en hitos y paredes de exposición.
+ const atriumLightA=new THREE.PointLight(0xe7eaec,6.2,34,1.65);atriumLightA.position.set(0,6.1,1.2);scene.add(atriumLightA);
+ const entryLight=new THREE.PointLight(0xe7eaec,2.8,17,1.8);entryLight.position.set(0,5.3,9.1);scene.add(entryLight);
+ const leftGalleryLight=new THREE.PointLight(0xe7eaec,3.6,24,1.8);leftGalleryLight.position.set(-15,5.6,-7);scene.add(leftGalleryLight);
+ const rightGalleryLight=new THREE.PointLight(0xf4f6f7,22,24,1.8);rightGalleryLight.position.set(15,5.6,-7);scene.add(rightGalleryLight);
+ const archiveLight=new THREE.PointLight(0xe7eaec,3.2,20,1.8);archiveLight.position.set(0,5.2,-23);scene.add(archiveLight);
+ // Canales de luz empotrados: una línea blanca tenue, protegida por un perfil oscuro.
+ [-19.8,-10.2,10.2,19.8].forEach(x=>{
+  box(world,x,6.76,-7,.12,.075,32.2,mats.black);
+  box(world,x,6.714,-7,.022,.018,31.5,mats.glow);
+ });
+ box(world,0,6.76,-25.6,36.2,.075,.12,mats.black);
+ box(world,0,6.714,-25.6,35.5,.018,.022,mats.glow);
+ // Perfil en el muro lateral del vestíbulo: discreto, legible y fuera del eje central.
+ const profileBacking=new THREE.Group();profileBacking.position.set(-21.72,3.48,5.2);profileBacking.rotation.y=Math.PI/2;world.add(profileBacking);
+ box(profileBacking,0,0,0,3.85,.98,.18,mats.black);
+ box(profileBacking,0,0,.11,3.72,.88,.035,mats.steelDark);
+ stationSign(profileBacking,0,0,.14,3.48,.62,'MARTÍN SILVA','DISEÑO INDUSTRIAL  /  FADU · UBA','MS',0,'→');
+ // Directorio de líneas montado como cartel esmaltado de estación.
+ box(world,5.75,2.58,8.28,2.72,3.22,.18,mats.steelDark);
+ box(world,5.75,.11,8.28,1.35,.20,.86,mats.steelDark);
+ box(world,4.72,.55,8.28,.10,.92,.12,mats.steelDark);
+ box(world,6.78,.55,8.28,.10,.92,.12,mats.steelDark);
+ box(world,5.75,2.58,8.175,2.62,3.12,.08,mats.black);
+ const directoryMat=new THREE.MeshBasicMaterial({map:makeDirectoryTexture(),side:THREE.DoubleSide});
+ const directory=new THREE.Mesh(new THREE.PlaneGeometry(2.48,3.00),directoryMat);directory.position.set(5.75,2.58,8.38);world.add(directory);
+ // Isla escultórica central: volumen cromado suspendido, entre objeto y holograma.
+ const monolith=new THREE.Group();monolith.position.set(0,0,-.7);world.add(monolith);
+ cyl(monolith,0,.20,0,1.52,1.60,.32,mats.black,48);
+ cyl(monolith,0,.39,0,1.42,1.42,.065,mats.steelDark,48);
+ torus(monolith,0,.44,0,1.36,.022,mats.glow,0);
+ const sculpture=new THREE.Group();sculpture.position.set(0,2.30,0);sculpture.scale.setScalar(.70);monolith.add(sculpture);sculptureCore=sculpture;
+ const knotA=new THREE.Mesh(new THREE.TorusKnotGeometry(.98,.145,150,14,2,3),mats.chrome);knotA.rotation.set(.32,.18,-.28);sculpture.add(knotA);
+ const knotB=new THREE.Mesh(new THREE.TorusKnotGeometry(.72,.092,130,12,3,5),mats.chrome);knotB.rotation.set(-.72,.3,.48);sculpture.add(knotB);
+ const orb=new THREE.Mesh(new THREE.IcosahedronGeometry(.38,2),new THREE.MeshPhysicalMaterial({color:0xf4f6f7,metalness:.92,roughness:.06,envMapIntensity:2.0}));orb.position.set(.08,.12,.05);sculpture.add(orb);
+ // Campo holográfico: malla y anillos blancos translúcidos, sin neón de color.
+ const holoMat=new THREE.MeshBasicMaterial({color:0xe5e9ea,wireframe:true,transparent:true,opacity:.09,depthWrite:false});
+ const holoShell=new THREE.Mesh(new THREE.IcosahedronGeometry(1.55,1),holoMat);holoShell.position.y=.05;sculpture.add(holoShell);
+ const holoRingMat=new THREE.MeshBasicMaterial({color:0xe5e9ea,transparent:true,opacity:.22,depthWrite:false});
+ const holoRing1=new THREE.Mesh(new THREE.TorusGeometry(1.65,.009,6,120),holoRingMat);holoRing1.rotation.x=Math.PI/2.0;holoRing1.position.y=-.72;sculpture.add(holoRing1);
+ const holoRing2=new THREE.Mesh(new THREE.TorusGeometry(1.35,.008,6,120),holoRingMat);holoRing2.rotation.set(.8,.25,.1);holoRing2.position.y=.48;sculpture.add(holoRing2);
+ // Placas escultóricas suspendidas en el vacío central para dar escala y profundidad.
+ obstacles.push({x:0,z:-.7,r:1.72});
+ // Mobiliario del atrio: bancos de silueta fluida y mesa escultórica en acero y negro mineral.
+ function softPlanShape(length,width){
+  const a=length/2,b=width/2;const sh=new THREE.Shape();
+  sh.moveTo(-a+.34,-b);sh.bezierCurveTo(-a+.02,-b,-a,-b+.18,-a,-b+.42);
+  sh.bezierCurveTo(-a+.04,b-.12,-a+.02,b,-a+.36,b);
+  sh.bezierCurveTo(a-.26,b,a,b-.15,a,b-.38);
+  sh.bezierCurveTo(a-.04,-b+.15,a-.08,-b,a-.40,-b);sh.closePath();return sh;
+ }
+ function sculpturalBench(x,z,rotation=0){
+  const g=new THREE.Group();g.position.set(x,0,z);g.rotation.y=rotation;world.add(g);
+  const topGeo=new THREE.ExtrudeGeometry(softPlanShape(3.35,.92),{depth:.24,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.075,bevelThickness:.07});
+  const top=new THREE.Mesh(topGeo,mats.black);top.rotation.x=-Math.PI/2;top.position.y=.58;g.add(top);
+  const edgeGeo=new THREE.ExtrudeGeometry(softPlanShape(3.40,.96),{depth:.035,bevelEnabled:true,bevelSegments:2,bevelSize:.025,bevelThickness:.018});
+  const edge=new THREE.Mesh(edgeGeo,mats.steelDark);edge.rotation.x=-Math.PI/2;edge.position.y=.56;g.add(edge);
+  [-1.15,1.15].forEach((sx)=>{
+   tubeBetween(g,[new THREE.Vector3(sx-.26,.05,-.18),new THREE.Vector3(sx-.18,.24,-.10),new THREE.Vector3(sx,.49,0),new THREE.Vector3(sx+.17,.57,.12)],.065,mats.chrome,18);
+   tubeBetween(g,[new THREE.Vector3(sx+.26,.05,.18),new THREE.Vector3(sx+.18,.24,.10),new THREE.Vector3(sx,.49,0),new THREE.Vector3(sx-.17,.57,-.12)],.065,mats.chrome,18);
+  });
+  obstacles.push({x,z,r:1.25});return g;
+ }
+ sculpturalBench(-4.15,-2.75,-.22);sculpturalBench(4.15,-2.75,.22);
+ function sculpturalTable(x,z){
+  const g=new THREE.Group();g.position.set(x,0,z);world.add(g);
+  const geo=new THREE.ExtrudeGeometry(softPlanShape(2.55,1.32),{depth:.16,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.09,bevelThickness:.07});
+  const top=new THREE.Mesh(geo,mats.chrome);top.rotation.x=-Math.PI/2;top.position.y=.82;g.add(top);
+  const glassGeo=new THREE.ExtrudeGeometry(softPlanShape(2.32,1.10),{depth:.045,bevelEnabled:true,bevelSegments:2,bevelSize:.035,bevelThickness:.02});
+  const glassTop=new THREE.Mesh(glassGeo,mats.darkGlass);glassTop.rotation.x=-Math.PI/2;glassTop.position.y=.96;g.add(glassTop);
+  [-.78,.78].forEach((sx)=>tubeBetween(g,[new THREE.Vector3(sx*1.3,.04,-.28),new THREE.Vector3(sx,.35,-.10),new THREE.Vector3(sx*.76,.76,0)],.065,mats.steelDark,18));
+  obstacles.push({x,z,r:1.0});return g;
+ }
+ const atriumTable=sculpturalTable(5.3,4.2);
+ function makeEyewear(x,z,variant=0){
+  const g=new THREE.Group();g.position.set(x,1.02,z);g.rotation.x=-Math.PI/2;g.rotation.z=variant===1?.12:variant===2?-.10:0;world.add(g);
+  const frameMat=variant===1?mats.chrome:mats.black;
+  const lensMat=new THREE.MeshPhysicalMaterial({color:variant===2?0x92999c:0x343a3d,transparent:true,opacity:.70,roughness:.18,metalness:.25,side:THREE.DoubleSide});
+  const radius=variant===2?.31:.24;
+  [-1,1].forEach(side=>{
+   const ring=new THREE.Mesh(new THREE.TorusGeometry(radius,variant===1?.045:.032,8,32),frameMat);
+   ring.position.x=side*(variant===2?.40:.34);ring.scale.set(variant===0?1.25:variant===1?1.05:1.18,variant===1?.76:1,1);g.add(ring);
+   const lens=new THREE.Mesh(new THREE.CircleGeometry(radius*.94,28),lensMat);lens.position.set(ring.position.x,0,.005);lens.scale.copy(ring.scale);g.add(lens);
+  });
+  tubeBetween(g,[new THREE.Vector3(-.10,0,0),new THREE.Vector3(0,.045,.015),new THREE.Vector3(.10,0,0)],.026,mats.chrome,12);
+  [-1,1].forEach(side=>tubeBetween(g,[new THREE.Vector3(side*.66,0,0),new THREE.Vector3(side*.82,-.02,-.18),new THREE.Vector3(side*.78,-.03,-.43)],.023,mats.chrome,14));
+  const item={code:`ACCESORIO / ${String(variant+1).padStart(2,'0')}`,title:['Anteojos de forma envolvente','Anteojos escultóricos','Anteojos geométricos'][variant],desc:'Objeto experimental de la mesa del atrio. Pieza conceptual de accesorio; se presenta como estudio de forma, volumen y materialidad.',mark:'S/M',specs:[['TIPO','Accesorio experimental.'],['MATERIAL','Acabado cromado, negro y lentes ahumados.'],['ESTADO','Objeto de ambientación para explorar la identidad formal del museo.']]};
+  const hit=new THREE.Mesh(new THREE.BoxGeometry(1.12,.22,.72),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));hit.position.set(x,1.1,z);hit.userData={kind:'exhibit',item};world.add(hit);interactables.push(hit);
+  return g;
+ }
+ makeEyewear(4.65,4.12,0);makeEyewear(5.35,4.10,1);makeEyewear(6.03,4.18,2);
+ // Arte mural negro con textura de hendido; es ambientación arquitectónica, no contenido de proyecto.
+ function makeReliefTexture(){
+  const c=document.createElement('canvas');c.width=768;c.height=512;const ctx=c.getContext('2d');
+  const bg=ctx.createLinearGradient(0,0,768,512);bg.addColorStop(0,'#101214');bg.addColorStop(.5,'#222629');bg.addColorStop(1,'#0b0d0f');ctx.fillStyle=bg;ctx.fillRect(0,0,768,512);
+  for(let i=0;i<34;i++){
+   const x=40+(i*83)%690,y=25+(i*137)%460;
+   ctx.beginPath();ctx.ellipse(x,y,80+(i%5)*18,28+(i%7)*9,(i%9)*.14,0,Math.PI*2);
+   ctx.strokeStyle=i%2?'rgba(255,255,255,.12)':'rgba(0,0,0,.65)';ctx.lineWidth=i%3===0?5:3;ctx.stroke();
+  }
+  for(let i=0;i<20;i++){
+   ctx.beginPath();ctx.moveTo(0,i*27);ctx.bezierCurveTo(180,i*27+90,420,i*27-80,768,i*27+20);
+   ctx.strokeStyle='rgba(255,255,255,.055)';ctx.lineWidth=2;ctx.stroke();
+  }
+  const tex=new THREE.CanvasTexture(c);tex.colorSpace=THREE.SRGBColorSpace;tex.wrapS=tex.wrapT=THREE.RepeatWrapping;return tex;
+ }
+ const reliefTex=makeReliefTexture();
+ mats.relief=new THREE.MeshStandardMaterial({color:0x777d80,map:reliefTex,bumpMap:reliefTex,bumpScale:.12,metalness:.22,roughness:.72,side:THREE.DoubleSide});
+ function reliefArtwork(x,y,z,w,h,rotationY=0){
+  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rotationY;world.add(g);
+  // Caja profunda, marco escalonado y placa posterior: el cuadro sobresale realmente del muro.
+  box(g,0,0,0,w+.48,h+.48,.42,mats.black);
+  box(g,0,0,.225,w+.25,h+.25,.09,mats.steelDark);
+  box(g,0,0,.278,w+.12,h+.12,.055,mats.black);
+  const geo=new THREE.PlaneGeometry(w,h,72,48);const p=geo.attributes.position;
+  for(let i=0;i<p.count;i++){
+   const px=p.getX(i),py=p.getY(i);
+   const flow=Math.sin(px*2.15+Math.sin(py*1.75))*Math.cos(py*2.7-px*.55);
+   const rings=Math.sin(Math.sqrt((px*.62)**2+(py*1.18)**2)*5.8+Math.sin(px*1.8))*.5;
+   const crease=Math.sin(px*5.4+py*1.15)*Math.exp(-Math.abs(py)*.42);
+   const folded=.5*flow+.32*rings+.18*crease;
+   p.setZ(i,.10+folded*.105);
+  }
+  geo.computeVertexNormals();
+  const reliefMat=new THREE.MeshStandardMaterial({color:0x24282a,map:reliefTex,bumpMap:reliefTex,bumpScale:.065,metalness:.36,roughness:.58,side:THREE.DoubleSide});
+  const panel=new THREE.Mesh(geo,reliefMat);panel.position.z=.31;g.add(panel);
+  box(g,0,h/2+.19,.38,w+.22,.075,.12,mats.chrome);
+  box(g,0,-h/2-.19,.38,w+.22,.075,.12,mats.steelDark);
+  box(g,-w/2-.19,0,.38,.075,h+.22,.12,mats.steelDark);
+  box(g,w/2+.19,0,.38,.075,h+.22,.12,mats.steelDark);
+  [[-w/2-.08,-h/2-.08],[w/2+.08,-h/2-.08],[-w/2-.08,h/2+.08],[w/2+.08,h/2+.08]].forEach(([sx,sy])=>{
+   const bolt=cyl(g,sx,sy,.445,.045,.045,.035,mats.chrome,12);bolt.rotation.x=Math.PI/2;
+  });
+  return g;
+ }
+ reliefArtwork(-21.72,3.8,-3.1,6.9,3.75,Math.PI/2);
+ reliefArtwork(21.72,3.8,-3.1,6.9,3.75,-Math.PI/2);
+ reliefArtwork(0,3.8,-26.72,7.2,3.7,0);
+ reliefArtwork(-21.72,3.55,-17.0,5.3,3.1,Math.PI/2);
+ reliefArtwork(21.72,3.55,-17.0,5.3,3.1,-Math.PI/2);
+ // Recorrido sugerido en el pavimento: una línea continua rodea la escultura y cose las galerías.
+ const routePoints=[new THREE.Vector3(0,.028,11.0),new THREE.Vector3(0,.028,7.0),new THREE.Vector3(5.8,.028,4.8),new THREE.Vector3(9.2,.028,0),new THREE.Vector3(16,.028,-3.2),new THREE.Vector3(16,.028,-10),new THREE.Vector3(11,.028,-18.7),new THREE.Vector3(0,.028,-23.5),new THREE.Vector3(-11,.028,-18.7),new THREE.Vector3(-16,.028,-10),new THREE.Vector3(-16,.028,-3.2),new THREE.Vector3(-9.2,.028,0),new THREE.Vector3(0,.028,7.0),new THREE.Vector3(0,.028,11.0)];
+ const routeCurve=new THREE.CatmullRomCurve3(routePoints);const routeMesh=new THREE.Mesh(new THREE.TubeGeometry(routeCurve,180,.018,5,false),new THREE.MeshBasicMaterial({color:0x899196,transparent:true,opacity:.55}));world.add(routeMesh);
  function addPedestal(parent,x,z){
   const p=new THREE.Group();p.position.set(x,0,z);parent.add(p);
   box(p,0,.42,0,1.55,.84,1.35,mats.black);
@@ -213,9 +527,9 @@
   return glass;
  }
  function buildStack(g){
-  // A compact rescue optic with a machined body and illuminated signal ring.
-  const body=cyl(g,0,1.78,0,.26,.34,1.18,mats.steelDark,40);body.rotation.z=Math.PI/2;
-  const lens=cyl(g,.61,1.78,0,.3,.3,.15,mats.black,48);lens.rotation.z=Math.PI/2;
+  // Óptica compacta de rescate, cuerpo mecanizado y anillo de señalización.
+  const body=cyl(g,0,1.78,0,.26,.34,1.18,mats.steelDark,32);body.rotation.z=Math.PI/2;
+  const lens=cyl(g,.61,1.78,0,.3,.3,.15,mats.black,32);lens.rotation.z=Math.PI/2;
   const glowRing=torus(g,.70,1.78,0,.23,.035,mats.glow,Math.PI/2);
   cyl(g,-.55,1.78,0,.18,.2,.12,mats.steel,40).rotation.z=Math.PI/2;
   box(g,0,1.42,0,.48,.12,.62,mats.black);
@@ -230,55 +544,199 @@
   torus(g,0,1.72,.1,.13,.035,mats.glow,Math.PI/2);
   return plate1;
  }
- function addExhibit(roomIndex,item,index){
-  const cx=roomCenters[roomIndex];
-  const z=-14.35-index*3.35;
-  const group=new THREE.Group();group.position.set(cx,0,z);world.add(group);
-  addPedestal(group,0,0);obstacles.push({x:cx,z,r:1.02});
+ function addExhibit(roomIndex,item,index,px,pz,rotationY=0){
+  const group=new THREE.Group();group.position.set(px,0,pz);group.rotation.y=rotationY;world.add(group);
+  addPedestal(group,0,0);obstacles.push({x:px,z:pz,r:1.0});
   const sculpture=new THREE.Group();group.add(sculpture);
   let primary;
   if(item.shape==='panel')primary=buildPanel(sculpture);
   else if(item.shape==='round')primary=buildRound(sculpture);
   else if(item.shape==='stack')primary=buildStack(sculpture);
   else primary=buildFigure(sculpture);
-  // Delicate accent line and small exhibit identifier.
-  box(group,0,2.98,-.5,1.1,.018,.018,mats.glow);
-  const plaque=labelPlane(group,0,2.63,.74,2.35,.62,[item.title.toUpperCase(),item.code.split('/')[0].trim()],{kicker:'EXHIBIT / 0'+(index+1),size:36});
-  group.traverse(obj=>{if(obj.isMesh){obj.userData.kind='exhibit';obj.userData.item=item;interactables.push(obj);}});
+  // Identificación integrada en el frente del pedestal, no suspendida sobre la obra.
+  stationSign(group,0,.54,.72,1.58,.36,item.title.toUpperCase(),item.code.split('/')[0].trim(),String(index+1).padStart(2,'0'),0,'→');
+  const hitProxy=new THREE.Mesh(new THREE.BoxGeometry(2.2,3.2,2.0),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:0,depthWrite:false,colorWrite:false}));
+  hitProxy.position.set(0,1.58,0);hitProxy.userData={kind:'exhibit',item};group.add(hitProxy);interactables.push(hitProxy);
   return group;
  }
- // Wall-mounted placeholder and exhibition pieces.
- roomCenters.forEach((cx,i)=>{
-  if(rooms[i].length){rooms[i].forEach((item,j)=>addExhibit(i,item,j));}
-  else{
-   box(world,cx,2.65,-20.2,3.6,2.45,.12,mats.black);
-   box(world,cx,2.65,-20.1,3.43,2.28,.035,mats.steelDark);
-   const reserve=labelPlane(world,cx,2.65,-20.02,3.15,2.0,['FIRST EXHIBIT','COMING SOON'],{kicker:'POSTERS / 001',size:48});
-   cyl(world,cx,.54,-17.2,.82,.82,1.0,mats.black);obstacles.push({x:cx,z:-17.2,r:1.02});
-   cyl(world,cx,1.08,-17.2,.86,.86,.08,mats.steelDark);
+ // Monsteras de aspecto más botánico: hojas anchas, lóbulos, perforaciones y nervaduras.
+ const leafGeometryCache=new Map();
+ function makeMonsteraLeaf(){
+  if(leafGeometryCache.has('adult'))return leafGeometryCache.get('adult');
+  const sh=new THREE.Shape();
+  sh.moveTo(0,0);
+  sh.bezierCurveTo(-.18,.10,-.58,.34,-.67,.72);
+  sh.bezierCurveTo(-.72,.94,-.62,1.12,-.46,1.10);
+  sh.bezierCurveTo(-.60,1.20,-.56,1.40,-.39,1.46);
+  sh.bezierCurveTo(-.25,1.51,-.18,1.37,-.12,1.27);
+  sh.bezierCurveTo(-.16,1.48,-.02,1.64,.13,1.57);
+  sh.bezierCurveTo(.28,1.51,.30,1.32,.27,1.20);
+  sh.bezierCurveTo(.43,1.35,.61,1.24,.63,1.06);
+  sh.bezierCurveTo(.66,.84,.49,.48,.22,.18);
+  sh.bezierCurveTo(.12,.08,.05,.03,0,0);
+  const holes=[[-.27,.70,.065,.15], [.22,.82,.060,.14], [-.08,1.12,.045,.09], [.30,.48,.045,.095]];
+  holes.forEach(([x,y,rx,ry])=>{const h=new THREE.Path();h.absellipse(x,y,rx,ry,0,Math.PI*2,false,0);sh.holes.push(h);});
+  const geo=new THREE.ShapeGeometry(sh,18);
+  const p=geo.attributes.position;
+  for(let i=0;i<p.count;i++){
+   const x=p.getX(i),y=p.getY(i);
+   const curvature=.075*(1-Math.min(1,Math.abs(x)/.72)**2)+.025*Math.sin(y*2.4);
+   p.setZ(i,curvature);
   }
- });
+  geo.computeVertexNormals();leafGeometryCache.set('adult',geo);return geo;
+ }
+ function addMonstera(parent,x,z,scale=1){
+  const plant=new THREE.Group();plant.position.set(x,0,z);plant.scale.setScalar(scale);parent.add(plant);
+  // Maceta baja de acabado negro mineral.
+  cyl(plant,0,.43,0,.52,.62,.82,mats.black,28);
+  cyl(plant,0,.85,0,.55,.55,.07,mats.steelDark,28);
+  const soilMat=new THREE.MeshStandardMaterial({color:0x29251f,roughness:1});
+  const soil=new THREE.Mesh(new THREE.CircleGeometry(.48,24),soilMat);soil.rotation.x=-Math.PI/2;soil.position.y=.89;plant.add(soil);
+  const leafGeo=makeMonsteraLeaf();
+  const leafDefs=[
+   [0,1.00,0,.00,.46,.92], [1,1.02,.12,-.35,.44,.84], [2,.98,-.12,.34,.48,.88],
+   [3,1.08,.18,-.62,.40,.78], [4,1.05,-.16,.58,.42,.82], [5,1.14,.08,-.16,.54,.98]
+  ];
+  leafDefs.forEach((d,i)=>{
+   const angle=d[0]*2.399;
+   const leafGroup=new THREE.Group();
+   leafGroup.position.set(Math.cos(angle)*.12,d[1],Math.sin(angle)*.12);
+   leafGroup.rotation.y=angle;leafGroup.rotation.z=d[3];leafGroup.rotation.x=d[2];
+   const leaf=new THREE.Mesh(leafGeo,i%3===0?mats.plantLight:mats.plant);
+   leaf.scale.set(d[4],d[5],1);leaf.castShadow=false;leaf.receiveShadow=false;leafGroup.add(leaf);
+   // Nervadura central y nervios secundarios combinados para reducir llamadas de dibujo.
+   const midCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.025,.10),new THREE.Vector3(0,.42,.13),new THREE.Vector3(0,.92,.12),new THREE.Vector3(0,1.48,.08)]);
+   const midrib=new THREE.Line(new THREE.BufferGeometry().setFromPoints(midCurve.getPoints(8)),new THREE.LineBasicMaterial({color:0x789a70}));leafGroup.add(midrib);
+   const veinPoints=[];
+   [.48,.82,1.12].forEach((t,j)=>[-1,1].forEach(side=>{
+    veinPoints.push(new THREE.Vector3(0,t,.12),new THREE.Vector3(side*(.32+j*.025),t+.12,.075));
+   }));
+   const veinGeometry=new THREE.BufferGeometry().setFromPoints(veinPoints);
+   leafGroup.add(new THREE.LineSegments(veinGeometry,new THREE.LineBasicMaterial({color:0x789a70,transparent:true,opacity:.78})));
+   plant.add(leafGroup);
+   const stemCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(0,.86,0),new THREE.Vector3(Math.cos(angle)*.12,1.12,Math.sin(angle)*.12),new THREE.Vector3(Math.cos(angle)*.22,1.38,Math.sin(angle)*.22)]);
+   plant.add(new THREE.Mesh(new THREE.TubeGeometry(stemCurve,8,.022,5,false),mats.plant));
+  });
+  obstacles.push({x,z,r:.76*scale});
+  return plant;
+ }
+ addMonstera(world,-19.1,8.3,1.02);
+ addMonstera(world,19.0,8.0,.98);
+ addMonstera(world,19.0,-23.0,.84);
 
- function nearestRoom(x){let ix=0,dist=Infinity;roomCenters.forEach((cx,i)=>{const d=Math.abs(x-cx);if(d<dist){dist=d;ix=i;}});return ix;}
+ // Exposiciones: piezas alineadas junto a la pared, agrupadas por sección.
+ // OBJETOS ocupa el ala este; EXPERIMENTOS el ala oeste; ARCHIVO se despliega al fondo.
+ box(world,21.55,1.18,-.7,.18,.14,18.2,mats.steelDark);
+ box(world,21.43,1.28,-.7,.035,.025,17.8,mats.glow);
+ box(world,-21.55,1.18,-8.0,.18,.14,13.5,mats.steelDark);
+ box(world,-21.43,1.28,-8.0,.035,.025,13.1,mats.glow);
+ const placements={
+  2:[{x:20.4,z:6.2},{x:20.4,z:1.8},{x:20.4,z:-2.6},{x:20.4,z:-7.0}],
+  3:[{x:-20.4,z:-6.0},{x:-20.4,z:-10.7}],
+  4:[{x:-12.8,z:-23.1}]
+ };
+ Object.entries(placements).forEach(([roomIndex,points])=>{
+  const items=rooms[Number(roomIndex)]||[];
+  items.forEach((item,j)=>{const pt=points[j]||points[points.length-1];const rot=Number(roomIndex)===2?-Math.PI/2:Number(roomIndex)===3?Math.PI/2:0;addExhibit(Number(roomIndex),item,j,pt.x,pt.z,rot);});
+ });
+ // Galería gráfica: marcos negros monumentales y paneles de textura, listos para reemplazar por obra real.
+ function framedBlackPanel(x,y,z,w,h,rotationY=0){
+  const g=new THREE.Group();g.position.set(x,y,z);g.rotation.y=rotationY;world.add(g);
+  box(g,0,0,0,w,h,.18,mats.black);
+  box(g,0,0,.105,w-.16,h-.16,.035,mats.steelDark);
+  box(g,0,0,.13,w-.25,h-.25,.02,mats.black);
+  return g;
+ }
+ // Los cuadros de relieve permanecen sobre el cerramiento perimetral y no invaden la circulación.
+ // Late Call / sala de archivo de marca: un espacio tipo showroom con perchero y prendas de muestra.
+ const lateCall=new THREE.Group();lateCall.position.set(-14.8,0,-14.1);world.add(lateCall);
+ box(lateCall,0,.12,0,7.2,.24,5.4,mats.black);
+ box(lateCall,0,.27,0,6.9,.035,5.1,mats.steelDark);
+ // Cerramiento abierto tipo boutique/archivo, con entrada frontal amplia para descubrir el perchero.
+ box(lateCall,-3.52,2.62,-.48,.18,5.24,4.12,mats.wallLight);
+ box(lateCall,3.52,2.62,-.48,.18,5.24,4.12,mats.wallLight);
+ box(lateCall,0,2.62,-2.58,7.05,5.24,.18,mats.wall);
+ box(lateCall,0,5.22,-.48,7.05,.16,4.18,mats.black);
+ box(lateCall,0,5.10,-.48,6.65,.025,3.85,mats.glow);
+ // Pórtico de entrada a la sala de marca, resuelto en acero y negro.
+ box(lateCall,-3.35,2.75,1.5,.12,5.45,.14,mats.steelDark);
+ box(lateCall,3.35,2.75,1.5,.12,5.45,.14,mats.steelDark);
+ box(lateCall,0,5.45,1.5,6.8,.16,.14,mats.steelDark);
+ box(lateCall,-3.35,5.28,1.5,.06,.045,.06,mats.steel);
+ const lcSign=stationSign(lateCall,0,4.85,1.65,4.8,.78,'LATE CALL','ARCHIVO DE MARCA  /  IDENTIDAD','05',0,'→');
+ // Perchero industrial: base de acero, montantes, barra y perchas metálicas.
+ box(lateCall,0,.12,-.2,5.1,.16,1.35,mats.steelDark);
+ box(lateCall,-2.25,1.72,-.2,.07,3.05,.07,mats.chrome);
+ box(lateCall,2.25,1.72,-.2,.07,3.05,.07,mats.chrome);
+ box(lateCall,0,3.15,-.2,4.65,.075,.075,mats.chrome);
+ box(lateCall,0,3.20,-.2,4.45,.02,.02,mats.glow);
+ function garmentShape(kind='tee'){
+  const sh=new THREE.Shape();
+  if(kind==='hoodie'){
+   sh.moveTo(-.28,1.25);sh.lineTo(-.48,1.12);sh.lineTo(-.78,.83);sh.lineTo(-.60,.53);sh.lineTo(-.43,.65);sh.lineTo(-.40,.08);sh.quadraticCurveTo(0,-.02,.40,.08);sh.lineTo(.43,.65);sh.lineTo(.60,.53);sh.lineTo(.78,.83);sh.lineTo(.48,1.12);sh.lineTo(.28,1.25);sh.quadraticCurveTo(0,1.12,-.28,1.25);
+   sh.moveTo(-.22,1.22);sh.quadraticCurveTo(0,1.62,.22,1.22);sh.quadraticCurveTo(0,1.06,-.22,1.22);
+  }else{
+   sh.moveTo(-.27,1.26);sh.lineTo(-.53,1.12);sh.lineTo(-.78,.82);sh.lineTo(-.58,.58);sh.lineTo(-.40,.72);sh.lineTo(-.38,.06);sh.quadraticCurveTo(0,-.02,.38,.06);sh.lineTo(.40,.72);sh.lineTo(.58,.58);sh.lineTo(.78,.82);sh.lineTo(.53,1.12);sh.lineTo(.27,1.26);sh.quadraticCurveTo(0,1.13,-.27,1.26);
+  }
+  return sh;
+ }
+ const garmentMats=[
+  new THREE.MeshStandardMaterial({color:0x101315,roughness:.96,metalness:.01,side:THREE.DoubleSide}),
+  new THREE.MeshStandardMaterial({color:0xc7cdd0,roughness:.92,metalness:.02,side:THREE.DoubleSide}),
+  new THREE.MeshStandardMaterial({color:0x25303a,roughness:.94,metalness:.02,side:THREE.DoubleSide}),
+  new THREE.MeshStandardMaterial({color:0x43494d,roughness:.95,metalness:.01,side:THREE.DoubleSide})
+ ];
+ function addHanger(x){
+  const points=[new THREE.Vector3(x,3.07,-.2),new THREE.Vector3(x,2.98,-.2),new THREE.Vector3(x-.33,2.78,-.2),new THREE.Vector3(x,2.70,-.2),new THREE.Vector3(x+.33,2.78,-.2)];
+  const curve=new THREE.CatmullRomCurve3(points);const wire=new THREE.Mesh(new THREE.TubeGeometry(curve,18,.014,5,false),mats.chrome);lateCall.add(wire);
+  const hookCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(x,3.07,-.2),new THREE.Vector3(x+.08,3.2,-.2),new THREE.Vector3(x+.04,3.28,-.2),new THREE.Vector3(x-.02,3.27,-.2)]);
+  lateCall.add(new THREE.Mesh(new THREE.TubeGeometry(hookCurve,10,.012,5,false),mats.chrome));
+ }
+ [-1.62,-.55,.55,1.62].forEach((x,i)=>{
+  addHanger(x);
+  const type=i===2?'hoodie':'tee';const geo=new THREE.ExtrudeGeometry(garmentShape(type),{depth:.045,bevelEnabled:true,bevelSegments:2,steps:1,bevelSize:.018,bevelThickness:.018});
+  const garment=new THREE.Mesh(geo,garmentMats[i]);garment.position.set(x,1.42,.0);lateCall.add(garment);
+  // Etiqueta de perchero y zona de inspección individual de cada prenda.
+  box(lateCall,x,2.05,.055,.18,.035,.02,mats.steelDark);
+  const garmentItem={code:`LATE CALL / PRENDA 0${i+1}`,title:['Remera de archivo 01','Remera de archivo 02','Buzo de archivo 03','Remera de archivo 04'][i],desc:'Prenda de muestra del archivo de Late Call. Esta silueta es provisional y después se reemplazará por una fotografía o modelo de una prenda real desarrollada durante el proyecto de marca.',mark:'LC',specs:[['PROYECTO','Late Call · identidad y desarrollo de marca.'],['PIEZA','Prenda de archivo en exhibición.'],['ESTADO','Modelo de referencia pendiente de reemplazo por la pieza real.'],['INSPECCIÓN','Cada prenda puede seleccionarse individualmente.']]};
+  const garmentHit=new THREE.Mesh(new THREE.BoxGeometry(1.02,1.55,.42),new THREE.MeshBasicMaterial({transparent:true,opacity:0,colorWrite:false,depthWrite:false}));
+  garmentHit.position.set(x,2.1,.02);garmentHit.userData={kind:'exhibit',item:garmentItem};lateCall.add(garmentHit);interactables.push(garmentHit);
+ });
+ // La sala queda libre para caminar hasta el perchero e inspeccionar cada prenda.
+ // Un banco bajo completa la pausa dentro de Late Call y refuerza el carácter de showroom.
+ box(lateCall,0,.48,-2.05,3.2,.62,.72,mats.black);
+ box(lateCall,0,.81,-2.05,3.12,.07,.68,mats.steelDark);
+ obstacles.push({x:-14.8,z:-16.2,r:.72});
+ // Señal de experimentos montada sobre el muro lateral; las otras secciones ya se leen en sus umbrales.
+ stationSign(world,-21.67,5.15,-8.2,3.85,.60,'03 / EXPERIMENTOS','ESTUDIOS DIGITALES','03',Math.PI/2,'→');
+
  function updateSpace(){
-  let idx=-1;
-  if(camera.position.z<wallLine-.05){const n=nearestRoom(camera.position.x);if(Math.abs(camera.position.x-roomCenters[n])<roomWidth/2-.12)idx=n;}
-  if(idx!==currentRoom){currentRoom=idx;const label=idx<0?'00 / ATRIUM':`0${idx+1} / ${roomNames[idx]}`;$('top-space').textContent=label;$('space-label').textContent=idx<0?'MUSEUM / ATRIUM':`MUSEUM / ${roomNames[idx]}`;$('return').style.display=idx<0?'none':'block';}
+  let idx=0;const x=camera.position.x,z=camera.position.z;
+  if(z>12.75)idx=-1;
+  else if(z<=-20.2)idx=4;
+  else if(x<-9.2&&z<-12.0)idx=5;
+  else if(x<-9.2&&z<=-2.0)idx=3;
+  else if(x<-9.2)idx=1;
+  else if(x>9.2)idx=2;
+  else idx=0;
+  if(idx!==currentRoom){
+   currentRoom=idx;
+   const label=idx===-1?'00 / ESTACIÓN SUBTERRÁNEA':idx===0?'00 / VESTÍBULO Y ATRIO':`0${idx} / ${roomNames[idx]}`;
+   $('top-space').textContent=label;
+   $('space-label').textContent=idx===-1?'ACCESO / ESTACIÓN SUBTERRÁNEA':idx===0?'MUSEO / VESTÍBULO · ATRIO':`MUSEO / ${roomNames[idx]}`;
+   $('return').style.display=(idx<=0)?'none':'block';
+   $('return').textContent='← VOLVER AL VESTÍBULO';
+  }
+ }
+ function floorHeightAt(z){
+  if(z>=31.35)return 2.3;
+  if(z<=21.21)return 0;
+  const t=(z-21.21)/(31.35-21.21);return 2.3*t;
  }
  function constrainPosition(oldX,oldZ,newX,newZ){
-  newX=Math.max(-18.65,Math.min(18.65,newX));
-  if(oldZ>=wallLine-.1){
-   if(newZ<wallLine-.08){const idx=nearestRoom(newX);if(Math.abs(newX-roomCenters[idx])<doorHalf-.16)newZ= Math.max(-27.65,newZ);else newZ=wallLine-.09;}
-   else newZ=Math.min(10.45,newZ);
-  } else {
-   const idx=nearestRoom(oldX);
-   if(Math.abs(oldX-roomCenters[idx])<roomWidth/2-.2){
-    const left=roomCenters[idx]-roomWidth/2+.22,right=roomCenters[idx]+roomWidth/2-.22;
-    newX=Math.max(left,Math.min(right,newX));
-    if(newZ>wallLine-.08){if(Math.abs(newX-roomCenters[idx])<doorHalf-.16)newZ=wallLine-.07;else newZ=wallLine-.12;}
-    else newZ=Math.max(-27.55,newZ);
-   } else {newZ=wallLine-.09;}
-  }
+  newZ=Math.max(-25.95,Math.min(33.55,newZ));
+  if(newZ>12.75)newX=Math.max(-2.42,Math.min(2.42,newX));
+  else newX=Math.max(-20.95,Math.min(20.95,newX));
   return [newX,newZ];
  }
  function setCameraLook(){camera.rotation.set(pitch,yaw,0,'YXZ');}
@@ -288,34 +746,43 @@
   const side=(keys.KeyD||keys.ArrowRight?1:0)-(keys.KeyA||keys.ArrowLeft?1:0);
   if(!forward&&!side)return;
   const len=Math.hypot(forward,side)||1;const f=forward/len,s=side/len;
-  const speed=(keys.ShiftLeft||keys.ShiftRight)?5.3:3.25;
+  const speed=(keys.ShiftLeft||keys.ShiftRight)?7.6:3.45;
   const fx=-Math.sin(yaw),fz=-Math.cos(yaw),rx=Math.cos(yaw),rz=-Math.sin(yaw);
   const oldX=camera.position.x,oldZ=camera.position.z;
   let nx=oldX+(fx*f+rx*s)*speed*dt,nz=oldZ+(fz*f+rz*s)*speed*dt;
   if(collides(nx,nz)){if(!collides(nx,oldZ))nz=oldZ;else if(!collides(oldX,nz))nx=oldX;else{nx=oldX;nz=oldZ;}}
-  [nx,nz]=constrainPosition(oldX,oldZ,nx,nz);camera.position.x=nx;camera.position.z=nz;
+  [nx,nz]=constrainPosition(oldX,oldZ,nx,nz);camera.position.x=nx;camera.position.z=nz;camera.position.y=floorHeightAt(nz)+1.68;
  }
+ let lastHintKey='';
  function updateTarget(){
   raycaster.setFromCamera(center,camera);const hits=raycaster.intersectObjects(interactables,false);target=null;
-  if(hits.length){const obj=hits[0].object;if(obj.userData.kind==='door'||obj.userData.kind==='exhibit')target=obj;}
-  if(target){const data=target.userData;if(data.kind==='door'){$('interaction-hint').textContent='PRESS E TO ENTER '+roomNames[data.room];$('target-hint').textContent='GALLERY / 0'+(data.room+1);}
-   else{$('interaction-hint').textContent='PRESS E TO INSPECT';$('target-hint').textContent='EXHIBIT / '+(data.item.title||'OBJECT').toUpperCase();}}
-  else{$('interaction-hint').textContent=currentRoom<0?'EXPLORE THE SPACE':'EXPLORE THE GALLERY';$('target-hint').textContent=currentRoom<0?'FIND YOUR WAY':roomNames[currentRoom]+' / EXHIBITION';}
+  if(hits.length&&hits[0].object.userData.kind==='exhibit')target=hits[0].object;
+  const key=target?'piece-'+target.userData.item.title:'none-'+currentRoom;
+  if(key===lastHintKey)return;lastHintKey=key;
+  if(target){$('interaction-hint').textContent='PRESIONÁ E PARA INSPECCIONAR';$('target-hint').textContent='PIEZA / '+(target.userData.item.title||'OBJETO').toUpperCase();}
+  else if(currentRoom===-1){$('interaction-hint').textContent='SEGUÍ EL RECORRIDO HACIA EL VAGÓN';$('target-hint').textContent='ESTACIÓN 00 / SENTIDO MUSEO';}
+  else{$('interaction-hint').textContent=currentRoom===0?'RODEÁ LA ESCULTURA Y DESCUBRÍ LAS GALERÍAS':'EXPLORÁ ESTA GALERÍA';$('target-hint').textContent=(roomNames[currentRoom]||'MUSEO')+' / EXPOSICIÓN';}
  }
- function interact(){
-  if(!target)return;const data=target.userData;
-  if(data.kind==='door'){const idx=data.room;if(currentRoom===idx){returnHall();return;}camera.position.set(roomCenters[idx],1.68,-13.15);yaw=0;pitch=0;setCameraLook();updateSpace();}
-  else if(data.kind==='exhibit'){openDetail(data.item);}
- }
+ function interact(){if(target&&target.userData.kind==='exhibit')openDetail(target.userData.item);}
  function openDetail(item){
   modalOpen=true;$('detail-code').textContent=item.code;$('detail-title').textContent=item.title;$('detail-summary').textContent=item.desc;$('detail-mark').textContent=item.mark||'S/M';
   $('detail-specs').innerHTML=item.specs.map(s=>`<div class="spec"><b>${escapeHTML(s[0])}</b><p>${escapeHTML(s[1])}</p></div>`).join('');$('detail').classList.add('open');if(document.pointerLockElement)document.exitPointerLock();
  }
  function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
  function closeDetail(){modalOpen=false;$('detail').classList.remove('open');if(!document.pointerLockElement)$('pause').classList.add('show');}
- function returnHall(){camera.position.set(0,1.68,7.7);yaw=0;pitch=0;setCameraLook();updateSpace();}
+ function returnHall(){camera.position.set(0,floorHeightAt(10.2)+1.68,10.2);yaw=0;pitch=0;setCameraLook();updateSpace();}
  function startMuseum(){ $('intro').classList.remove('show');$('pause').classList.remove('show');if(canvas.requestPointerLock){canvas.requestPointerLock();}else{locked=true;}}
- function animate(now){requestAnimationFrame(animate);const dt=Math.min((now-prevTime)/1000,.04);prevTime=now;if(locked&&!modalOpen){move(dt);}updateSpace();updateTarget();renderer.render(scene,camera);}
+ let lastFrame=0;
+ function animate(now){
+  requestAnimationFrame(animate);
+  if(document.hidden){lastFrame=now;prevTime=now;return;}
+  if(now-lastFrame<16)return;
+  const dt=Math.min((now-lastFrame)/1000,.033);lastFrame=now;prevTime=now;
+  if(locked&&!modalOpen)move(dt);
+  if(sculptureCore){sculptureCore.rotation.y+=dt*.12;sculptureCore.rotation.x=Math.sin(now*.00022)*.035;}
+  updateSpace();updateTarget();renderer.render(scene,camera);
+ }
+
 
  document.addEventListener('keydown',e=>{
   keys[e.code]=true;
@@ -331,7 +798,7 @@
  });
  document.addEventListener('mousemove',e=>{if(!locked||modalOpen)return;yaw-=e.movementX*.0022;pitch-=e.movementY*.0022;pitch=Math.max(-1.35,Math.min(1.35,pitch));setCameraLook();});
  canvas.addEventListener('click',()=>{if(!locked&&!modalOpen&&!$('intro').classList.contains('show')&&!$('pause').classList.contains('show'))canvas.requestPointerLock?.();});
- // Touch look and movement support for smaller screens.
+ // Control táctil para mirar y desplazarse en pantallas pequeñas.
  canvas.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&& !locked){dragging=true;lastPointer={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);}});
  canvas.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&dragging&&lastPointer){yaw-=(e.clientX-lastPointer.x)*.005;pitch-=(e.clientY-lastPointer.y)*.005;pitch=Math.max(-1.25,Math.min(1.25,pitch));lastPointer={x:e.clientX,y:e.clientY};setCameraLook();}});
  canvas.addEventListener('pointerup',()=>{dragging=false;lastPointer=null;});
@@ -344,7 +811,7 @@
   btn.addEventListener('pointerdown',on);btn.addEventListener('pointerup',off);btn.addEventListener('pointerleave',off);btn.addEventListener('pointercancel',off);
  });
  window.addEventListener('blur',()=>Object.keys(keys).forEach(k=>keys[k]=false));
- window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.65));});
+ window.addEventListener('resize',()=>{camera.aspect=window.innerWidth/window.innerHeight;camera.updateProjectionMatrix();renderer.setSize(window.innerWidth,window.innerHeight);renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,1.0));});
  updateSpace();requestAnimationFrame(animate);
 })();
 </script>
