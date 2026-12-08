@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#07090b">
-<title>SILVA / MIND — Museo digital · v9</title>
+<title>SILVA / MIND — Museo digital · versión 12</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@300;400;500;600;700&display=swap');
 :root{--bg:#07090b;--ink:#f1f2f1;--muted:#92999d;--line:rgba(230,236,239,.2);--mono:'DM Mono',monospace;--sans:'Manrope',Arial,sans-serif}
@@ -17,7 +17,7 @@
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body data-museum-version="9">
+<body data-museum-version="12">
 <canvas id="world" aria-label="Museo tridimensional interactivo"></canvas>
 <div id="ui">
  <div class="topbar"><div class="brand">SILVA<span> / MIND</span></div><div class="meta">SILVA / MIND · BUENOS AIRES · ARGENTINA</div><div class="topright"><span class="mono" id="top-space">00 / ESTACIÓN SUBTERRÁNEA</span><button id="help">AYUDA</button></div></div>
@@ -30,29 +30,24 @@
 </div>
 <div class="layer show" id="intro"><div class="intro-card"><div class="eyebrow">MARTÍN SILVA / FADU · UBA / BUENOS AIRES</div><h1>Descendé.<br><span>Entrá al museo.</span></h1><p>Una estación subterránea, un andén y una puerta que cambia de escala. SILVA / MIND se descubre caminando: cruzá el acceso, atravesá el vagón y explorá las galerías a tu propio ritmo.</p><div class="intro-bottom"><button class="start" id="start" type="button">DESCENDER AL MUSEO ↗</button><div class="small-note">WASD PARA CAMINAR<br>SHIFT PARA CORRER<br>RATÓN PARA MIRAR<br>E PARA INSPECCIONAR O SENTARTE</div></div></div></div>
 <div id="detail"><div class="detail-top"><span class="mono" id="detail-code">PIEZA / 001</span><button class="detail-close" id="close-detail">× CERRAR PIEZA</button></div><h2 id="detail-title"></h2><p class="detail-summary" id="detail-summary"></p><div class="detail-grid"><div class="detail-image"><div class="detail-mark" id="detail-mark">S/M</div></div><div class="specs" id="detail-specs"></div></div></div>
-<div class="layer" id="pause"><div class="intro-card"><div class="eyebrow">MUSEO / EN PAUSA</div><h1>Hacé una<br><span>pausa.</span></h1><p>El museo está en pausa. Volvé a entrar para continuar el recorrido.</p><div class="intro-bottom"><button class="start" id="resume">CONTINUAR ↗</button><div class="small-note">ESC PARA PAUSAR<br>WASD PARA CAMINAR<br>SHIFT PARA CORRER<br>RATÓN PARA MIRAR</div></div></div></div>
+<div class="layer" id="pause"><div class="intro-card"><div class="eyebrow">MUSEO / EN PAUSA</div><h1>Hacé una<br><span>pausa.</span></h1><p>El museo está en pausa. Volvé a entrar para continuar el recorrido.</p><div class="intro-bottom"><button class="start" id="resume" type="button">CONTINUAR ↗</button><div class="small-note">ESC PARA PAUSAR<br>WASD PARA CAMINAR<br>SHIFT PARA CORRER<br>RATÓN PARA MIRAR</div></div></div></div>
 <div id="unsupported">No se pudo cargar el entorno 3D. Revisá tu conexión a internet y volvé a abrir este archivo en Safari o Chrome.</div>
 <script>
-// El botón de ingreso queda operativo aunque Three.js tarde en terminar de inicializar.
+// El acceso queda enlazado de forma independiente al motor 3D para evitar botones inertes
+// si el navegador tarda en cargar WebGL o el bloqueo del puntero no está disponible.
 (() => {
  const button = document.getElementById('start');
  if (!button) return;
  button.addEventListener('click', () => {
-  const start = window.__silvaStartMuseum;
-  if (typeof start === 'function') {
-   start();
-   return;
+  if (typeof window.__silvaStartMuseum === 'function') {
+   window.__silvaStartMuseum();
+  } else {
+   const issue = document.getElementById('unsupported');
+   if (issue) {
+    issue.textContent = 'El museo todavía no pudo iniciar el entorno 3D. Recargá el archivo y abrilo en Safari o Chrome con conexión a internet. Si el problema continúa, puede que WebGL esté desactivado en el navegador.';
+    issue.style.display = 'flex';
+   }
   }
-  if (button.dataset.queued === 'true') return;
-  button.dataset.queued = 'true';
-  button.disabled = true;
-  button.textContent = 'PREPARANDO EL MUSEO…';
-  window.addEventListener('silva:museum-ready', () => {
-   button.disabled = false;
-   button.dataset.queued = 'false';
-   button.textContent = 'DESCENDER AL MUSEO ↗';
-   if (typeof window.__silvaStartMuseum === 'function') window.__silvaStartMuseum();
-  }, { once: true });
  });
 })();
 </script>
@@ -899,7 +894,7 @@
   $('intro').classList.remove('show');
   $('pause').classList.remove('show');
   gameActive=true;
-  // El bloqueo del puntero mejora la cámara en escritorio, pero no es requisito para ingresar.
+  // Pointer Lock mejora la mirada en escritorio, pero no debe ser requisito para ingresar.
   if(typeof canvas.requestPointerLock==='function'){
    try{
     const request=canvas.requestPointerLock();
@@ -939,7 +934,7 @@
    try{const request=canvas.requestPointerLock();if(request&&typeof request.catch==='function')request.catch(()=>{locked=false;});}catch(error){locked=false;}
   }
  });
- // Mirada por arrastre como alternativa al bloqueo del puntero en Safari y pantallas táctiles.
+ // Mirada por arrastre como alternativa al bloqueo del puntero (Safari, tablets y móviles).
  canvas.addEventListener('pointerdown',e=>{
   if(gameActive&&!locked&&!modalOpen&&!$('pause').classList.contains('show')){
    dragging=true;lastPointer={x:e.clientX,y:e.clientY};
@@ -956,7 +951,7 @@
  });
  canvas.addEventListener('pointerup',()=>{dragging=false;lastPointer=null;});
  canvas.addEventListener('pointercancel',()=>{dragging=false;lastPointer=null;});
- window.__silvaStartMuseum=startMuseum;window.dispatchEvent(new Event('silva:museum-ready'));$('resume').addEventListener('click',startMuseum);
+ window.__silvaStartMuseum=startMuseum;$('resume').addEventListener('click',startMuseum);
  $('close-detail').addEventListener('click',closeDetail);$('return').addEventListener('click',returnHall);
  $('help').addEventListener('click',()=>{if(locked)document.exitPointerLock();$('pause').classList.add('show');});
  document.querySelectorAll('[data-move]').forEach(btn=>{
