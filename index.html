@@ -582,6 +582,12 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .pdet__info .btn{justify-self:start}
 @media (max-width:1000px){.work__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:560px){.work__grid{grid-template-columns:1fr}.work__grid .pcard--wide{grid-column:auto}.work__grid .pcard--wide .pcard__img{aspect-ratio:4/5}}
+.pcard__img.logo{display:grid;place-items:center;background:#f1f0ec}
+.work__grid .pcard__img.logo img,.pdet__media.logo img{width:72%;height:auto;object-fit:contain}
+.pcard:hover .pcard__img.logo img{transform:scale(1.03)}
+.card{isolation:isolate}
+.pdet__media--yt{aspect-ratio:16/9;background:#000}
+.pdet__media--yt iframe{width:100%;height:100%;border:0;display:block}
 
 </style>
 </head>
@@ -673,7 +679,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         <h3 class="pcard__title">Estudios <em>de forma</em></h3>
       </article>
       <article class="pcard pcard--wide" data-open-lc tabindex="0" role="button" aria-label="Abrir Late Call">
-        <div class="pcard__img"><img src="img/fotos/01_late-call_escalera-duo.webp" alt="Remeras Late Call en una escalera" loading="lazy"></div>
+        <div class="pcard__img logo"><img src="img/lc/wordmark.webp" alt="Logo Late Call®" loading="lazy"></div>
         <div class="pcard__meta mono"><span>05</span><span>Identidad · 2024—2025</span></div>
         <h3 class="pcard__title">Late Call<sup>®</sup> <em>mi marca de ropa</em></h3>
       </article>
@@ -683,7 +689,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         <h3 class="pcard__title">Pósters</h3>
         <div class="pcard__more" hidden><p>Serie de pósters 50×70. En proceso.</p></div>
       </article>
-      <article class="pcard" data-open tabindex="0" role="button">
+      <article class="pcard" data-open data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=UUQptSMzYRhGgYEeAe3xf56A" tabindex="0" role="button">
         <div class="pcard__img type"><span class="type__t">The Blueprint Lab</span><span class="mono">YouTube · TikTok</span></div>
         <div class="pcard__meta mono"><span>07</span><span>Contenido · desde 2026</span></div>
         <h3 class="pcard__title">The Blueprint Lab</h3>
@@ -893,19 +899,21 @@ const updDrops = () => {
     if (r.bottom < -50 || r.top > H + 50) return;
     const S = d.scene.offsetWidth;
     const f = reduce ? 1 : clamp(-r.top / (H * .7));
-    const w = clamp(f / .12);                 /* se tambalea arriba */
-    const t = clamp((f - .12) / .3);          /* cae con gravedad */
+    /* la tarjeta arranca fuera de la pantalla, arriba, y cae en caída libre */
+    const t = clamp(f / .42);                 /* cae con gravedad */
     const b = clamp((f - .42) / .58);         /* el plato se parte */
-    const zTop = H * .5, rest = TH + 2;
-    let z = rest + (zTop - rest) * (1 - t * t);
+    const w = 0;
+    const zTop = (H * .6 + S * .4) / 1.16, rest = TH + 2;
+    let z = rest + (zTop - rest) * (1 - (.35 * t + .65 * t * t));
+    const fallY = -(z - rest) * .58;          /* compensa la inclinación: cae derecho en pantalla, sin acercarse a cámara */
     if (b > 0) {                               /* golpe, rebote chiquito y baja a la mesa cuando ya no hay plato */
       const hit = Math.sin(Math.PI * clamp(b * 4)) * 10;
-      z = rest + hit - (rest - 1.5) * smooth(clamp((b - .3) / .35));
+      z = rest + hit;   /* queda apoyada sobre los pedazos, sin atravesarlos */
     }
     const wob = Math.sin(w * Math.PI * 3) * 5 * (1 - t);
     const rx = -TILT * (1 - smooth(t));        /* arriba mira a cámara; al final queda acostada */
     const rz = d.base * (1 - t * .5) + wob + (b > 0 ? Math.sin(b * 30) * 2 * (1 - b) : 0) + b * d.base * .25;
-    d.card.style.transform = `translate(-50%,-50%) translateZ(${z.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+    d.card.style.transform = `translate(-50%,-50%) translate3d(0,${fallY.toFixed(1)}px,${z.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
     d.card.style.setProperty('--f', t.toFixed(3));
     /* sombra de la tarjeta: más chica y nítida cuanto más cerca */
     const near = clamp(1 - (z - rest) / (zTop * .8));
@@ -918,9 +926,10 @@ const updDrops = () => {
     d.shards.forEach(s => {
       s.sh.style.display = broken ? '' : 'none';
       if (!broken) return;
-      const out = e * S * (.36 + s.far * .22) * (1 - Math.max(0, s.dy) * .3);
-      const arc = Math.sin(Math.PI * clamp(b * 1.6)) * S * .16 * s.lift * (1 - Math.max(0, s.dy) * .5);
-      const tilt = Math.sin(Math.PI * clamp(b * 1.6));
+      const out = e * S * (.52 + s.far * .2);
+      const away = clamp((e - .55) / .3);   /* solo se levantan cuando ya salieron de abajo de la tarjeta */
+      const arc = Math.sin(Math.PI * clamp(b * 1.6)) * S * .16 * s.lift * (1 - Math.max(0, s.dy) * .7) * away;
+      const tilt = Math.sin(Math.PI * clamp(b * 1.6)) * away;
       s.sh.style.transform = `translate3d(${(s.dx * out).toFixed(1)}px,${(s.dy * out).toFixed(1)}px,${arc.toFixed(1)}px) rotateZ(${(s.spin * e).toFixed(1)}deg) rotateX(${(s.tx * tilt).toFixed(1)}deg) rotateY(${(s.ty * tilt).toFixed(1)}deg)`;
     });
     d.shadow.style.opacity = (1 - e).toFixed(3);
@@ -988,7 +997,14 @@ const rectClip = el => {
 };
 const projectDetail = card => {
   const wrap = document.createElement('div'); wrap.className = 'pdet';
-  const media = $('.pcard__img', card).cloneNode(true); media.className += ' pdet__media';
+  let media;
+  if (card.dataset.embed) {   /* The Blueprint Lab: los videos del canal, directo de YouTube */
+    media = document.createElement('div'); media.className = 'pcard__img pdet__media pdet__media--yt';
+    const f = document.createElement('iframe');
+    f.src = card.dataset.embed; f.title = 'Videos de The Blueprint Lab';
+    f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    media.appendChild(f);
+  } else { media = $('.pcard__img', card).cloneNode(true); media.className += ' pdet__media'; }
   const v = $('video', media); if (v) { v.controls = false; v.muted = true; v.play && v.play().catch(() => {}); }
   const meta = $$('.pcard__meta span', card).map(x => x.textContent);
   const ttl = $('.pcard__title', card).cloneNode(true); ttl.className = 'pdet__title';
