@@ -439,16 +439,16 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .shard{will-change:transform}
 .pl{position:absolute;inset:0;border-radius:50%;transform:translateZ(var(--z));backface-visibility:visible}
 /* canto: capas grises que se aclaran hacia arriba */
-.pl--side{background:linear-gradient(160deg,hsl(0 0% calc(18% + var(--k)*30%)),hsl(0 0% calc(8% + var(--k)*22%)) 60%,hsl(0 0% calc(30% + var(--k)*30%)))}
+.pl--side{background:linear-gradient(160deg,hsl(0 0% calc(4% + var(--k)*10%)),hsl(0 0% calc(1% + var(--k)*5%)) 60%,hsl(0 0% calc(10% + var(--k)*14%)))}
 /* ala cromada con reflejo de la luz */
 .pl--rim{background:
-  radial-gradient(40% 30% at 36% 22%,rgba(255,255,255,.95),rgba(255,255,255,0) 70%),
-  radial-gradient(60% 40% at 70% 85%,rgba(255,255,255,.35),transparent 70%),
-  conic-gradient(from 200deg at 50% 50%,#8e8e8e,#f4f4f4,#5e5e5e,#d6d6d6,#3f3f3f,#c4c4c4,#8e8e8e);
-  box-shadow:inset 0 0 0 2px rgba(255,255,255,.45),inset 0 -10px 18px rgba(0,0,0,.35)}
+  radial-gradient(34% 22% at 34% 20%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
+  radial-gradient(50% 30% at 72% 86%,rgba(255,255,255,.12),transparent 70%),
+  conic-gradient(from 200deg at 50% 50%,#121212,#3a3a3a,#060606,#2a2a2a,#020202,#262626,#121212);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.6)}
 /* fondo hundido */
-.pl--well{inset:18%;background:radial-gradient(70% 60% at 42% 38%,#f4f4f4 0%,#bdbdbd 38%,#7c7c7c 74%,#9c9c9c 100%);
-  box-shadow:inset 0 18px 26px rgba(0,0,0,.5),inset 0 -4px 8px rgba(255,255,255,.7),0 0 0 2px rgba(255,255,255,.5),0 0 0 7px rgba(0,0,0,.14)}
+.pl--well{inset:18%;background:radial-gradient(70% 60% at 42% 36%,#3c3c3c 0%,#151515 40%,#050505 78%,#111 100%);
+  box-shadow:inset 0 18px 26px rgba(0,0,0,.8),inset 0 -3px 6px rgba(255,255,255,.14),0 0 0 1.5px rgba(255,255,255,.16),0 0 0 7px rgba(0,0,0,.35)}
 .card-shadow{position:absolute;left:50%;top:50%;width:calc(var(--S)*.74);aspect-ratio:1.45;border-radius:30%;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.9),rgba(0,0,0,.5) 60%,transparent)}
 [data-theme=day] .card-shadow{background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.25) 60%,transparent)}
 .drop__card{position:absolute;left:50%;top:50%;transform-origin:50% 50%;will-change:transform}
@@ -562,6 +562,27 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .lc__grid--3 .lct__art{flex:none;height:clamp(260px,34vw,500px);overflow:hidden}
 .lc__grid--3 .lct__art img{max-height:clamp(260px,34vw,500px);width:auto}
 
+/* ============================================================
+   TRABAJOS: una sola grilla
+   ============================================================ */
+.work__head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vh,32px)}
+.work__head .sec-label{margin:0}
+.work__count{color:var(--dim)}
+.work__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(14px,2vw,24px)}
+.work__grid .pcard{flex:none;display:flex;flex-direction:column;gap:12px}
+.work__grid .pcard__img{aspect-ratio:4/5}
+.work__grid .pcard--wide{grid-column:span 2}
+.work__grid .pcard--wide .pcard__img{aspect-ratio:1.66}
+.work__grid .pcard--wide .pcard__img img{object-position:50% 60%}
+.work__grid .pcard__meta,.work__grid .pcard__title{margin:0}
+.pcard__img.type{display:grid;align-content:space-between;padding:20px;background:#0b0b0b;color:#f1f0ec}
+.type__t{font-weight:900;font-size:clamp(28px,2.6vw,40px);line-height:.92;letter-spacing:-.05em;text-transform:uppercase}
+.pcard__img.type .mono{color:#8b8a86}
+.pdet__info .eps{margin:6px 0 10px}
+.pdet__info .btn{justify-self:start}
+@media (max-width:1000px){.work__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.work__grid{grid-template-columns:1fr}.work__grid .pcard--wide{grid-column:auto}.work__grid .pcard--wide .pcard__img{aspect-ratio:4/5}}
+
 </style>
 </head>
 <body>
@@ -571,9 +592,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 <header class="hud">
   <nav class="hud__nav mono" aria-label="Secciones">
     <a href="#sobre">Sobre mí</a>
-    <a href="#objetos">Objetos</a>
-    <a href="#identidad">Identidad</a>
-    <a href="#latecall">Late Call</a>
+    <a href="#trabajos">Trabajos</a>
     <a href="#contacto">Contacto</a>
   </nav>
   <button class="theme" id="themeToggle" aria-label="Cambiar a modo día o noche">
@@ -594,120 +613,83 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     </div>
   </section>
 
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee__track">
-      <span>Diseño industrial</span><b>✦</b><span>Identidad visual</span><b>✦</b><span>Prototipado 3D</span><b>✦</b><span>Indumentaria</span><b>✦</b><span>Contenido</span><b>✦</b>
-      <span>Diseño industrial</span><b>✦</b><span>Identidad visual</span><b>✦</b><span>Prototipado 3D</span><b>✦</b><span>Indumentaria</span><b>✦</b><span>Contenido</span><b>✦</b>
-    </div>
-  </div>
-
   <!-- SOBRE MÍ -->
   <section class="about" id="sobre">
     <div class="sec-label mono" data-reveal>Sobre mí</div>
     <div class="about__grid">
       <div>
         <h2 class="big-serif" data-reveal>Pienso el objeto <em>y cómo se presenta.</em></h2>
-        <p data-reveal>Estudio Diseño Industrial en la FADU. Me gusta llevar las ideas a algo físico: modelar, imprimir y probar. Después armo cómo se muestran.</p>
+        <p data-reveal>Estudio Diseño Industrial en FADU, Universidad de Buenos Aires (UBA). Me gusta llevar las ideas a algo físico: modelar, imprimir y probar. Después armo cómo se muestran.</p>
         <ul class="chips mono" data-reveal>
           <li>Fusion 360</li><li>Impresión 3D</li><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>Premiere</li><li>HTML · CSS · JS</li>
         </ul>
       </div>
       <dl class="facts mono" data-reveal>
         <div><dt>Base</dt><dd>Buenos Aires, AR</dd></div>
-        <div><dt>Estudio</dt><dd>Diseño Industrial, FADU–UBA</dd></div>
+        <div><dt>Estudio</dt><dd>Diseño Industrial, FADU — UBA</dd></div>
         <div><dt>Ahora</dt><dd>Disponible</dd></div>
         <div><dt>Busco</dt><dd>Pasantía / junior 2027</dd></div>
       </dl>
     </div>
   </section>
 
-  <!-- OBJETOS -->
-  <section class="block" id="objetos">
+  <!-- TRABAJOS: una sola grilla, ordenada -->
+  <section class="work" id="trabajos">
     <div class="drop" data-drop>
       <div class="drop__stage">
         <div class="scene">
           <i class="floor"></i><i class="plate__shadow"></i>
           <div class="plate" aria-hidden="true"><div class="shards"></div></div>
           <i class="card-shadow"></i>
-          <div class="drop__card"><div class="card"><span class="serif">Objetos</span><small class="mono">Diseño industrial</small></div></div>
+          <div class="drop__card"><div class="card"><span class="serif">Trabajos</span><small class="mono">Objetos · Identidad</small></div></div>
         </div>
       </div>
     </div>
 
-    <div class="carousel-head">
-      <div class="sec-label mono">Objetos</div>
-      <div class="carousel-ctrl">
-        <button class="arrow" data-dir="-1" aria-label="Anterior">←</button>
-        <span class="mono carousel-count"><b>01</b> / 04</span>
-        <button class="arrow" data-dir="1" aria-label="Siguiente">→</button>
-      </div>
+    <div class="work__head">
+      <div class="sec-label mono">Trabajos</div>
+      <span class="mono work__count">07 proyectos · 2024—2026</span>
     </div>
-    <div class="carousel" data-carousel tabindex="0" aria-label="Proyectos de objetos">
+
+    <div class="work__grid">
       <article class="pcard" data-open tabindex="0" role="button">
         <div class="pcard__img dark render"><video src="img/linterna-giro.mp4" poster="img/linterna.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Render girando de la linterna de cabeza para bomberos"></video></div>
-        <div class="pcard__meta mono"><span>01</span><span>Diseño 1 · 2026</span></div>
+        <div class="pcard__meta mono"><span>01</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Linterna de cabeza <em>para bomberos</em></h3>
       </article>
       <article class="pcard" data-open tabindex="0" role="button">
         <div class="pcard__img ph"><span class="mono">[ Foto — pendiente ]</span></div>
-        <div class="pcard__meta mono"><span>02</span><span>Diseño 2 · 2026</span></div>
+        <div class="pcard__meta mono"><span>02</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Materia <em>y molde</em></h3>
       </article>
       <article class="pcard" data-open tabindex="0" role="button">
         <div class="pcard__img dark render"><video src="img/jarra-giro.mp4" poster="img/jarra.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Render girando de la jarra"></video></div>
-        <div class="pcard__meta mono"><span>03</span><span>Diseño 1 · 2026</span></div>
+        <div class="pcard__meta mono"><span>03</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Jarra</h3>
       </article>
       <article class="pcard" data-open tabindex="0" role="button">
         <div class="pcard__img ph"><span class="mono">[ Render — pendiente ]</span></div>
-        <div class="pcard__meta mono"><span>04</span><span>Morfología · 2026</span></div>
+        <div class="pcard__meta mono"><span>04</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Estudios <em>de forma</em></h3>
       </article>
-    </div>
-    <div class="progress"><i id="carouselProgress"></i></div>
-  </section>
-
-  <!-- IDENTIDAD -->
-  <section class="block" id="identidad">
-    <div class="drop drop--alt" data-drop>
-      <div class="drop__stage">
-        <div class="scene">
-          <i class="floor"></i><i class="plate__shadow"></i>
-          <div class="plate" aria-hidden="true"><div class="shards"></div></div>
-          <i class="card-shadow"></i>
-          <div class="drop__card"><div class="card"><span class="serif">Identidad</span><small class="mono">Marca y gráfica</small></div></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="sec-label mono">Identidad</div>
-    <div class="stack">
-      <article class="scard" data-reveal>
-        <div class="scard__info">
-          <span class="mono">01 — Marca propia · 2024—2025</span>
-          <h3>Late Call<sup>®</sup></h3>
-          <p>Mi marca de ropa, de 2024 a 2025. Estampas y bastante contenido. Ya cerró, pero le tengo cariño.</p>
-          <span class="badge mono">2024—2025</span>
-        </div>
-        <a class="scard__media" href="#latecall" data-open-lc aria-label="Abrir Late Call"><img src="img/fotos/01_late-call_escalera-duo.webp" alt="Remeras Late Call en una escalera" loading="lazy"><span class="mono">Abrir Late Call ↗</span></a>
+      <article class="pcard pcard--wide" data-open-lc tabindex="0" role="button" aria-label="Abrir Late Call">
+        <div class="pcard__img"><img src="img/fotos/01_late-call_escalera-duo.webp" alt="Remeras Late Call en una escalera" loading="lazy"></div>
+        <div class="pcard__meta mono"><span>05</span><span>Identidad · 2024—2025</span></div>
+        <h3 class="pcard__title">Late Call<sup>®</sup> <em>mi marca de ropa</em></h3>
       </article>
-      <article class="scard" data-reveal>
-        <div class="scard__info">
-          <span class="mono">02 — Serie gráfica · 2026</span>
-          <h3>Pósters</h3>
-          <p>Serie de pósters 50×70. En proceso.</p>
-          <span class="badge mono">En producción</span>
-        </div>
-        <div class="ph"><span class="mono">[ Pósters — en producción ]</span></div>
+      <article class="pcard" data-open tabindex="0" role="button">
+        <div class="pcard__img ph"><span class="mono">[ Pósters — en producción ]</span></div>
+        <div class="pcard__meta mono"><span>06</span><span>Identidad · 2026</span></div>
+        <h3 class="pcard__title">Pósters</h3>
+        <div class="pcard__more" hidden><p>Serie de pósters 50×70. En proceso.</p></div>
       </article>
-      <article class="scard" data-reveal>
-        <div class="scard__info">
-          <span class="mono"><span class="dot dot--live"></span> 03 — En curso · desde dic. 2026</span>
-          <h3>The Blueprint Lab</h3>
+      <article class="pcard" data-open tabindex="0" role="button">
+        <div class="pcard__img type"><span class="type__t">The Blueprint Lab</span><span class="mono">YouTube · TikTok</span></div>
+        <div class="pcard__meta mono"><span>07</span><span>Contenido · desde 2026</span></div>
+        <h3 class="pcard__title">The Blueprint Lab</h3>
+        <div class="pcard__more" hidden>
           <p>Canal de YouTube y TikTok sobre el diseño que hay en los objetos de todos los días.</p>
-          <a class="btn" href="https://www.youtube.com/@TheBlueprintLabb" target="_blank" rel="noopener">Ver el canal ↗</a>
-        </div>
-        <div class="eps">
+          <div class="eps">
           <article class="ep"><span class="mono">Ep. 01</span><b>Juicero</b><i class="mono">La exprimidora de 400 dólares</i></article>
           <article class="ep"><span class="mono">Ep. 02</span><b>BIC Cristal</b><i class="mono">La birome más vendida del mundo</i></article>
           <article class="ep"><span class="mono">Ep. 03</span><b>Teclados</b><i class="mono">Un diseño de 1984 que seguimos copiando</i></article>
@@ -715,33 +697,10 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
           <article class="ep"><span class="mono">Ep. 05</span><b>Magiclick</b><i class="mono">El encendedor con garantía de 104 años</i></article>
           <article class="ep ep--next"><span class="mono">Ep. 06</span><b>Próximamente</b><i class="mono">En producción</i></article>
         </div>
+          <a class="btn" href="https://www.youtube.com/@TheBlueprintLabb" target="_blank" rel="noopener">Ver el canal ↗</a>
+        </div>
       </article>
     </div>
-  </section>
-
-  <!-- LATE CALL: tarjeta que se expande -->
-  <section class="lc" id="latecall">
-    <div class="sec-label mono" data-reveal>Late Call® — 2024—2025</div>
-
-    <article class="xcard" data-lc-anim data-open-lc tabindex="0" role="button" aria-label="Abrir Late Call">
-      <div class="xcard__info">
-        <div class="lc__mark"><img src="img/lc/wordmark.webp" alt="Late Call®" width="900" height="167"></div>
-        <p>Mi marca de ropa, de 2024 a 2025. La armé de cero: remeras, gráfica, packaging, fotos.</p>
-        <ul class="lc__facts mono">
-          <li><span>Rol</span><b>Fundador · diseño · dirección de arte</b></li>
-          <li><span>Período</span><b>2024—2025</b></li>
-          <li><span>Campaña</span><b>MISSING</b></li>
-        </ul>
-        <span class="xcard__cta mono">Abrir archivo <i>↗</i></span>
-      </div>
-      <div class="xcard__media" aria-hidden="true">
-        <img class="xm xm--1" src="img/fotos/09_poster_missing-afiches.webp" alt="" loading="lazy">
-        <img class="xm xm--2" src="img/fotos/01_late-call_escalera-duo.webp" alt="" loading="lazy">
-        <img class="xm xm--3" src="img/fotos/13_late-call_diario-sillon.webp" alt="" loading="lazy">
-        <img class="xs xs--1" src="img/lc/oval.webp" alt="" loading="lazy">
-        <img class="xs xs--2" src="img/lc/parche-living.webp" alt="" loading="lazy">
-      </div>
-    </article>
 
     <div class="lc__detail" id="lcDetail" hidden>
       <div class="sheet__hero">
@@ -779,37 +738,6 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
       <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" src="img/lc/celu-camara.webp" alt="Celular fotografiando un afiche Late Call" loading="lazy"></div><figcaption class="mono">We design to stay in your head</figcaption></figure>
       <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" style="--dl:.15s" src="img/lc/celu-tienda.webp" alt="Tienda online de Late Call en un celular" loading="lazy"></div><figcaption class="mono">latecall.shop</figcaption></figure>
     </div>
-    </div>
-  </section>
-
-  <!-- ARCHIVO -->
-  <section class="index" id="archivo">
-    <div class="sec-label mono" data-reveal>Archivo</div>
-    <ul class="index__list">
-      <li data-reveal><span class="mono">01</span><b>Linterna para bomberos</b><span class="mono">Objeto</span><span class="mono">2026</span></li>
-      <li data-reveal><span class="mono">02</span><b>Materia y molde</b><span class="mono">Material</span><span class="mono">2026</span></li>
-      <li data-reveal><span class="mono">03</span><b>Jarra</b><span class="mono">Objeto</span><span class="mono">2026</span></li>
-      <li data-reveal><span class="mono">04</span><b>Estudios de forma</b><span class="mono">Forma</span><span class="mono">2026</span></li>
-      <li data-reveal><span class="mono">05</span><b><a href="#latecall" data-open-lc>Late Call®</a></b><span class="mono">Identidad</span><span class="mono">2024—25</span></li>
-      <li data-reveal><span class="mono">06</span><b>Serie de pósters</b><span class="mono">Gráfica</span><span class="mono">2026</span></li>
-      <li data-reveal><span class="mono">07</span><b>The Blueprint Lab</b><span class="mono">Contenido</span><span class="mono">2026</span></li>
-    </ul>
-  </section>
-
-  <!-- WEB -->
-  <section class="web" id="web">
-    <div class="sec-label mono" data-reveal>Web</div>
-    <div class="web__grid">
-      <div>
-        <h2 class="big-serif" data-reveal>Esta web también <em>la diseñé y programé.</em></h2>
-        <p data-reveal>Me interesan los equipos donde se cruzan el producto y lo digital.</p>
-      </div>
-      <dl class="spec mono" data-reveal>
-        <div><dt>Diseño</dt><dd>Silva Martín</dd></div>
-        <div><dt>Código</dt><dd>HTML · CSS · JS</dd></div>
-        <div><dt>Tipografías</dt><dd>Archivo · Instrument Serif · JetBrains Mono</dd></div>
-        <div><dt>Herramientas</dt><dd>Código a mano, con apoyo de IA</dd></div>
-      </dl>
     </div>
   </section>
 
@@ -925,30 +853,6 @@ $('#themeToggle').addEventListener('click', () => {
   root.dataset.theme = t;
   try { localStorage.setItem('ms-theme', t); } catch (e) {}
 });
-
-/* carrusel: arrastre con inercia, flechas y teclado */
-const car = $('[data-carousel]'), cards = $$('.pcard', car), prog = $('#carouselProgress'), cnt = $('.carousel-count b');
-let down = false, sx = 0, sl = 0, v = 0, lx = 0;
-car.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; sx = lx = e.clientX; sl = car.scrollLeft; v = 0; });
-addEventListener('pointermove', e => {
-  if (!down) return; const dx = e.clientX - sx;
-  if (Math.abs(dx) > 4) car.classList.add('dragging');
-  v = e.clientX - lx; lx = e.clientX; car.scrollLeft = sl - dx;
-});
-addEventListener('pointerup', () => {
-  if (!down) return; down = false;
-  const glide = () => { if (Math.abs(v) < .5) { car.classList.remove('dragging'); return; } car.scrollLeft -= v; v *= .93; requestAnimationFrame(glide); };
-  glide();
-});
-const onCar = () => {
-  const max = car.scrollWidth - car.clientWidth, p = max ? car.scrollLeft / max : 0;
-  prog.style.width = (25 + p * 75) + '%';
-  cnt.textContent = String(Math.round(p * (cards.length - 1)) + 1).padStart(2, '0');
-};
-car.addEventListener('scroll', onCar, { passive: true }); onCar();
-const step = d => car.scrollBy({ left: d * (cards[0].offsetWidth + 20), behavior: reduce ? 'auto' : 'smooth' });
-$$('.arrow').forEach(b => b.addEventListener('click', () => step(+b.dataset.dir)));
-car.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
 
 /* plato en 3D: la tarjeta cae desde arriba, se apoya, y el plato se parte en pedazos */
 const smooth = t => t * t * (3 - 2 * t);
@@ -1091,8 +995,9 @@ const projectDetail = card => {
   const info = document.createElement('div'); info.className = 'pdet__info';
   info.innerHTML = `<span class="mono">${meta[0]} — ${meta[1]}</span>`;
   info.appendChild(ttl);
-  const ph = $('.ph', media);
-  info.insertAdjacentHTML('beforeend', `<p>${ph ? 'Las fotos de este proyecto están en camino.' : 'Render del modelo final.'} Proceso y planos, pronto.</p>`);
+  const more = $('.pcard__more', card);
+  if (more) { const m = more.cloneNode(true); m.hidden = false; info.appendChild(m); }
+  else info.insertAdjacentHTML('beforeend', `<p>${$('.ph', media) ? 'Las fotos de este proyecto están en camino.' : 'Render del modelo final.'} Proceso y planos, pronto.</p>`);
   wrap.append(media, info);
   return { node: wrap, title: `${meta[0]} · ${ttl.textContent.trim()}` };
 };
@@ -1125,7 +1030,7 @@ $$('[data-open]').forEach(c => {
   c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 });
 $$('[data-open-lc]').forEach(c => {
-  const go = e => { e && e.preventDefault(); openSheet(c.classList.contains('xcard') ? c : $('.xcard'), 'lc'); };
+  const go = e => { e && e.preventDefault(); openSheet(c, 'lc'); };
   c.addEventListener('click', go);
   if (c.tagName !== 'A') c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') go(e); });
 });
