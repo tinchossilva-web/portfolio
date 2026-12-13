@@ -684,22 +684,98 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 /* JUNTOS: liso, sin cromo ni brillo (color del texto: negro en día, blanco en noche) */
 .contact__title .chrome-text,[data-theme=day] .contact__title .chrome-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);filter:none;animation:none}
 
-/* CONTACTO — cables de fondo y "JUNTOS?" animado */
+/* CONTACTO — "JUNTOS?" animado */
 .contact{position:relative;isolation:isolate}
-.contact > :not(.cables){position:relative;z-index:1}
-.cables{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
-.cable__w{fill:none;stroke:var(--ink);stroke-width:1.3;opacity:.32;stroke-linecap:round}
-.cable__p{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;opacity:.95;stroke-dashoffset:18}
-.cable__plug{transition:opacity .5s var(--soft)}
-.cable__plug rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.1;opacity:.75}
-.cable__plug line{stroke:var(--ink);stroke-width:1.3;opacity:.6}
 .contact__title .chrome-text{overflow:hidden;vertical-align:top;padding-bottom:.06em}
 .contact__title .jl{display:inline-block;transform:translateY(105%)}
 .contact__title.in .jl{animation:jlUp .9s cubic-bezier(.2,.9,.2,1) calc(.15s + var(--i) * .07s) forwards,jlWave 7s ease-in-out calc(2.2s + var(--i) * .09s) infinite}
 @keyframes jlUp{to{transform:none}}
 @keyframes jlWave{0%,6%{transform:none}3%{transform:translateY(-7%)}}
 @media (prefers-reduced-motion:reduce){.contact__title .jl,.contact__title.in .jl{transform:none;animation:none}}
-@media (max-width:700px){.contact{padding-top:250px}}
+
+/* ============================================================
+   PROYECTOS CON PROCESO (jarra, linterna, revestimiento)
+   ============================================================ */
+.pcase{display:grid;gap:clamp(56px,9vw,120px);max-width:1280px;margin:0 auto}
+.pcase .pdet{min-height:calc(100svh - 190px)}
+.pdet__lead{font-size:clamp(18px,1.5vw,22px);color:var(--ink)!important;max-width:30ch!important;line-height:1.4}
+.pdet__down{color:var(--dim);font-size:12px;animation:pdDown 2.4s var(--soft) infinite}
+@keyframes pdDown{0%,100%{transform:none;opacity:.6}50%{transform:translateY(5px);opacity:1}}
+.work__grid .pcard__img.rev{background:#d9d7d2;display:grid;place-items:center}
+.work__grid .pcard__img.rev img{width:100%;height:100%;object-fit:cover}
+.cs{display:grid;gap:clamp(56px,9vw,120px)}
+.cs-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--soft),transform .9s var(--ease)}
+.cs-rv.in{opacity:1;transform:none}
+.cs__gal > .cs-rv:nth-child(2),.cs__specs.cs-rv li:nth-child(2){transition-delay:.1s}
+.cs__gal > .cs-rv:nth-child(3){transition-delay:.2s}
+.cs__gal > .cs-rv:nth-child(4){transition-delay:.05s}.cs__gal > .cs-rv:nth-child(5){transition-delay:.15s}.cs__gal > .cs-rv:nth-child(6){transition-delay:.25s}
+.cs__facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cs__facts div{padding:18px 18px 18px 0;display:grid;gap:6px;min-width:0}
+.cs__facts div + div{padding-left:18px;border-left:1px solid var(--line)}
+.cs__facts dt{color:var(--dim);font-size:11px}
+.cs__facts dd{margin:0;text-transform:none;letter-spacing:.01em;font-size:13px;overflow-wrap:anywhere}
+.cs__step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.cs__step--flip .cs__txt{order:2}
+.cs__block,.cs__final{display:grid;gap:clamp(24px,3vw,40px)}
+.cs__txt{display:grid;gap:16px;align-content:start;min-width:0}
+.cs__txt--wide{max-width:760px}
+.cs__n{color:var(--dim);font-size:12px;display:flex;align-items:center;gap:12px}
+.cs__n::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--chrome-x)}
+.cs__txt h3{margin:0;font-weight:900;letter-spacing:-.045em;line-height:.95;font-size:clamp(32px,3.6vw,56px)}
+.cs__txt h3 em{font-weight:400;letter-spacing:-.01em}
+.cs__txt p{margin:0;color:var(--dim);font-size:17px;line-height:1.6;max-width:52ch}
+.cs__fig,.cs__wide,.cs__sheet{margin:0;min-width:0}
+.cs__fig a,.cs__wide a,.cs__sheet a,.cs__gal a{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+.cs__fig img,.cs__wide img,.cs__sheet img,.cs__gal img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.cs__fig a:hover img,.cs__wide a:hover img,.cs__gal a:hover img{transform:scale(1.025)}
+.cs__fig img{max-height:78vh;object-fit:contain}
+.cs__fig--dark a{background:#000}
+.cs__fig--soft a{background:#d6d6d6}
+.cs__gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.cs__gal--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs__sheet{width:min(100%,900px);justify-self:center;display:grid;gap:12px;text-align:center}
+.cs__sheet figcaption{color:var(--dim);font-size:11px}
+.cs__specs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line)}
+.cs__specs li{display:grid;gap:6px;padding:20px 16px 4px 0;min-width:0}
+.cs__specs b{font-weight:900;letter-spacing:-.05em;line-height:1;font-size:clamp(40px,4.4vw,68px);background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs__specs span{color:var(--dim);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.cs__specs--in{margin-top:8px}
+.cs__specs--in b{font-size:clamp(34px,3.2vw,48px)}
+.cs__recipe{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.cs__recipe li{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cs__recipe b{font-family:var(--sans);font-weight:900;font-size:clamp(34px,3.4vw,52px);letter-spacing:-.05em;line-height:1;min-width:2.2ch;text-align:right}
+.cs__recipe i{font-style:normal;color:var(--dim)}
+.cs__recipe span{text-align:right;color:var(--dim)}
+/* perillas: tapa de la jarra y perilla de la linterna */
+.dial{display:flex;align-items:center;gap:22px;margin-top:10px}
+.dial__face{--a:0deg;position:relative;flex:none;width:96px;height:96px;border-radius:50%;transform:rotate(var(--a));transition:transform .8s cubic-bezier(.5,1.6,.4,1)}
+.dial--knob .dial__face{background:radial-gradient(circle at 35% 30%,#ff6b5a,#d4161c 55%,#8a0a0e);
+  -webkit-mask:radial-gradient(circle,#000 62%,transparent 63%),repeating-conic-gradient(#000 0 7deg,transparent 7deg 15deg);mask:radial-gradient(circle,#000 62%,transparent 63%),repeating-conic-gradient(#000 0 7deg,transparent 7deg 15deg);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.dial--knob .dial__mark{position:absolute;left:50%;top:10px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#fff}
+.dial--lid .dial__face{background:radial-gradient(circle at 40% 35%,#4a4a4a,#111 70%);border:3px solid #6a6a6a;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.dial--lid .dial__mark{position:absolute;top:50%;right:-6px;width:16px;height:22px;margin-top:-11px;border-radius:3px;background:#d8d8d8}
+.dial--lid .dial__slots{position:absolute;top:50%;left:-6px;width:16px;height:22px;margin-top:-11px;border-radius:3px;background:repeating-linear-gradient(90deg,#d8d8d8 0 2px,transparent 2px 4px)}
+.dial__opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dial__opts li{cursor:pointer;color:var(--dim);display:flex;align-items:center;gap:10px;transition:color .4s}
+.dial__opts li::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .4s}
+.dial__opts li.on{color:var(--ink)}
+.dial__opts li.on::before{background:currentColor}
+/* trama de baldosas que se rearma */
+.trama{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,260px);aspect-ratio:1;margin-top:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.trama i{--r:0deg;display:block;transform:rotate(var(--r));transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.trama svg{display:block;width:100%;height:100%}
+.trama .b{fill:var(--surface);stroke:var(--line)}
+.trama .m{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+@media (max-width:900px){
+  .cs__step{grid-template-columns:1fr}.cs__step--flip .cs__txt{order:0}
+  .cs__facts{grid-template-columns:1fr 1fr}.cs__facts div:nth-child(3){padding-left:0;border-left:0}.cs__facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .pcase .pdet{min-height:0}
+}
+@media (max-width:560px){.cs__gal{grid-template-columns:1fr 1fr}.cs__gal--2{grid-template-columns:1fr}.cs__txt p{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.cs-rv{opacity:1;transform:none;transition:none}.pdet__down{animation:none}}
+.work__grid .pcard__img.rev{background:#fff}
+.work__grid .pcard__img.rev img{object-fit:contain;padding:8%}
+[data-theme=night] .work__grid .pcard__img.rev{background:#f1f0ec}
 
 </style>
 </head>
@@ -782,16 +858,240 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         <div class="pcard__img dark render"><video src="img/linterna-giro.mp4" poster="img/linterna.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Render girando de la linterna de cabeza para bomberos"></video></div>
         <div class="pcard__meta mono"><span>01</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Linterna de cabeza <em>para bomberos</em></h3>
+        <div class="pcard__story" hidden data-lead="Una linterna de cabeza para bomberos: se pone rápido, se maneja con guantes y sirve para distintas tareas.">
+          <div class="cs">
+            <dl class="cs__facts mono cs-rv">
+              <div><dt>Materia</dt><dd>Diseño 1 · Cátedra Sanguinetti</dd></div>
+              <div><dt>Cuándo</dt><dd>1er cuatrimestre 2026</dd></div>
+              <div><dt>Trabajo</dt><dd>Individual</dd></div>
+              <div><dt>Entrega</dt><dd>Lámina A2 y render</dd></div>
+            </dl>
+            <section class="cs__step">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">01 — Investigación</span>
+                <h3>De la lámpara de carburo <em>al LED</em></h3>
+                <p>Arranqué por la historia. Las primeras linternas de cabeza eran de carburo y las usaban los mineros a fines del 1800. Después llegaron las eléctricas, los focos más chicos y, más acá, el LED y las baterías recargables.</p>
+                <p>Después miré dónde se usan en serio: minería, trabajos eléctricos y rescate. En los tres hay oscuridad, humedad y poco margen de error.</p>
+              </div>
+              <figure class="cs__fig cs-rv"><a href="img/case/linterna-investigacion.webp" target="_blank" rel="noopener"><img src="img/case/linterna-investigacion.webp" alt="Lámina de investigación: historia de la linterna de cabeza y contextos de uso" loading="lazy" width="1500" height="2120"></a></figure>
+            </section>
+            <section class="cs__step cs__step--flip">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">02 — Experimentación</span>
+                <h3>Probarla <em>en la cabeza</em></h3>
+                <p>Me puse distintas linternas y probé caminar, moverme y mirar para abajo. Con todo el peso adelante se cansa el cuello, y la luz directa encandila al que tenés enfrente.</p>
+                <p>También quedó claro lo bueno: las manos libres y la luz yendo adonde mirás.</p>
+              </div>
+              <figure class="cs__fig cs-rv"><a href="img/case/linterna-experimentacion.webp" target="_blank" rel="noopener"><img src="img/case/linterna-experimentacion.webp" alt="Lámina de experimentación con fotos de pruebas de uso" loading="lazy" width="1500" height="2120"></a></figure>
+            </section>
+            <section class="cs__step">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">03 — El problema</span>
+                <h3>Qué necesita <em>un bombero</em></h3>
+                <p>En un rescate hay polvo, agua, calor y golpes. Se trabaja rápido, con guantes gruesos y muchas veces sin ver bien.</p>
+                <p>Con eso armé tres oportunidades: una linterna que se adapte sola al entorno, luces conectadas entre compañeros y un sistema por módulos.</p>
+              </div>
+              <figure class="cs__fig cs-rv"><a href="img/case/linterna-conclusiones.webp" target="_blank" rel="noopener"><img src="img/case/linterna-conclusiones.webp" alt="Lámina de conclusiones: problemas detectados y oportunidades de diseño" loading="lazy" width="1500" height="2120"></a></figure>
+            </section>
+            <section class="cs__block">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">04 — Bocetos y propuestas</span>
+                <h3>Tres caminos</h3>
+                <p>Dibujé tres propuestas a mano y después las pasé a digital, cada una con sus atributos, los problemas que encontré y lo que se podía mejorar. De ahí salió la versión final.</p>
+              </div>
+              <div class="cs__gal">
+                <a class="cs-rv" href="img/case/linterna-boceto-1.webp" target="_blank" rel="noopener"><img src="img/case/linterna-boceto-1.webp" alt="Boceto de la propuesta 1" loading="lazy" width="1400" height="990"></a>
+                <a class="cs-rv" href="img/case/linterna-boceto-3.webp" target="_blank" rel="noopener"><img src="img/case/linterna-boceto-3.webp" alt="Boceto de la propuesta 2" loading="lazy" width="1400" height="990"></a>
+                <a class="cs-rv" href="img/case/linterna-boceto-2.webp" target="_blank" rel="noopener"><img src="img/case/linterna-boceto-2.webp" alt="Boceto de la propuesta 3" loading="lazy" width="1400" height="990"></a>
+                <a class="cs-rv" href="img/case/linterna-propuesta-1.webp" target="_blank" rel="noopener"><img src="img/case/linterna-propuesta-1.webp" alt="Propuesta 1 en digital" loading="lazy" width="1400" height="990"></a>
+                <a class="cs-rv" href="img/case/linterna-propuesta-2.webp" target="_blank" rel="noopener"><img src="img/case/linterna-propuesta-2.webp" alt="Propuesta 2 en digital" loading="lazy" width="1400" height="990"></a>
+                <a class="cs-rv" href="img/case/linterna-propuesta-3.webp" target="_blank" rel="noopener"><img src="img/case/linterna-propuesta-3.webp" alt="Propuesta 3 en digital" loading="lazy" width="1400" height="990"></a>
+              </div>
+            </section>
+            <section class="cs__step cs__step--flip">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">05 — Propuesta final</span>
+                <h3>Una perilla grande <em>y listo</em></h3>
+                <p>La versión final es una vincha con banda protectora y elástico atrás. Se pone en un segundo y sirve igual para diestros y zurdos.</p>
+                <p>Todo se maneja con una sola perilla roja, grande para usarla con guantes ignífugos.</p>
+                <div class="dial dial--knob cs-rv" data-dial>
+                  <div class="dial__face" aria-hidden="true"><i class="dial__mark"></i></div>
+                  <ol class="dial__opts mono"><li data-a="0">Frontal</li><li data-a="120">Lateral</li><li data-a="240">Off</li></ol>
+                </div>
+              </div>
+              <figure class="cs__fig cs__fig--soft cs-rv"><a href="img/case/linterna-cabeza.webp" target="_blank" rel="noopener"><img src="img/case/linterna-cabeza.webp" alt="Render de la linterna puesta en una cabeza" loading="lazy" width="900" height="1074"></a></figure>
+            </section>
+            <ul class="cs__specs cs-rv">
+              <li><b data-count="3">3</b><span>LED para luz amplia</span></li>
+              <li><b data-count="2">2</b><span>focos para luz concentrada</span></li>
+              <li><b data-count="3">3</b><span>posiciones de la perilla</span></li>
+              <li><b>USB-C</b><span>para cargarla</span></li>
+            </ul>
+            <figure class="cs__wide cs-rv"><a href="img/case/linterna-partes.webp" target="_blank" rel="noopener"><img src="img/case/linterna-partes.webp" alt="Partes de la linterna: carga, elástico, doble focal, perilla, triple LED y banda protectora" loading="lazy" width="1600" height="781"></a></figure>
+            <section class="cs__final">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">Entrega final</span>
+                <h3>La lámina <em>que entregué</em></h3>
+                <p>Partes, secuencia de uso, momentos y características, todo en una A2.</p>
+              </div>
+              <figure class="cs__sheet cs-rv"><a href="img/case/linterna-lamina.webp" target="_blank" rel="noopener"><img src="img/case/linterna-lamina.webp" alt="Lámina final de la linterna de bomberos" loading="lazy" width="1700" height="2404"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+            </section>
+          </div>
+        </div>
       </article>
       <article class="pcard" data-open tabindex="0" role="button">
-        <div class="pcard__img ph"><span class="mono">[ Foto — pendiente ]</span></div>
+        <div class="pcard__img rev"><img src="img/case/rev-render.webp" alt="Render del módulo del revestimiento Umbra" loading="lazy" width="777" height="548"></div>
         <div class="pcard__meta mono"><span>02</span><span>Objeto · 2026</span></div>
-        <h3 class="pcard__title">Materia <em>y molde</em></h3>
+        <h3 class="pcard__title">Umbra <em>revestimiento de cartón</em></h3>
+        <div class="pcard__story" hidden data-lead="Un revestimiento de pared hecho con cartón que se tira, inspirado en las baldosas de Buenos Aires.">
+          <div class="cs">
+            <dl class="cs__facts mono cs-rv">
+              <div><dt>Materia</dt><dd>Diseño 1 · Cátedra Sanguinetti</dd></div>
+              <div><dt>Cuándo</dt><dd>2do cuatrimestre 2026</dd></div>
+              <div><dt>Trabajo</dt><dd>En dupla</dd></div>
+              <div><dt>Créditos</dt><dd>Silva Martín y Ulises Borakievich</dd></div>
+            </dl>
+            <figure class="cs__wide cs-rv"><a href="img/case/rev-ambiente.webp" target="_blank" rel="noopener"><img src="img/case/rev-ambiente.webp" alt="Fotomontaje del revestimiento Umbra en un living" loading="lazy" width="1600" height="702"></a></figure>
+            <section class="cs__step">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">01 — El material</span>
+                <h3>Hacer material <em>con lo que se tira</em></h3>
+                <p>El cuatrimestre arrancó investigando materiales. Nos quedamos con el cartón corrugado: lo trituramos, lo dejamos una hora en remojo y lo mezclamos con maicena, gelatina sin sabor y agua caliente. Después, dos horas y media de horno a 120°.</p>
+                <p>Las primeras muestras salían duras por fuera pero húmedas y quebradizas por dentro, y costaba sacarlas del molde. Eso marcó todo lo que vino después.</p>
+              </div>
+              <figure class="cs__fig cs-rv"><a href="img/case/rev-material-carton.webp" target="_blank" rel="noopener"><img src="img/case/rev-material-carton.webp" alt="Ficha del material: cartón corrugado, ingredientes, proceso y variaciones" loading="lazy" width="1500" height="1061"></a></figure>
+            </section>
+            <section class="cs__step cs__step--flip">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">02 — Rastro y receta</span>
+                <h3>De dónde sale <em>el cartón</em></h3>
+                <p>Juntábamos todos los días cajas limpias y secas que tiraban estaciones de servicio y supermercados del barrio. Siempre conseguimos más de lo que hacía falta.</p>
+                <p>Con varias pruebas llegamos a una receta por módulo. El carbón le da el gris y la textura.</p>
+              </div>
+              <ul class="cs__recipe mono cs-rv">
+                <li><b data-count="75">75</b><i>ml</i><span>agua caliente</span></li>
+                <li><b data-count="40">40</b><i>g</i><span>maicena</span></li>
+                <li><b data-count="25">25</b><i>g</i><span>carbón</span></li>
+                <li><b data-count="20">20</b><i>g</i><span>cartón</span></li>
+                <li><b data-count="4">4</b><i>g</i><span>gelatina</span></li>
+              </ul>
+            </section>
+            <section class="cs__step">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">03 — La idea</span>
+                <h3>Las baldosas porteñas, <em>en la pared</em></h3>
+                <p>Tomamos la geometría de las baldosas clásicas de Buenos Aires y probamos tres motivos, cada uno con su trama. Un mismo módulo, girado, arma dibujos distintos.</p>
+                <p>La idea era cruzar algo muy de la ciudad con el aprovechamiento del descarte.</p>
+                <div class="trama cs-rv" data-trama aria-hidden="true"></div>
+              </div>
+              <figure class="cs__fig cs-rv"><a href="img/case/rev-opciones.webp" target="_blank" rel="noopener"><img src="img/case/rev-opciones.webp" alt="Tres opciones de motivo y trama" loading="lazy" width="1500" height="1061"></a></figure>
+            </section>
+            <section class="cs__block">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">04 — Molde y contramolde</span>
+                <h3>El problema <em>era el relleno</em></h3>
+                <p>Imprimimos los moldes en 3D. El módulo macizo tardaba mucho en secar, se llenaba de hongos y gastaba mucho material.</p>
+                <p>Lo resolvimos con un contramolde con agujeros para que respire. Le sacamos material en una zona que no cambia cómo se ve: seca más rápido, sale más barato y no aparecen hongos ni se tuerce.</p>
+              </div>
+              <ul class="cs__specs cs-rv">
+                <li><b data-count="35">35</b><span>% menos material por módulo</span></li>
+                <li><b data-count="95">95</b><span>mm de lado</span></li>
+                <li><b data-count="30">30</b><span>mm de alto</span></li>
+              </ul>
+              <div class="cs__gal">
+                <a class="cs-rv" href="img/case/rev-molde-material.webp" target="_blank" rel="noopener"><img src="img/case/rev-molde-material.webp" alt="Molde impreso y primeras piezas" loading="lazy" width="1500" height="1061"></a>
+                <a class="cs-rv" href="img/case/rev-molderia.webp" target="_blank" rel="noopener"><img src="img/case/rev-molderia.webp" alt="Moldería: molde y contramolde" loading="lazy" width="1500" height="1061"></a>
+                <a class="cs-rv" href="img/case/rev-pruebas.webp" target="_blank" rel="noopener"><img src="img/case/rev-pruebas.webp" alt="Pruebas del módulo y de la trama" loading="lazy" width="1500" height="1061"></a>
+              </div>
+            </section>
+            <section class="cs__step cs__step--flip">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">05 — Resultado</span>
+                <h3>Umbra</h3>
+                <p>Un módulo cuadrado con un motivo en relieve que arma la trama cuando se juntan. Probamos cómo queda en ambientes reales con fotomontajes.</p>
+              </div>
+              <figure class="cs__fig cs-rv"><a href="img/case/rev-vistas.webp" target="_blank" rel="noopener"><img src="img/case/rev-vistas.webp" alt="Vistas del módulo, molde y secuencia de uso" loading="lazy" width="1500" height="1061"></a></figure>
+            </section>
+            <figure class="cs__wide cs-rv"><a href="img/case/rev-fotomontajes.webp" target="_blank" rel="noopener"><img src="img/case/rev-fotomontajes.webp" alt="Fotomontajes del revestimiento" loading="lazy" width="1500" height="498"></a></figure>
+            <section class="cs__final">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">Entrega final</span>
+                <h3>La lámina <em>que entregamos</em></h3>
+                <p>Idea, receta, rastro, evolución de las muestras, secuencia de uso, detalles y medidas.</p>
+              </div>
+              <figure class="cs__sheet cs-rv"><a href="img/case/rev-lamina.webp" target="_blank" rel="noopener"><img src="img/case/rev-lamina.webp" alt="Lámina final del revestimiento Umbra" loading="lazy" width="1700" height="2405"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+            </section>
+          </div>
+        </div>
       </article>
       <article class="pcard" data-open tabindex="0" role="button">
         <div class="pcard__img dark render"><video src="img/jarra-giro.mp4" poster="img/jarra.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Render girando de la jarra"></video></div>
         <div class="pcard__meta mono"><span>03</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Jarra <em>de autor</em></h3>
+        <div class="pcard__story" hidden data-lead="Una jarra de vidrio y metal con una tapa que gira para elegir cómo servir.">
+          <div class="cs">
+            <dl class="cs__facts mono cs-rv">
+              <div><dt>Materia</dt><dd>Diseño 1 · Cátedra Sanguinetti</dd></div>
+              <div><dt>Cuándo</dt><dd>1er cuatrimestre 2026</dd></div>
+              <div><dt>Trabajo</dt><dd>En grupo</dd></div>
+              <div><dt>Entrega</dt><dd>Lámina, planos y render</dd></div>
+            </dl>
+            <section class="cs__block">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">01 — Análisis</span>
+                <h3>Mirar jarras <em>que ya existen</em></h3>
+                <p>Empezamos analizando jarras de todo tipo: silueta, forma, material, zona de agarre y capacidad.</p>
+                <p>Después, el uso: cómo se agarra, se levanta y se inclina para servir, paso a paso. La conclusión fue simple: todo pasa entre el agarre y el pico.</p>
+              </div>
+              <div class="cs__gal cs__gal--2">
+                <a class="cs-rv" href="img/case/jarra-analisis-1.webp" target="_blank" rel="noopener"><img src="img/case/jarra-analisis-1.webp" alt="Análisis morfológico de jarras existentes" loading="lazy" width="1191" height="842"></a>
+                <a class="cs-rv" href="img/case/jarra-analisis-2.webp" target="_blank" rel="noopener"><img src="img/case/jarra-analisis-2.webp" alt="Análisis funcional y secuencia de uso de una jarra" loading="lazy" width="1191" height="842"></a>
+              </div>
+            </section>
+            <section class="cs__step">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">02 — La forma</span>
+                <h3>Vidrio con una curva <em>para la mano</em></h3>
+                <p>El cuerpo es un cilindro de vidrio con una curva hacia adentro justo donde va la mano. Arriba y abajo lo contienen dos anillos de metal.</p>
+                <p>El de abajo además hace de apoyo, así el vidrio no toca la mesa.</p>
+                <ul class="cs__specs cs__specs--in">
+                  <li><b data-count="120">120</b><span>mm de diámetro</span></li>
+                  <li><b data-count="251">251</b><span>mm de alto</span></li>
+                  <li><b data-count="30">30</b><span>mm de base metálica</span></li>
+                </ul>
+              </div>
+              <figure class="cs__fig cs-rv"><a href="img/case/jarra-render.webp" target="_blank" rel="noopener"><img src="img/case/jarra-render.webp" alt="Render de la jarra de vidrio con anillos de metal" loading="lazy" width="831" height="975"></a></figure>
+            </section>
+            <section class="cs__step cs__step--flip">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">03 — La tapa</span>
+                <h3>Girar <em>para elegir</em></h3>
+                <p>La tapa gira y tiene tres posiciones. Cerrada, para guardarla o llevarla sin que se derrame. Abierta, para un chorro amplio. Y con ranuras, que hacen de filtro y retienen lo sólido.</p>
+                <div class="dial dial--lid cs-rv" data-dial>
+                  <div class="dial__face" aria-hidden="true"><i class="dial__mark"></i><i class="dial__slots"></i></div>
+                  <ol class="dial__opts mono"><li data-a="0">Cerrada</li><li data-a="-90">Abierta</li><li data-a="90">Filtro</li></ol>
+                </div>
+              </div>
+              <figure class="cs__fig cs__fig--dark cs-rv"><a href="img/case/jarra-secuencia.webp" target="_blank" rel="noopener"><img src="img/case/jarra-secuencia.webp" alt="Secuencia de uso de la tapa giratoria" loading="lazy" width="1303" height="983"></a></figure>
+            </section>
+            <section class="cs__block">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">04 — Detalles</span>
+                <h3>Cada parte <em>con su función</em></h3>
+                <p>Unión de vidrio y metal con adhesivo transparente, un pico de vidrio integrado para servir con precisión y una base de metal que le da estabilidad.</p>
+              </div>
+              <figure class="cs__wide cs-rv"><a href="img/case/jarra-detalles.webp" target="_blank" rel="noopener"><img src="img/case/jarra-detalles.webp" alt="Despiece con los detalles de la jarra" loading="lazy" width="1600" height="800"></a></figure>
+            </section>
+            <section class="cs__final">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">Entrega final</span>
+                <h3>La lámina <em>que entregamos</em></h3>
+                <p>Render, vistas con medidas, secuencia de uso y detalles.</p>
+              </div>
+              <figure class="cs__sheet cs-rv"><a href="img/case/jarra-lamina.webp" target="_blank" rel="noopener"><img src="img/case/jarra-lamina.webp" alt="Lámina final de la jarra con asa" loading="lazy" width="1700" height="2267"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+            </section>
+          </div>
+        </div>
       </article>
       <article class="pcard" data-open tabindex="0" role="button">
         <div class="pcard__img ph"><span class="mono">[ Pósters — en producción ]</span></div>
@@ -865,7 +1165,6 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
   <!-- CONTACTO -->
   <section class="contact" id="contacto">
-    <svg class="cables" aria-hidden="true"></svg>
     <p class="mono contact__kicker" data-reveal>Pasantías · proyectos · equipos</p>
     <h2 class="contact__title" data-reveal><span class="serif">¿Trabajamos</span><br><span class="chrome-text">juntos?</span></h2>
     <div class="contact__links" data-reveal>
@@ -1125,6 +1424,38 @@ const rectClip = el => {
   const r = el.getBoundingClientRect();
   return `inset(${Math.max(0, r.top).toFixed(0)}px ${Math.max(0, innerWidth - r.right).toFixed(0)}px ${Math.max(0, innerHeight - r.bottom).toFixed(0)}px ${Math.max(0, r.left).toFixed(0)}px round 18px)`;
 };
+/* PROYECTOS CON PROCESO: aparecen al bajar, números que cuentan, perillas que giran y una trama que se arma */
+let caseTimers = [];
+const caseFx = node => {
+  caseTimers.forEach(clearInterval); caseTimers = [];
+  const count = el => {
+    const to = +el.dataset.count, t0 = performance.now(), d = 1100;
+    if (reduce) { el.textContent = to; return; }
+    const step = now => { const k = Math.min(1, (now - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const dial = el => {
+    const items = $$('.dial__opts li', el), face = $('.dial__face', el); let k = 0;
+    const set = () => { items.forEach((li, j) => li.classList.toggle('on', j === k)); face.style.setProperty('--a', items[k].dataset.a + 'deg'); };
+    set(); if (!reduce) caseTimers.push(setInterval(() => { k = (k + 1) % items.length; set(); }, 2200));
+    items.forEach((li, j) => li.addEventListener('click', () => { k = j; set(); }));
+  };
+  const trama = el => {
+    const n = 16, cells = [];
+    for (let i = 0; i < n; i++) { const c = document.createElement('i'); c.innerHTML = '<svg viewBox="0 0 40 40"><path d="M0 0H40V40H0Z" class="b"/><path d="M0 22C12 22 18 16 18 4V0" class="m"/><path d="M40 18C28 18 22 24 22 36V40" class="m"/></svg>'; el.appendChild(c); cells.push(c); }
+    const pats = [i => (i % 2 + Math.floor(i / 4) % 2 * 2) * 90, i => ((i + Math.floor(i / 4)) % 4) * 90, i => (Math.floor(i / 4) % 2 ? 180 : 0) + (i % 2 ? 90 : 0), () => 0];
+    let p = 0; const set = () => cells.forEach((c, i) => c.style.setProperty('--r', pats[p](i) + 'deg'));
+    set(); if (!reduce) caseTimers.push(setInterval(() => { p = (p + 1) % pats.length; set(); }, 2600));
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = e.target; t.classList.add('in'); io.unobserve(t);
+    $$('[data-count]', t).forEach(count); if (t.matches('[data-count]')) count(t);
+    if (t.matches('[data-dial]')) dial(t); $$('[data-dial]', t).forEach(dial);
+    if (t.matches('[data-trama]')) trama(t);
+  }), { root: sbody, threshold: .15 });
+  $$('.cs-rv', node).forEach(el => io.observe(el));
+};
 const projectDetail = card => {
   const wrap = document.createElement('div'); wrap.className = 'pdet';
   let media;
@@ -1141,7 +1472,14 @@ const projectDetail = card => {
   const info = document.createElement('div'); info.className = 'pdet__info';
   info.innerHTML = `<span class="mono">${meta[0]} — ${meta[1]}</span>`;
   info.appendChild(ttl);
-  const more = $('.pcard__more', card);
+  const more = $('.pcard__more', card), story = $('.pcard__story', card);
+  if (story) {
+    info.insertAdjacentHTML('beforeend', `<p class="pdet__lead">${story.dataset.lead}</p><span class="pdet__down mono">Bajá para ver el proceso ↓</span>`);
+    wrap.append(media, info);
+    const box = document.createElement('div'); box.className = 'pcase';
+    box.append(wrap, ...story.cloneNode(true).children);
+    return { node: box, title: `${meta[0]} · ${ttl.textContent.trim()}`, story: true };
+  }
   if (more) { const m = more.cloneNode(true); m.hidden = false; info.appendChild(m); }
   else info.insertAdjacentHTML('beforeend', `<p>${$('.ph', media) ? 'Las fotos de este proyecto están en camino.' : 'Render del modelo final.'} Proceso y planos, pronto.</p>`);
   wrap.append(media, info);
@@ -1151,7 +1489,7 @@ const openSheet = (src, kind) => {
   if (opened) return;
   from = src; opened = kind;
   if (kind === 'lc') { lcDetail.hidden = false; sbody.appendChild(lcDetail); stitle.textContent = 'Late Call® · Archivo de marca'; }
-  else { const p = projectDetail(src); sbody.appendChild(p.node); stitle.textContent = p.title; }
+  else { const p = projectDetail(src); sbody.appendChild(p.node); stitle.textContent = p.title; if (p.story) caseFx(p.node); }
   sheet.hidden = false; sbody.scrollTop = 0;
   root.classList.add('sheet-open');
   if (!reduce) panel.animate([{ clipPath: rectClip(src) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 760, easing: 'cubic-bezier(.16,1,.3,1)' });
@@ -1163,7 +1501,7 @@ const closeSheet = () => {
   if (!opened) return;
   const done = () => {
     sheet.hidden = true; root.classList.remove('sheet-open');
-    if (opened === 'lc') { lcDetail.hidden = true; lcHome.appendChild(lcDetail); } else sbody.innerHTML = '';
+    if (opened === 'lc') { lcDetail.hidden = true; lcHome.appendChild(lcDetail); } else { sbody.innerHTML = ''; caseTimers.forEach(clearInterval); caseTimers = []; }
     opened = null; from && from.focus && from.focus({ preventScroll: true });
   };
   if (reduce || !from) return done();
@@ -1185,84 +1523,13 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 }
 
 /* ============================================================
-   CONTACTO — "JUNTOS?" letra por letra + cables colgando (como los del gorro del video)
-   Los cables nunca cruzan el texto ni los botones: se arman afuera de esa zona.
+   CONTACTO — "JUNTOS?" letra por letra
    ============================================================ */
 {
 const jt = document.querySelector('.contact__title .chrome-text');
 if (jt) {
   const t = jt.textContent; jt.textContent = ''; jt.setAttribute('aria-label', t);
   [...t].forEach((c, i) => { const s = document.createElement('span'); s.className = 'jl'; s.textContent = c; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); jt.appendChild(s); });
-}
-const sec = document.querySelector('.contact'), svg = document.querySelector('.cables');
-if (sec && svg) {
-  const NS = 'http://www.w3.org/2000/svg';
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let cables = [], W = 0, H = 0, seenAt = 0, visible = false, raf = 0;
-  const rnd = (a, b) => a + Math.random() * (b - a);
-  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
-  const build = () => {
-    const sr = sec.getBoundingClientRect(); W = sr.width; H = sr.height;
-    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = '';
-    const box = [sec.querySelector('.contact__kicker'), sec.querySelector('.contact__title'), sec.querySelector('.contact__links')]
-      .map(e => e.getBoundingClientRect()).reduce((a, r) => ({ l: Math.min(a.l, r.left), r: Math.max(a.r, r.right), t: Math.min(a.t, r.top), b: Math.max(a.b, r.bottom) }), { l: 1e9, r: -1e9, t: 1e9, b: -1e9 });
-    const pad = 44, L = box.l - sr.left - pad, R = box.r - sr.left + pad, T = box.t - sr.top - pad;
-    const footTop = sec.querySelector('.contact__foot').getBoundingClientRect().top - sr.top - 30;
-    cables = [];
-    const add = (x0, x1, x2, y1, y2, xe, ye, side) => {
-      const g = el('g', { class: 'cable' });
-      const base = el('path', { class: 'cable__w' }), pulse = el('path', { class: 'cable__p' });
-      const plug = el('g', { class: 'cable__plug' });
-      plug.append(el('rect', { x: -4.5, y: -2, width: 9, height: 15, rx: 1.5 }), el('rect', { x: -6, y: 13, width: 12, height: 5, rx: 1 }), el('line', { x1: 0, y1: 18, x2: 0, y2: 24 }));
-      g.append(base, pulse, plug); svg.append(g);
-      cables.push({ base, pulse, plug, x0, x1, x2, y1, y2, xe, ye, side, ph: rnd(0, 6.28), sp: rnd(.35, .6), amp: rnd(4, 9), delay: rnd(0, 6), len: 0 });
-    };
-    // cables a los costados (solo si hay lugar al lado del texto)
-    const sideRoom = L - 10;
-    if (sideRoom > 90) {
-      const n = Math.min(9, Math.max(3, Math.round(sideRoom / 40)));
-      for (const side of [-1, 1]) for (let i = 0; i < n; i++) {
-        const lim = side < 0 ? [12, L - 12] : [R + 12, W - 12];
-        const x0 = rnd(lim[0], lim[1]), xe = rnd(lim[0], lim[1]);
-        const ye = Math.min(footTop, rnd(H * .22, H * .78));
-        const cl = v => Math.min(lim[1], Math.max(lim[0], v));
-        add(x0, cl(x0 + rnd(-20, 20)), cl(xe + rnd(-25, 25)), ye * rnd(.25, .5), ye * rnd(.7, .85), xe, ye, side);
-      }
-    }
-    // cables cortos arriba del texto (en celu es lo único que entra)
-    if (T > 110) {
-      const n = Math.max(6, Math.round(W / 70)), step = (W - 32) / n;
-      for (let i = 0; i < n; i++) {
-        const x0 = 16 + step * (i + rnd(.2, .8)), xe = Math.min(W - 16, Math.max(16, x0 + rnd(-40, 40))), ye = rnd(T * .4, T - 34);
-        add(x0, x0 + rnd(-15, 15), xe + rnd(-15, 15), ye * rnd(.3, .5), ye * rnd(.7, .85), xe, ye, 0);
-      }
-    }
-    draw(performance.now());
-  };
-  const draw = now => {
-    const tt = now / 1000, grow = reduce ? 1 : Math.min(1, Math.max(0, (now - seenAt) / 1400));
-    for (const c of cables) {
-      const s = reduce ? 0 : Math.sin(tt * c.sp + c.ph) * c.amp;
-      const xe = c.xe + s * .9, ye = c.ye + Math.abs(s) * .15;
-      const d = `M${c.x0},-4 C${c.x1},${c.y1} ${c.x2 + s * .6},${c.y2} ${xe},${ye}`;
-      c.base.setAttribute('d', d); c.pulse.setAttribute('d', d);
-      if (!c.len) { c.len = c.base.getTotalLength(); c.base.style.strokeDasharray = c.len; c.pulse.style.strokeDasharray = `18 ${c.len + 40}`; }
-      c.base.style.strokeDashoffset = c.len * (1 - (1 - Math.pow(1 - grow, 3)));
-      const ang = Math.atan2(ye - c.y2, xe - (c.x2 + s * .6)) * 180 / Math.PI - 90;
-      c.plug.setAttribute('transform', `translate(${xe},${ye}) rotate(${ang})`);
-      c.plug.style.opacity = grow > .85 ? 1 : 0;
-      // pulso de señal: baja por el cable cada ~7 s
-      const cyc = 7, k = ((tt + c.delay) % cyc) / 1.6;
-      c.pulse.style.strokeDashoffset = k <= 1 && grow >= 1 ? 18 - k * (c.len + 18) : 18;
-    }
-  };
-  const loop = now => { draw(now); raf = visible ? requestAnimationFrame(loop) : 0; };
-  new IntersectionObserver(es => es.forEach(e => {
-    visible = e.isIntersecting;
-    if (visible) { if (!seenAt) seenAt = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
-  }), { threshold: .05 }).observe(sec);
-  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
 }
 }
 
