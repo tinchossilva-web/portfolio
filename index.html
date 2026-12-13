@@ -905,6 +905,7 @@ const updDrops = () => {
     const w = 0;
     const zTop = (H * .6 + S * .4) / 1.16, rest = TH + 2;
     let z = rest + (zTop - rest) * (1 - (.35 * t + .65 * t * t));
+    if (r.top > 0) z += r.top / 1.16 + 40;   /* mientras la escena entra, la tarjeta sigue fuera de la pantalla (nunca se ve cortada) */
     const fallY = -(z - rest) * .58;          /* compensa la inclinación: cae derecho en pantalla, sin acercarse a cámara */
     if (b > 0) {                               /* golpe, rebote chiquito y baja a la mesa cuando ya no hay plato */
       const hit = Math.sin(Math.PI * clamp(b * 4)) * 10;
