@@ -589,11 +589,44 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .pdet__media--yt{aspect-ratio:16/9;background:#000}
 .pdet__media--yt iframe{width:100%;height:100%;border:0;display:block}
 
+/* ============================================================
+   DETALLES CROMADOS (chicos y sutiles; el título de portada no se toca)
+   ============================================================ */
+:root{--chrome-x:linear-gradient(100deg,#7d7d7d 0%,#fdfdfd 22%,#5a5a5a 40%,#e9e9e9 58%,#4a4a4a 76%,#cfcfcf 100%)}
+[data-theme=day]{--chrome-x:linear-gradient(100deg,#2b2b2b 0%,#9a9a9a 22%,#161616 40%,#b9b9b9 58%,#202020 76%,#7a7a7a 100%)}
+.chrome-ink{background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+/* raya de las etiquetas de sección */
+.sec-label::before{height:2px;background:var(--chrome-x);border-radius:2px}
+/* barrita de progreso de lectura, arriba de todo */
+.scrollbar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:150;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--p,0));
+  background:var(--chrome-x);background-size:200% 100%}
+.sheet-open .scrollbar{display:none}
+/* números de las tarjetas y de contacto */
+.pcard__meta span:first-child,.contact__links a .mono{background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:background-position .8s var(--ease)}
+.pcard:hover .pcard__meta span:first-child,.contact__links a:hover .mono{background-position:100% 0}
+.contact__links a:hover .mono{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--bg)}
+/* borde cromado que aparece al pasar por una tarjeta */
+.work__grid .pcard__img{position:relative}
+.work__grid .pcard__img::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:var(--chrome-x);background-size:240% 240%;background-position:0 0;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .45s var(--soft),background-position 1.2s var(--ease)}
+.work__grid .pcard:hover .pcard__img::before,.work__grid .pcard:focus-visible .pcard__img::before{opacity:1;background-position:100% 100%}
+/* botón día/noche y "Cerrar": aro cromado */
+.theme,.sheet__close{border-color:transparent;background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--chrome-x) border-box}
+.hud:not(.scrolled) .theme{background:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)) padding-box,var(--chrome-x) border-box;border-color:transparent}
+.sheet__close:hover{background:var(--ink);color:var(--bg)}
+/* cantidad de proyectos */
+.work__count{background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+@media (prefers-reduced-motion:reduce){.scrollbar{display:none}}
+
 </style>
 </head>
 <body>
 
 <div class="grain" aria-hidden="true"></div>
+<i class="scrollbar" aria-hidden="true"></i>
 
 <header class="hud">
   <nav class="hud__nav mono" aria-label="Secciones">
@@ -940,6 +973,7 @@ const updDrops = () => {
   });
 };
 
+const sbar = $('.scrollbar');
 let playing = false;
 const playDrops = () => {
   if (playing) return; playing = true;
@@ -952,6 +986,7 @@ const onScroll = () => {
   hud.classList.toggle('scrolled', y > 40);
   hud.classList.toggle('hide', y > lastY && y > innerHeight * .8);
   lastY = y;
+  sbar && sbar.style.setProperty('--p', (y / Math.max(1, document.documentElement.scrollHeight - innerHeight)).toFixed(4));
   if (!ticking) { ticking = true; requestAnimationFrame(() => { updDrops(); ticking = false; }); }
 };
 addEventListener('scroll', onScroll, { passive: true });
