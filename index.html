@@ -629,6 +629,15 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
   background:var(--chrome-x);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
 @media (max-width:900px){.about__grid--photo{grid-template-columns:1fr}.about__photo{max-width:420px}}
 
+/* íconos de línea (contacto y datos) */
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico .f{fill:currentColor;stroke:none}
+.contact__links a{display:inline-flex;align-items:center;gap:10px}
+.contact__links a .ico{width:20px;height:20px;opacity:.85}
+.facts div{grid-template-columns:118px minmax(0,1fr);align-items:center}
+.facts dt{display:flex;align-items:center;gap:12px}
+.facts dt .ico{color:var(--ink);opacity:.75}
+
 </style>
 </head>
 <body>
@@ -673,10 +682,11 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
           <li>Fusion 360</li><li>Impresión 3D</li><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>Premiere</li><li>HTML · CSS · JS</li>
         </ul>
       <dl class="facts mono" data-reveal>
-        <div><dt>Base</dt><dd>Buenos Aires, AR</dd></div>
-        <div><dt>Estudio</dt><dd>Diseño Industrial, FADU — UBA</dd></div>
-        <div><dt>Ahora</dt><dd>Disponible</dd></div>
-        <div><dt>Busco</dt><dd>Pasantía / junior 2027</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Base</span></dt><dd>Buenos Aires, AR</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4M21.5 9.5v5"/></svg><span>Estudio</span></dt><dd>Diseño Industrial, FADU — UBA</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Ahora</span></dt><dd>Disponible</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 12.5h18"/></svg><span>Busco</span></dt><dd>Pasantía / junior 2027</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg><span>Esta web</span></dt><dd>La diseñé y la programé yo, de cero</dd></div>
       </dl>
       </div>
     </div>
@@ -796,10 +806,10 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     <p class="mono contact__kicker" data-reveal>Pasantías · proyectos · equipos</p>
     <h2 class="contact__title" data-reveal><span class="serif">¿Trabajamos</span><br><span class="chrome-text">juntos?</span></h2>
     <div class="contact__links" data-reveal>
-      <a href="mailto:tinchossilva@gmail.com?subject=Hola%20Mart%C3%ADn"><span class="mono">01</span> Gmail</a>
-      <a href="https://www.instagram.com/tinchossilva/" target="_blank" rel="noopener"><span class="mono">02</span> Instagram</a>
-      <a href="https://www.behance.net/tinchosilva1" target="_blank" rel="noopener"><span class="mono">03</span> Behance</a>
-      <a href="https://www.linkedin.com/in/silva-martin/" target="_blank" rel="noopener"><span class="mono">04</span> LinkedIn</a>
+      <a href="mailto:tinchossilva@gmail.com?subject=Hola%20Mart%C3%ADn"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.6 7.2 12 13l8.4-5.8"/></svg> Gmail</a>
+      <a href="https://www.instagram.com/tinchossilva/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="f" cx="17.3" cy="6.7" r=".9"/></svg> Instagram</a>
+      <a href="https://www.behance.net/tinchosilva1" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h5.2a2.6 2.6 0 0 1 0 5.2H2.5zM2.5 11.7h5.8a2.9 2.9 0 0 1 0 5.8H2.5zM14 14.2h6.6a3.3 3.3 0 1 0-1 2.4M15 8h4.6"/></svg> Behance</a>
+      <a href="https://www.linkedin.com/in/silva-martin/" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 10.5v6M12 16.5v-6M12 13a2.5 2.5 0 0 1 5 0v3.5"/><circle class="f" cx="8" cy="7.6" r=".9"/></svg> LinkedIn</a>
     </div>
     <div class="contact__foot mono">
       <span>© 2026 Silva Martín</span>
