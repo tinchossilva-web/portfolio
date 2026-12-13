@@ -387,6 +387,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .lc__tees span{color:var(--dim)}
 
 .lc__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:clamp(200px,22vw,300px);gap:clamp(10px,2vw,24px)}
+.lc__grid--3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .lct{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:clamp(14px,1.8vw,24px);overflow:hidden}
 .lct--tall{grid-row:span 2}
 .lct--tv,.lct--half{grid-column:span 2;grid-row:span 2}
@@ -652,28 +653,10 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
     <!-- sistema de objetos -->
     <div class="sec-label mono lc__sub" data-reveal>Sistema — piezas físicas y digitales</div>
-    <div class="lc__grid">
-      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-swing" src="img/lc/tag.webp" alt="Etiqueta colgante Late Call" loading="lazy"></div><figcaption class="mono">Etiqueta</figcaption></figure>
-      <figure class="lct lct--tall" data-lc-anim><div class="lct__art lct__art--print"><img class="a-print" src="img/lc/ticket.webp" alt="Ticket Identity Receipt de Late Call" loading="lazy"></div><figcaption class="mono">Identity receipt</figcaption></figure>
-      <figure class="lct" data-lc-anim><div class="lct__art"><img class="a-ring" src="img/lc/nokia.webp" alt="Nokia con logo Late Call" loading="lazy"></div><figcaption class="mono">Nokia · llamada tarde</figcaption></figure>
-      <figure class="lct" data-lc-anim><div class="lct__art"><img class="a-float" src="img/lc/bolsa.webp" alt="Bolsa zip negra del packaging" loading="lazy"></div><figcaption class="mono">Packaging</figcaption></figure>
-      <figure class="lct lct--tv" data-lc-anim>
-        <div class="lct__art">
-          <div class="tv">
-            <img class="tv__body" src="img/lc/tele.webp" alt="Televisor CRT de la identidad Late Call" loading="lazy">
-            <div class="tv__screen" aria-hidden="true">
-              <img src="img/fotos/09_poster_missing-afiches.webp" alt="" loading="lazy">
-              <img src="img/fotos/04_late-call_remera-frente.webp" alt="" loading="lazy">
-              <img src="img/fotos/12_producto_logo-detalle.webp" alt="" loading="lazy">
-              <img src="img/lc/oval.webp" alt="" loading="lazy" class="tv__logo">
-            </div>
-          </div>
-        </div>
-        <figcaption class="mono">Identidad retrotecnológica</figcaption>
-      </figure>
+    <div class="lc__grid lc__grid--3">
       <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" src="img/lc/celu-camara.webp" alt="Celular fotografiando un afiche Late Call" loading="lazy"></div><figcaption class="mono">We design to stay in your head</figcaption></figure>
       <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" style="--dl:.15s" src="img/lc/celu-tienda.webp" alt="Tienda online de Late Call en un celular" loading="lazy"></div><figcaption class="mono">latecall.shop</figcaption></figure>
-      <figure class="lct lct--half" data-lc-anim><div class="lct__art lct__art--fill"><img class="a-dots" src="img/lc/halftone.webp" alt="Retrato en semitono con anteojos cromados" loading="lazy"></div><figcaption class="mono">Halftone · estampa DTF</figcaption></figure>
+      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-swing" src="img/lc/tag.webp" alt="Etiqueta colgante Late Call" loading="lazy"></div><figcaption class="mono">Etiqueta</figcaption></figure>
     </div>
   </section>
 
