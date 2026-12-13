@@ -639,8 +639,8 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
 <header class="hud">
   <nav class="hud__nav mono" aria-label="Secciones">
-    <a href="#trabajos">Trabajos</a>
     <a href="#sobre">Sobre mí</a>
+    <a href="#trabajos">Trabajos</a>
     <a href="#contacto">Contacto</a>
   </nav>
   <button class="theme" id="themeToggle" aria-label="Cambiar a modo día o noche">
@@ -661,6 +661,27 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     </div>
   </section>
 
+
+  <!-- SOBRE MÍ -->
+  <section class="about" id="sobre">
+    <div class="sec-label mono" data-reveal>Sobre mí</div>
+    <div class="about__grid about__grid--photo">
+      <figure class="about__photo" data-reveal><img src="img/silva-martin.webp" alt="Retrato de Silva Martín" width="800" height="800" loading="lazy"></figure>
+      <div>
+        <h2 class="big-serif" data-reveal>Pienso el objeto <em>y cómo se presenta.</em></h2>
+        <p data-reveal>Estudio Diseño Industrial en FADU, Universidad de Buenos Aires (UBA). Me gusta llevar las ideas a algo físico: modelar, imprimir y probar. Después armo cómo se muestran.</p>
+        <ul class="chips mono" data-reveal>
+          <li>Fusion 360</li><li>Impresión 3D</li><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>Premiere</li><li>HTML · CSS · JS</li>
+        </ul>
+      <dl class="facts mono" data-reveal>
+        <div><dt>Base</dt><dd>Buenos Aires, AR</dd></div>
+        <div><dt>Estudio</dt><dd>Diseño Industrial, FADU — UBA</dd></div>
+        <div><dt>Ahora</dt><dd>Disponible</dd></div>
+        <div><dt>Busco</dt><dd>Pasantía / junior 2027</dd></div>
+      </dl>
+      </div>
+    </div>
+  </section>
 
   <!-- TRABAJOS: una sola grilla, ordenada -->
   <section class="work" id="trabajos">
@@ -770,26 +791,6 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     </div>
   </section>
 
-  <!-- SOBRE MÍ -->
-  <section class="about" id="sobre">
-    <div class="sec-label mono" data-reveal>Sobre mí</div>
-    <div class="about__grid about__grid--photo">
-      <figure class="about__photo" data-reveal><img src="img/silva-martin.webp" alt="Retrato de Silva Martín" width="800" height="800" loading="lazy"></figure>
-      <div>
-        <h2 class="big-serif" data-reveal>Pienso el objeto <em>y cómo se presenta.</em></h2>
-        <p data-reveal>Estudio Diseño Industrial en FADU, Universidad de Buenos Aires (UBA). Me gusta llevar las ideas a algo físico: modelar, imprimir y probar. Después armo cómo se muestran.</p>
-        <ul class="chips mono" data-reveal>
-          <li>Fusion 360</li><li>Impresión 3D</li><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>Premiere</li><li>HTML · CSS · JS</li>
-        </ul>
-      <dl class="facts mono" data-reveal>
-        <div><dt>Base</dt><dd>Buenos Aires, AR</dd></div>
-        <div><dt>Estudio</dt><dd>Diseño Industrial, FADU — UBA</dd></div>
-        <div><dt>Ahora</dt><dd>Disponible</dd></div>
-        <div><dt>Busco</dt><dd>Pasantía / junior 2027</dd></div>
-      </dl>
-      </div>
-    </div>
-  </section>
 
   <!-- CONTACTO -->
   <section class="contact" id="contacto">
