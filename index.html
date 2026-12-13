@@ -681,6 +681,9 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .hero__title .line::after,.ready .hero__title .line::after{display:none;animation:none}
 .ready .hero__title .ch{animation-delay:calc(.8s + var(--gi,0) * .3s)}
 
+/* JUNTOS: liso, sin cromo ni brillo (color del texto: negro en día, blanco en noche) */
+.contact__title .chrome-text,[data-theme=day] .contact__title .chrome-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);filter:none;animation:none}
+
 </style>
 </head>
 <body>
