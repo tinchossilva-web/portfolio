@@ -638,6 +638,13 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .facts dt{display:flex;align-items:center;gap:12px}
 .facts dt .ico{color:var(--ink);opacity:.75}
 
+/* JUNTOS: un brillo que pasa por el cromado cada tanto (y más rápido al pasar el mouse) */
+.contact__title .chrome-text{background-image:linear-gradient(105deg,transparent 42%,rgba(255,255,255,.95) 49%,#fff 50%,rgba(255,255,255,.95) 51%,transparent 58%),var(--chrome);
+  background-size:260% 100%,100% 100%;background-repeat:no-repeat;background-position:170% 0,0 0;animation:chromeShine 4.8s var(--soft) infinite}
+.contact__title:hover .chrome-text{animation-duration:1.6s}
+@keyframes chromeShine{0%,52%{background-position:170% 0,0 0}100%{background-position:-70% 0,0 0}}
+@media (prefers-reduced-motion:reduce){.contact__title .chrome-text{animation:none}}
+
 </style>
 </head>
 <body>
@@ -707,7 +714,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
     <div class="work__head">
       <div class="sec-label mono">Trabajos</div>
-      <span class="mono work__count">07 proyectos · 2024—2026</span>
+      <span class="mono work__count">06 proyectos · 2024—2026</span>
     </div>
 
     <div class="work__grid">
@@ -727,24 +734,19 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         <h3 class="pcard__title">Jarra <em>de autor</em></h3>
       </article>
       <article class="pcard" data-open tabindex="0" role="button">
-        <div class="pcard__img ph"><span class="mono">[ Render — pendiente ]</span></div>
-        <div class="pcard__meta mono"><span>04</span><span>Objeto · 2026</span></div>
-        <h3 class="pcard__title">Estudios <em>de forma</em></h3>
+        <div class="pcard__img ph"><span class="mono">[ Pósters — en producción ]</span></div>
+        <div class="pcard__meta mono"><span>04</span><span>Identidad · 2026</span></div>
+        <h3 class="pcard__title">Pósters</h3>
+        <div class="pcard__more" hidden><p>Serie de pósters 50×70. En proceso.</p></div>
       </article>
       <article class="pcard pcard--wide" data-open-lc tabindex="0" role="button" aria-label="Abrir Late Call">
         <div class="pcard__img logo"><img src="img/lc/wordmark.webp" alt="Logo Late Call®" loading="lazy"></div>
         <div class="pcard__meta mono"><span>05</span><span>Identidad · 2024—2025</span></div>
         <h3 class="pcard__title">Late Call<sup>®</sup> <em>mi marca de ropa</em></h3>
       </article>
-      <article class="pcard" data-open tabindex="0" role="button">
-        <div class="pcard__img ph"><span class="mono">[ Pósters — en producción ]</span></div>
-        <div class="pcard__meta mono"><span>06</span><span>Identidad · 2026</span></div>
-        <h3 class="pcard__title">Pósters</h3>
-        <div class="pcard__more" hidden><p>Serie de pósters 50×70. En proceso.</p></div>
-      </article>
-      <article class="pcard" data-open data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=UUQptSMzYRhGgYEeAe3xf56A" tabindex="0" role="button">
+      <article class="pcard pcard--wide" data-open data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=UUQptSMzYRhGgYEeAe3xf56A" tabindex="0" role="button">
         <div class="pcard__img type"><span class="type__t">The Blueprint Lab</span><span class="mono">YouTube · TikTok</span></div>
-        <div class="pcard__meta mono"><span>07</span><span>Contenido · desde 2026</span></div>
+        <div class="pcard__meta mono"><span>06</span><span>Contenido · desde 2026</span></div>
         <h3 class="pcard__title">The Blueprint Lab</h3>
         <div class="pcard__more" hidden>
           <p>Canal de YouTube y TikTok sobre el diseño que hay en los objetos de todos los días.</p>
