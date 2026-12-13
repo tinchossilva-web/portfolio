@@ -621,6 +621,15 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .work__count{background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
 @media (prefers-reduced-motion:reduce){.scrollbar{display:none}}
 
+/* Sobre mí con foto (va abajo, lejos del video) */
+.about__grid--photo{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);align-items:center}
+.about__grid--photo .facts{margin-top:34px}
+.about__photo{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.about__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05)}
+.about__photo::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--chrome-x);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media (max-width:900px){.about__grid--photo{grid-template-columns:1fr}.about__photo{max-width:420px}}
+
 </style>
 </head>
 <body>
@@ -630,8 +639,8 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
 <header class="hud">
   <nav class="hud__nav mono" aria-label="Secciones">
-    <a href="#sobre">Sobre mí</a>
     <a href="#trabajos">Trabajos</a>
+    <a href="#sobre">Sobre mí</a>
     <a href="#contacto">Contacto</a>
   </nav>
   <button class="theme" id="themeToggle" aria-label="Cambiar a modo día o noche">
@@ -652,25 +661,6 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     </div>
   </section>
 
-  <!-- SOBRE MÍ -->
-  <section class="about" id="sobre">
-    <div class="sec-label mono" data-reveal>Sobre mí</div>
-    <div class="about__grid">
-      <div>
-        <h2 class="big-serif" data-reveal>Pienso el objeto <em>y cómo se presenta.</em></h2>
-        <p data-reveal>Estudio Diseño Industrial en FADU, Universidad de Buenos Aires (UBA). Me gusta llevar las ideas a algo físico: modelar, imprimir y probar. Después armo cómo se muestran.</p>
-        <ul class="chips mono" data-reveal>
-          <li>Fusion 360</li><li>Impresión 3D</li><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>Premiere</li><li>HTML · CSS · JS</li>
-        </ul>
-      </div>
-      <dl class="facts mono" data-reveal>
-        <div><dt>Base</dt><dd>Buenos Aires, AR</dd></div>
-        <div><dt>Estudio</dt><dd>Diseño Industrial, FADU — UBA</dd></div>
-        <div><dt>Ahora</dt><dd>Disponible</dd></div>
-        <div><dt>Busco</dt><dd>Pasantía / junior 2027</dd></div>
-      </dl>
-    </div>
-  </section>
 
   <!-- TRABAJOS: una sola grilla, ordenada -->
   <section class="work" id="trabajos">
@@ -777,6 +767,27 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
       <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" src="img/lc/celu-camara.webp" alt="Celular fotografiando un afiche Late Call" loading="lazy"></div><figcaption class="mono">We design to stay in your head</figcaption></figure>
       <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" style="--dl:.15s" src="img/lc/celu-tienda.webp" alt="Tienda online de Late Call en un celular" loading="lazy"></div><figcaption class="mono">latecall.shop</figcaption></figure>
     </div>
+    </div>
+  </section>
+
+  <!-- SOBRE MÍ -->
+  <section class="about" id="sobre">
+    <div class="sec-label mono" data-reveal>Sobre mí</div>
+    <div class="about__grid about__grid--photo">
+      <figure class="about__photo" data-reveal><img src="img/silva-martin.webp" alt="Retrato de Silva Martín" width="800" height="800" loading="lazy"></figure>
+      <div>
+        <h2 class="big-serif" data-reveal>Pienso el objeto <em>y cómo se presenta.</em></h2>
+        <p data-reveal>Estudio Diseño Industrial en FADU, Universidad de Buenos Aires (UBA). Me gusta llevar las ideas a algo físico: modelar, imprimir y probar. Después armo cómo se muestran.</p>
+        <ul class="chips mono" data-reveal>
+          <li>Fusion 360</li><li>Impresión 3D</li><li>Illustrator</li><li>Photoshop</li><li>After Effects</li><li>Premiere</li><li>HTML · CSS · JS</li>
+        </ul>
+      <dl class="facts mono" data-reveal>
+        <div><dt>Base</dt><dd>Buenos Aires, AR</dd></div>
+        <div><dt>Estudio</dt><dd>Diseño Industrial, FADU — UBA</dd></div>
+        <div><dt>Ahora</dt><dd>Disponible</dd></div>
+        <div><dt>Busco</dt><dd>Pasantía / junior 2027</dd></div>
+      </dl>
+      </div>
     </div>
   </section>
 
