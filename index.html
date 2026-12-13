@@ -676,6 +676,11 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .madeby__tag{color:var(--dim);white-space:nowrap}
 @media (max-width:760px){.madeby{grid-template-columns:auto minmax(0,1fr)}.madeby__tag{grid-column:1 / -1}}
 
+/* PORTADA: el título ya está desde el inicio (sin animación de entrada); queda solo el brillo lento */
+.hero__title .split,.ready .hero__title .split{clip-path:none;animation:none}
+.hero__title .line::after,.ready .hero__title .line::after{display:none;animation:none}
+.ready .hero__title .ch{animation-delay:calc(.8s + var(--gi,0) * .3s)}
+
 </style>
 </head>
 <body>
