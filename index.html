@@ -684,6 +684,23 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 /* JUNTOS: liso, sin cromo ni brillo (color del texto: negro en día, blanco en noche) */
 .contact__title .chrome-text,[data-theme=day] .contact__title .chrome-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--ink);filter:none;animation:none}
 
+/* CONTACTO — cables de fondo y "JUNTOS?" animado */
+.contact{position:relative;isolation:isolate}
+.contact > :not(.cables){position:relative;z-index:1}
+.cables{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;overflow:visible}
+.cable__w{fill:none;stroke:var(--ink);stroke-width:1.3;opacity:.32;stroke-linecap:round}
+.cable__p{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;opacity:.95;stroke-dashoffset:18}
+.cable__plug{transition:opacity .5s var(--soft)}
+.cable__plug rect{fill:var(--bg);stroke:var(--ink);stroke-width:1.1;opacity:.75}
+.cable__plug line{stroke:var(--ink);stroke-width:1.3;opacity:.6}
+.contact__title .chrome-text{overflow:hidden;vertical-align:top;padding-bottom:.06em}
+.contact__title .jl{display:inline-block;transform:translateY(105%)}
+.contact__title.in .jl{animation:jlUp .9s cubic-bezier(.2,.9,.2,1) calc(.15s + var(--i) * .07s) forwards,jlWave 7s ease-in-out calc(2.2s + var(--i) * .09s) infinite}
+@keyframes jlUp{to{transform:none}}
+@keyframes jlWave{0%,6%{transform:none}3%{transform:translateY(-7%)}}
+@media (prefers-reduced-motion:reduce){.contact__title .jl,.contact__title.in .jl{transform:none;animation:none}}
+@media (max-width:700px){.contact{padding-top:250px}}
+
 </style>
 </head>
 <body>
@@ -848,6 +865,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
   <!-- CONTACTO -->
   <section class="contact" id="contacto">
+    <svg class="cables" aria-hidden="true"></svg>
     <p class="mono contact__kicker" data-reveal>Pasantías · proyectos · equipos</p>
     <h2 class="contact__title" data-reveal><span class="serif">¿Trabajamos</span><br><span class="chrome-text">juntos?</span></h2>
     <div class="contact__links" data-reveal>
@@ -1164,6 +1182,88 @@ $$('[data-open-lc]').forEach(c => {
 });
 $('#sheetClose').addEventListener('click', closeSheet);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+}
+
+/* ============================================================
+   CONTACTO — "JUNTOS?" letra por letra + cables colgando (como los del gorro del video)
+   Los cables nunca cruzan el texto ni los botones: se arman afuera de esa zona.
+   ============================================================ */
+{
+const jt = document.querySelector('.contact__title .chrome-text');
+if (jt) {
+  const t = jt.textContent; jt.textContent = ''; jt.setAttribute('aria-label', t);
+  [...t].forEach((c, i) => { const s = document.createElement('span'); s.className = 'jl'; s.textContent = c; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); jt.appendChild(s); });
+}
+const sec = document.querySelector('.contact'), svg = document.querySelector('.cables');
+if (sec && svg) {
+  const NS = 'http://www.w3.org/2000/svg';
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cables = [], W = 0, H = 0, seenAt = 0, visible = false, raf = 0;
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  const build = () => {
+    const sr = sec.getBoundingClientRect(); W = sr.width; H = sr.height;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = '';
+    const box = [sec.querySelector('.contact__kicker'), sec.querySelector('.contact__title'), sec.querySelector('.contact__links')]
+      .map(e => e.getBoundingClientRect()).reduce((a, r) => ({ l: Math.min(a.l, r.left), r: Math.max(a.r, r.right), t: Math.min(a.t, r.top), b: Math.max(a.b, r.bottom) }), { l: 1e9, r: -1e9, t: 1e9, b: -1e9 });
+    const pad = 44, L = box.l - sr.left - pad, R = box.r - sr.left + pad, T = box.t - sr.top - pad;
+    const footTop = sec.querySelector('.contact__foot').getBoundingClientRect().top - sr.top - 30;
+    cables = [];
+    const add = (x0, x1, x2, y1, y2, xe, ye, side) => {
+      const g = el('g', { class: 'cable' });
+      const base = el('path', { class: 'cable__w' }), pulse = el('path', { class: 'cable__p' });
+      const plug = el('g', { class: 'cable__plug' });
+      plug.append(el('rect', { x: -4.5, y: -2, width: 9, height: 15, rx: 1.5 }), el('rect', { x: -6, y: 13, width: 12, height: 5, rx: 1 }), el('line', { x1: 0, y1: 18, x2: 0, y2: 24 }));
+      g.append(base, pulse, plug); svg.append(g);
+      cables.push({ base, pulse, plug, x0, x1, x2, y1, y2, xe, ye, side, ph: rnd(0, 6.28), sp: rnd(.35, .6), amp: rnd(4, 9), delay: rnd(0, 6), len: 0 });
+    };
+    // cables a los costados (solo si hay lugar al lado del texto)
+    const sideRoom = L - 10;
+    if (sideRoom > 90) {
+      const n = Math.min(9, Math.max(3, Math.round(sideRoom / 40)));
+      for (const side of [-1, 1]) for (let i = 0; i < n; i++) {
+        const lim = side < 0 ? [12, L - 12] : [R + 12, W - 12];
+        const x0 = rnd(lim[0], lim[1]), xe = rnd(lim[0], lim[1]);
+        const ye = Math.min(footTop, rnd(H * .22, H * .78));
+        const cl = v => Math.min(lim[1], Math.max(lim[0], v));
+        add(x0, cl(x0 + rnd(-20, 20)), cl(xe + rnd(-25, 25)), ye * rnd(.25, .5), ye * rnd(.7, .85), xe, ye, side);
+      }
+    }
+    // cables cortos arriba del texto (en celu es lo único que entra)
+    if (T > 110) {
+      const n = Math.max(6, Math.round(W / 70)), step = (W - 32) / n;
+      for (let i = 0; i < n; i++) {
+        const x0 = 16 + step * (i + rnd(.2, .8)), xe = Math.min(W - 16, Math.max(16, x0 + rnd(-40, 40))), ye = rnd(T * .4, T - 34);
+        add(x0, x0 + rnd(-15, 15), xe + rnd(-15, 15), ye * rnd(.3, .5), ye * rnd(.7, .85), xe, ye, 0);
+      }
+    }
+    draw(performance.now());
+  };
+  const draw = now => {
+    const tt = now / 1000, grow = reduce ? 1 : Math.min(1, Math.max(0, (now - seenAt) / 1400));
+    for (const c of cables) {
+      const s = reduce ? 0 : Math.sin(tt * c.sp + c.ph) * c.amp;
+      const xe = c.xe + s * .9, ye = c.ye + Math.abs(s) * .15;
+      const d = `M${c.x0},-4 C${c.x1},${c.y1} ${c.x2 + s * .6},${c.y2} ${xe},${ye}`;
+      c.base.setAttribute('d', d); c.pulse.setAttribute('d', d);
+      if (!c.len) { c.len = c.base.getTotalLength(); c.base.style.strokeDasharray = c.len; c.pulse.style.strokeDasharray = `18 ${c.len + 40}`; }
+      c.base.style.strokeDashoffset = c.len * (1 - (1 - Math.pow(1 - grow, 3)));
+      const ang = Math.atan2(ye - c.y2, xe - (c.x2 + s * .6)) * 180 / Math.PI - 90;
+      c.plug.setAttribute('transform', `translate(${xe},${ye}) rotate(${ang})`);
+      c.plug.style.opacity = grow > .85 ? 1 : 0;
+      // pulso de señal: baja por el cable cada ~7 s
+      const cyc = 7, k = ((tt + c.delay) % cyc) / 1.6;
+      c.pulse.style.strokeDashoffset = k <= 1 && grow >= 1 ? 18 - k * (c.len + 18) : 18;
+    }
+  };
+  const loop = now => { draw(now); raf = visible ? requestAnimationFrame(loop) : 0; };
+  new IntersectionObserver(es => es.forEach(e => {
+    visible = e.isIntersecting;
+    if (visible) { if (!seenAt) seenAt = performance.now(); if (!raf) raf = requestAnimationFrame(loop); }
+  }), { threshold: .05 }).observe(sec);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(build, 200); });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(build);
+}
 }
 
 </script>
