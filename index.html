@@ -418,7 +418,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 /* ============================================================
    PLATO + TARJETA EN 3D (todo en el mismo espacio, con luz y sombras)
    ============================================================ */
-.drop{height:170vh;margin:0 calc(var(--pad)*-1) 30px}
+.drop{height:135vh;margin:0 calc(var(--pad)*-1) 30px}
 .drop__stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1100px;perspective-origin:50% 28%;
   --S:min(76vw,600px)}
 /* luz de arriba: cono suave + pileta de luz en la mesa */
@@ -898,7 +898,10 @@ const updDrops = () => {
     const r = d.el.getBoundingClientRect();
     if (r.bottom < -50 || r.top > H + 50) return;
     const S = d.scene.offsetWidth;
-    const f = reduce ? 1 : clamp(-r.top / (H * .7));
+    /* ya no sigue al scroll: cuando la escena llega arriba, cae y rompe en menos de un segundo */
+    if (!d.t0 && r.top <= H * .04) { d.t0 = performance.now(); playDrops(); }
+    if (d.t0 && r.top > H * .6) d.t0 = 0;    /* si volvés para arriba, se rearma */
+    const f = reduce ? 1 : d.t0 ? clamp((performance.now() - d.t0) / 560) : 0;
     /* la tarjeta arranca fuera de la pantalla, arriba, y cae en caída libre */
     const t = clamp(f / .42);                 /* cae con gravedad */
     const b = clamp((f - .42) / .58);         /* el plato se parte */
@@ -937,6 +940,12 @@ const updDrops = () => {
   });
 };
 
+let playing = false;
+const playDrops = () => {
+  if (playing) return; playing = true;
+  const loop = () => { updDrops(); if (drops.some(d => d.t0 && performance.now() - d.t0 < 600)) requestAnimationFrame(loop); else { playing = false; updDrops(); } };
+  requestAnimationFrame(loop);
+};
 let ticking = false;
 const onScroll = () => {
   const y = scrollY;
