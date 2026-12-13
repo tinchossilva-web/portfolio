@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silva Martín — Portfolio 2026</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="claude:search" content="Portfolio web de un estudiante de diseño industrial de Buenos Aires. Abre con un video en blanco y negro a pantalla completa y sigue con objetos, identidad, archivo de proyectos y contacto. Negro, blanco y cromo, con una tarjeta que cae y rompe un plato al scrollear.">
 <meta name="description" content="Silva Martín. Diseño industrial, Buenos Aires.">
 <meta property="og:title" content="Silva Martín — Portfolio 2026">
@@ -326,6 +329,8 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .cs__facts dd{margin:0;text-transform:none;letter-spacing:.01em;font-size:13px;overflow-wrap:anywhere}
 .cs__step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
 .cs__step--flip .cs__txt{order:2}
+.cs__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(28px,5vw,80px);align-items:start}
+.cs__steps .cs__txt h3{font-size:clamp(28px,2.8vw,44px)}
 .cs__block,.cs__final{display:grid;gap:clamp(24px,3vw,40px)}
 .cs__txt{display:grid;gap:16px;align-content:start;min-width:0}
 .cs__txt--wide{max-width:760px}
@@ -451,6 +456,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
   .drop__stage{--S:min(88vw,520px)}
   .pdet{grid-template-columns:1fr}
   .pcase .pdet{min-height:0}
+  .cs__steps{grid-template-columns:1fr}
   .cs__step{grid-template-columns:1fr}.cs__step--flip .cs__txt{order:0}
   .cs__facts{grid-template-columns:1fr 1fr}.cs__facts div:nth-child(3){padding-left:0;border-left:0}.cs__facts div:nth-child(n+3){border-top:1px solid var(--line)}
   .lc__tees{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -575,7 +581,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         <div class="pcard__img dark render"><video src="img/linterna-giro.mp4" poster="img/linterna.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Render girando de la linterna de cabeza para bomberos"></video></div>
         <div class="pcard__meta mono"><span>01</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Linterna de cabeza <em>para bomberos</em></h3>
-        <div class="pcard__story" hidden data-lead="Una linterna de cabeza para bomberos: se pone rápido, se maneja con guantes y sirve para distintas tareas.">
+        <div class="pcard__story" hidden data-lead="Una linterna de cabeza para bomberos que se pone rápido y se maneja con guantes.">
           <div class="cs">
             <dl class="cs__facts mono cs-rv">
               <div><dt>Materia</dt><dd>Diseño 1 · Cátedra Sanguinetti</dd></div>
@@ -583,73 +589,42 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
               <div><dt>Trabajo</dt><dd>Individual</dd></div>
               <div><dt>Entrega</dt><dd>Lámina A2 y render</dd></div>
             </dl>
-            <section class="cs__step">
+            <div class="cs__steps">
               <div class="cs__txt cs-rv">
                 <span class="cs__n mono">01 — Investigación</span>
-                <h3>De la lámpara de carburo <em>al LED</em></h3>
-                <p>Arranqué por la historia. Las primeras linternas de cabeza eran de carburo y las usaban los mineros a fines del 1800. Después llegaron las eléctricas, los focos más chicos y, más acá, el LED y las baterías recargables.</p>
-                <p>Después miré dónde se usan en serio: minería, trabajos eléctricos y rescate. En los tres hay oscuridad, humedad y poco margen de error.</p>
+                <h3>Del carburo <em>al LED</em></h3>
+                <p>Empecé por la historia, desde las lámparas de carburo de los mineros hasta el LED, y por dónde se usan hoy: minería, trabajos eléctricos y rescate.</p>
               </div>
-              <figure class="cs__fig cs-rv"><a href="img/case/linterna-investigacion.webp" target="_blank" rel="noopener"><img src="img/case/linterna-investigacion.webp" alt="Lámina de investigación: historia de la linterna de cabeza y contextos de uso" loading="lazy" width="1500" height="2120"></a></figure>
-            </section>
-            <section class="cs__step cs__step--flip">
               <div class="cs__txt cs-rv">
-                <span class="cs__n mono">02 — Experimentación</span>
+                <span class="cs__n mono">02 — Pruebas</span>
                 <h3>Probarla <em>en la cabeza</em></h3>
-                <p>Me puse distintas linternas y probé caminar, moverme y mirar para abajo. Con todo el peso adelante se cansa el cuello, y la luz directa encandila al que tenés enfrente.</p>
-                <p>También quedó claro lo bueno: las manos libres y la luz yendo adonde mirás.</p>
+                <p>Con todo el peso adelante se cansa el cuello y la luz encandila al que tenés enfrente. Lo bueno: manos libres y luz adonde mirás.</p>
               </div>
-              <figure class="cs__fig cs-rv"><a href="img/case/linterna-experimentacion.webp" target="_blank" rel="noopener"><img src="img/case/linterna-experimentacion.webp" alt="Lámina de experimentación con fotos de pruebas de uso" loading="lazy" width="1500" height="2120"></a></figure>
-            </section>
-            <section class="cs__step">
               <div class="cs__txt cs-rv">
                 <span class="cs__n mono">03 — El problema</span>
                 <h3>Qué necesita <em>un bombero</em></h3>
-                <p>En un rescate hay polvo, agua, calor y golpes. Se trabaja rápido, con guantes gruesos y muchas veces sin ver bien.</p>
-                <p>Con eso armé tres oportunidades: una linterna que se adapte sola al entorno, luces conectadas entre compañeros y un sistema por módulos.</p>
+                <p>Polvo, agua, calor y golpes. Se trabaja rápido, con guantes gruesos y muchas veces sin ver bien.</p>
               </div>
-              <figure class="cs__fig cs-rv"><a href="img/case/linterna-conclusiones.webp" target="_blank" rel="noopener"><img src="img/case/linterna-conclusiones.webp" alt="Lámina de conclusiones: problemas detectados y oportunidades de diseño" loading="lazy" width="1500" height="2120"></a></figure>
-            </section>
-            <section class="cs__block">
-              <div class="cs__txt cs__txt--wide cs-rv">
-                <span class="cs__n mono">04 — Bocetos y propuestas</span>
-                <h3>Tres caminos</h3>
-                <p>Dibujé tres propuestas a mano y después las pasé a digital, cada una con sus atributos, los problemas que encontré y lo que se podía mejorar. De ahí salió la versión final.</p>
-              </div>
-              <div class="cs__gal">
-                <a class="cs-rv" href="img/case/linterna-boceto-1.webp" target="_blank" rel="noopener"><img src="img/case/linterna-boceto-1.webp" alt="Boceto de la propuesta 1" loading="lazy" width="1400" height="990"></a>
-                <a class="cs-rv" href="img/case/linterna-boceto-3.webp" target="_blank" rel="noopener"><img src="img/case/linterna-boceto-3.webp" alt="Boceto de la propuesta 2" loading="lazy" width="1400" height="990"></a>
-                <a class="cs-rv" href="img/case/linterna-boceto-2.webp" target="_blank" rel="noopener"><img src="img/case/linterna-boceto-2.webp" alt="Boceto de la propuesta 3" loading="lazy" width="1400" height="990"></a>
-                <a class="cs-rv" href="img/case/linterna-propuesta-1.webp" target="_blank" rel="noopener"><img src="img/case/linterna-propuesta-1.webp" alt="Propuesta 1 en digital" loading="lazy" width="1400" height="990"></a>
-                <a class="cs-rv" href="img/case/linterna-propuesta-2.webp" target="_blank" rel="noopener"><img src="img/case/linterna-propuesta-2.webp" alt="Propuesta 2 en digital" loading="lazy" width="1400" height="990"></a>
-                <a class="cs-rv" href="img/case/linterna-propuesta-3.webp" target="_blank" rel="noopener"><img src="img/case/linterna-propuesta-3.webp" alt="Propuesta 3 en digital" loading="lazy" width="1400" height="990"></a>
-              </div>
-            </section>
-            <section class="cs__step cs__step--flip">
               <div class="cs__txt cs-rv">
-                <span class="cs__n mono">05 — Propuesta final</span>
+                <span class="cs__n mono">04 — Propuesta</span>
                 <h3>Una perilla grande <em>y listo</em></h3>
-                <p>La versión final es una vincha con banda protectora y elástico atrás. Se pone en un segundo y sirve igual para diestros y zurdos.</p>
-                <p>Todo se maneja con una sola perilla roja, grande para usarla con guantes ignífugos.</p>
+                <p>De tres propuestas salió una vincha con banda protectora y elástico atrás, que se pone en un segundo. Todo se maneja con una perilla roja pensada para usar con guantes.</p>
                 <div class="dial dial--knob cs-rv" data-dial>
                   <div class="dial__face" aria-hidden="true"><i class="dial__mark"></i></div>
                   <ol class="dial__opts mono"><li data-a="0">Frontal</li><li data-a="120">Lateral</li><li data-a="240">Off</li></ol>
                 </div>
               </div>
-              <figure class="cs__fig cs__fig--soft cs-rv"><a href="img/case/linterna-cabeza.webp" target="_blank" rel="noopener"><img src="img/case/linterna-cabeza.webp" alt="Render de la linterna puesta en una cabeza" loading="lazy" width="900" height="1074"></a></figure>
-            </section>
+            </div>
             <ul class="cs__specs cs-rv">
               <li><b data-count="3">3</b><span>LED para luz amplia</span></li>
               <li><b data-count="2">2</b><span>focos para luz concentrada</span></li>
               <li><b data-count="3">3</b><span>posiciones de la perilla</span></li>
               <li><b>USB-C</b><span>para cargarla</span></li>
             </ul>
-            <figure class="cs__wide cs-rv"><a href="img/case/linterna-partes.webp" target="_blank" rel="noopener"><img src="img/case/linterna-partes.webp" alt="Partes de la linterna: carga, elástico, doble focal, perilla, triple LED y banda protectora" loading="lazy" width="1600" height="781"></a></figure>
             <section class="cs__final">
               <div class="cs__txt cs__txt--wide cs-rv">
                 <span class="cs__n mono">Entrega final</span>
                 <h3>La lámina <em>que entregué</em></h3>
-                <p>Partes, secuencia de uso, momentos y características, todo en una A2.</p>
               </div>
               <figure class="cs__sheet cs-rv"><a href="img/case/linterna-lamina.webp" target="_blank" rel="noopener"><img src="img/case/linterna-lamina.webp" alt="Lámina final de la linterna de bomberos" loading="lazy" width="1700" height="2404"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
             </section>
@@ -657,10 +632,10 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         </div>
       </article>
       <article class="pcard" data-open tabindex="0" role="button">
-        <div class="pcard__img rev"><img src="img/case/rev-render.webp" alt="Render del módulo del revestimiento Umbra" loading="lazy" width="777" height="548"></div>
+        <div class="pcard__img dark render"><video src="img/umbra-giro.mp4" poster="img/umbra.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Render girando del módulo del revestimiento Umbra"></video></div>
         <div class="pcard__meta mono"><span>02</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Umbra <em>revestimiento de cartón</em></h3>
-        <div class="pcard__story" hidden data-lead="Un revestimiento de pared hecho con cartón que se tira, inspirado en las baldosas de Buenos Aires.">
+        <div class="pcard__story" hidden data-lead="Revestimiento de pared hecho con cartón descartado, inspirado en las baldosas porteñas.">
           <div class="cs">
             <dl class="cs__facts mono cs-rv">
               <div><dt>Materia</dt><dd>Diseño 1 · Cátedra Sanguinetti</dd></div>
@@ -668,73 +643,40 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
               <div><dt>Trabajo</dt><dd>En dupla</dd></div>
               <div><dt>Créditos</dt><dd>Silva Martín y Ulises Borakievich</dd></div>
             </dl>
-            <figure class="cs__wide cs-rv"><a href="img/case/rev-ambiente.webp" target="_blank" rel="noopener"><img src="img/case/rev-ambiente.webp" alt="Fotomontaje del revestimiento Umbra en un living" loading="lazy" width="1600" height="702"></a></figure>
-            <section class="cs__step">
+            <div class="cs__steps">
               <div class="cs__txt cs-rv">
                 <span class="cs__n mono">01 — El material</span>
-                <h3>Hacer material <em>con lo que se tira</em></h3>
-                <p>El cuatrimestre arrancó investigando materiales. Nos quedamos con el cartón corrugado: lo trituramos, lo dejamos una hora en remojo y lo mezclamos con maicena, gelatina sin sabor y agua caliente. Después, dos horas y media de horno a 120°.</p>
-                <p>Las primeras muestras salían duras por fuera pero húmedas y quebradizas por dentro, y costaba sacarlas del molde. Eso marcó todo lo que vino después.</p>
+                <h3>Material <em>con lo que se tira</em></h3>
+                <p>Cartón corrugado triturado, en remojo, mezclado con maicena, gelatina y agua caliente, y después al horno. Las cajas las juntábamos de estaciones de servicio y supermercados del barrio.</p>
+                <ul class="cs__recipe mono">
+                  <li><b data-count="75">75</b><i>ml</i><span>agua caliente</span></li>
+                  <li><b data-count="40">40</b><i>g</i><span>maicena</span></li>
+                  <li><b data-count="25">25</b><i>g</i><span>carbón</span></li>
+                  <li><b data-count="20">20</b><i>g</i><span>cartón</span></li>
+                  <li><b data-count="4">4</b><i>g</i><span>gelatina</span></li>
+                </ul>
               </div>
-              <figure class="cs__fig cs-rv"><a href="img/case/rev-material-carton.webp" target="_blank" rel="noopener"><img src="img/case/rev-material-carton.webp" alt="Ficha del material: cartón corrugado, ingredientes, proceso y variaciones" loading="lazy" width="1500" height="1061"></a></figure>
-            </section>
-            <section class="cs__step cs__step--flip">
               <div class="cs__txt cs-rv">
-                <span class="cs__n mono">02 — Rastro y receta</span>
-                <h3>De dónde sale <em>el cartón</em></h3>
-                <p>Juntábamos todos los días cajas limpias y secas que tiraban estaciones de servicio y supermercados del barrio. Siempre conseguimos más de lo que hacía falta.</p>
-                <p>Con varias pruebas llegamos a una receta por módulo. El carbón le da el gris y la textura.</p>
-              </div>
-              <ul class="cs__recipe mono cs-rv">
-                <li><b data-count="75">75</b><i>ml</i><span>agua caliente</span></li>
-                <li><b data-count="40">40</b><i>g</i><span>maicena</span></li>
-                <li><b data-count="25">25</b><i>g</i><span>carbón</span></li>
-                <li><b data-count="20">20</b><i>g</i><span>cartón</span></li>
-                <li><b data-count="4">4</b><i>g</i><span>gelatina</span></li>
-              </ul>
-            </section>
-            <section class="cs__step">
-              <div class="cs__txt cs-rv">
-                <span class="cs__n mono">03 — La idea</span>
+                <span class="cs__n mono">02 — La idea</span>
                 <h3>Las baldosas porteñas, <em>en la pared</em></h3>
-                <p>Tomamos la geometría de las baldosas clásicas de Buenos Aires y probamos tres motivos, cada uno con su trama. Un mismo módulo, girado, arma dibujos distintos.</p>
-                <p>La idea era cruzar algo muy de la ciudad con el aprovechamiento del descarte.</p>
+                <p>Tomamos la geometría de las baldosas clásicas de Buenos Aires. Un mismo módulo, girado, arma tramas distintas.</p>
                 <div class="trama cs-rv" data-trama aria-hidden="true"></div>
               </div>
-              <figure class="cs__fig cs-rv"><a href="img/case/rev-opciones.webp" target="_blank" rel="noopener"><img src="img/case/rev-opciones.webp" alt="Tres opciones de motivo y trama" loading="lazy" width="1500" height="1061"></a></figure>
-            </section>
-            <section class="cs__block">
-              <div class="cs__txt cs__txt--wide cs-rv">
-                <span class="cs__n mono">04 — Molde y contramolde</span>
-                <h3>El problema <em>era el relleno</em></h3>
-                <p>Imprimimos los moldes en 3D. El módulo macizo tardaba mucho en secar, se llenaba de hongos y gastaba mucho material.</p>
-                <p>Lo resolvimos con un contramolde con agujeros para que respire. Le sacamos material en una zona que no cambia cómo se ve: seca más rápido, sale más barato y no aparecen hongos ni se tuerce.</p>
-              </div>
-              <ul class="cs__specs cs-rv">
-                <li><b data-count="35">35</b><span>% menos material por módulo</span></li>
-                <li><b data-count="95">95</b><span>mm de lado</span></li>
-                <li><b data-count="30">30</b><span>mm de alto</span></li>
-              </ul>
-              <div class="cs__gal">
-                <a class="cs-rv" href="img/case/rev-molde-material.webp" target="_blank" rel="noopener"><img src="img/case/rev-molde-material.webp" alt="Molde impreso y primeras piezas" loading="lazy" width="1500" height="1061"></a>
-                <a class="cs-rv" href="img/case/rev-molderia.webp" target="_blank" rel="noopener"><img src="img/case/rev-molderia.webp" alt="Moldería: molde y contramolde" loading="lazy" width="1500" height="1061"></a>
-                <a class="cs-rv" href="img/case/rev-pruebas.webp" target="_blank" rel="noopener"><img src="img/case/rev-pruebas.webp" alt="Pruebas del módulo y de la trama" loading="lazy" width="1500" height="1061"></a>
-              </div>
-            </section>
-            <section class="cs__step cs__step--flip">
               <div class="cs__txt cs-rv">
-                <span class="cs__n mono">05 — Resultado</span>
-                <h3>Umbra</h3>
-                <p>Un módulo cuadrado con un motivo en relieve que arma la trama cuando se juntan. Probamos cómo queda en ambientes reales con fotomontajes.</p>
+                <span class="cs__n mono">03 — Molde y contramolde</span>
+                <h3>El problema <em>era el relleno</em></h3>
+                <p>El módulo macizo tardaba en secar, criaba hongos y gastaba mucho material. Con un contramolde le sacamos material donde no se ve: seca más rápido, sale más barato y no se tuerce.</p>
               </div>
-              <figure class="cs__fig cs-rv"><a href="img/case/rev-vistas.webp" target="_blank" rel="noopener"><img src="img/case/rev-vistas.webp" alt="Vistas del módulo, molde y secuencia de uso" loading="lazy" width="1500" height="1061"></a></figure>
-            </section>
-            <figure class="cs__wide cs-rv"><a href="img/case/rev-fotomontajes.webp" target="_blank" rel="noopener"><img src="img/case/rev-fotomontajes.webp" alt="Fotomontajes del revestimiento" loading="lazy" width="1500" height="498"></a></figure>
+            </div>
+            <ul class="cs__specs cs-rv">
+              <li><b data-count="35">35</b><span>% menos material por módulo</span></li>
+              <li><b data-count="95">95</b><span>mm de lado</span></li>
+              <li><b data-count="30">30</b><span>mm de alto</span></li>
+            </ul>
             <section class="cs__final">
               <div class="cs__txt cs__txt--wide cs-rv">
                 <span class="cs__n mono">Entrega final</span>
                 <h3>La lámina <em>que entregamos</em></h3>
-                <p>Idea, receta, rastro, evolución de las muestras, secuencia de uso, detalles y medidas.</p>
               </div>
               <figure class="cs__sheet cs-rv"><a href="img/case/rev-lamina.webp" target="_blank" rel="noopener"><img src="img/case/rev-lamina.webp" alt="Lámina final del revestimiento Umbra" loading="lazy" width="1700" height="2405"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
             </section>
@@ -753,59 +695,37 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
               <div><dt>Trabajo</dt><dd>En grupo</dd></div>
               <div><dt>Entrega</dt><dd>Lámina, planos y render</dd></div>
             </dl>
-            <section class="cs__block">
-              <div class="cs__txt cs__txt--wide cs-rv">
+            <div class="cs__steps">
+              <div class="cs__txt cs-rv">
                 <span class="cs__n mono">01 — Análisis</span>
                 <h3>Mirar jarras <em>que ya existen</em></h3>
-                <p>Empezamos analizando jarras de todo tipo: silueta, forma, material, zona de agarre y capacidad.</p>
-                <p>Después, el uso: cómo se agarra, se levanta y se inclina para servir, paso a paso. La conclusión fue simple: todo pasa entre el agarre y el pico.</p>
+                <p>Analizamos forma, material, agarre y capacidad, y cómo se usan al servir. Todo pasa entre el agarre y el pico.</p>
               </div>
-              <div class="cs__gal cs__gal--2">
-                <a class="cs-rv" href="img/case/jarra-analisis-1.webp" target="_blank" rel="noopener"><img src="img/case/jarra-analisis-1.webp" alt="Análisis morfológico de jarras existentes" loading="lazy" width="1191" height="842"></a>
-                <a class="cs-rv" href="img/case/jarra-analisis-2.webp" target="_blank" rel="noopener"><img src="img/case/jarra-analisis-2.webp" alt="Análisis funcional y secuencia de uso de una jarra" loading="lazy" width="1191" height="842"></a>
-              </div>
-            </section>
-            <section class="cs__step">
               <div class="cs__txt cs-rv">
                 <span class="cs__n mono">02 — La forma</span>
                 <h3>Vidrio con una curva <em>para la mano</em></h3>
-                <p>El cuerpo es un cilindro de vidrio con una curva hacia adentro justo donde va la mano. Arriba y abajo lo contienen dos anillos de metal.</p>
-                <p>El de abajo además hace de apoyo, así el vidrio no toca la mesa.</p>
+                <p>Un cilindro de vidrio que se curva donde va la mano, entre dos anillos de metal. El de abajo hace de apoyo para que el vidrio no toque la mesa.</p>
                 <ul class="cs__specs cs__specs--in">
                   <li><b data-count="120">120</b><span>mm de diámetro</span></li>
                   <li><b data-count="251">251</b><span>mm de alto</span></li>
-                  <li><b data-count="30">30</b><span>mm de base metálica</span></li>
                 </ul>
               </div>
-              <figure class="cs__fig cs-rv"><a href="img/case/jarra-render.webp" target="_blank" rel="noopener"><img src="img/case/jarra-render.webp" alt="Render de la jarra de vidrio con anillos de metal" loading="lazy" width="831" height="975"></a></figure>
-            </section>
-            <section class="cs__step cs__step--flip">
               <div class="cs__txt cs-rv">
                 <span class="cs__n mono">03 — La tapa</span>
                 <h3>Girar <em>para elegir</em></h3>
-                <p>La tapa gira y tiene tres posiciones. Cerrada, para guardarla o llevarla sin que se derrame. Abierta, para un chorro amplio. Y con ranuras, que hacen de filtro y retienen lo sólido.</p>
+                <p>Tres posiciones: cerrada para guardarla, abierta para un chorro amplio y con ranuras para filtrar lo sólido.</p>
                 <div class="dial dial--lid cs-rv" data-dial>
                   <div class="dial__face" aria-hidden="true"><i class="dial__mark"></i><i class="dial__slots"></i></div>
                   <ol class="dial__opts mono"><li data-a="0">Cerrada</li><li data-a="-90">Abierta</li><li data-a="90">Filtro</li></ol>
                 </div>
               </div>
-              <figure class="cs__fig cs__fig--dark cs-rv"><a href="img/case/jarra-secuencia.webp" target="_blank" rel="noopener"><img src="img/case/jarra-secuencia.webp" alt="Secuencia de uso de la tapa giratoria" loading="lazy" width="1303" height="983"></a></figure>
-            </section>
-            <section class="cs__block">
-              <div class="cs__txt cs__txt--wide cs-rv">
-                <span class="cs__n mono">04 — Detalles</span>
-                <h3>Cada parte <em>con su función</em></h3>
-                <p>Unión de vidrio y metal con adhesivo transparente, un pico de vidrio integrado para servir con precisión y una base de metal que le da estabilidad.</p>
-              </div>
-              <figure class="cs__wide cs-rv"><a href="img/case/jarra-detalles.webp" target="_blank" rel="noopener"><img src="img/case/jarra-detalles.webp" alt="Despiece con los detalles de la jarra" loading="lazy" width="1600" height="800"></a></figure>
-            </section>
+            </div>
             <section class="cs__final">
               <div class="cs__txt cs__txt--wide cs-rv">
                 <span class="cs__n mono">Entrega final</span>
                 <h3>La lámina <em>que entregamos</em></h3>
-                <p>Render, vistas con medidas, secuencia de uso y detalles.</p>
               </div>
-              <figure class="cs__sheet cs-rv"><a href="img/case/jarra-lamina.webp" target="_blank" rel="noopener"><img src="img/case/jarra-lamina.webp" alt="Lámina final de la jarra con asa" loading="lazy" width="1700" height="2267"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+              <figure class="cs__sheet cs-rv"><a href="img/case/jarra-lamina.webp" target="_blank" rel="noopener"><img src="img/case/jarra-lamina.webp" alt="Lámina final de la jarra" loading="lazy" width="1700" height="2267"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
             </section>
           </div>
         </div>
