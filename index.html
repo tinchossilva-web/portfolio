@@ -1290,9 +1290,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 /* LATE CALL: rastro de fotos que sigue al mouse en la portada del archivo */
 const lcHero = $('.sheet__hero', lcDetail);
 if (lcHero && !reduce) {
-  const pics = ['01_late-call_escalera-duo', '04_late-call_remera-frente', '09_poster_missing-afiches', '05_late-call_cruce', '11_producto_logo-espalda',
-    '13_late-call_diario-sillon', '08_late-call_diario', '12_producto_logo-detalle', '10_poster_missing-en-mano', '06_mood_bajada-subte', '14_late-call_duo-columna', '07_cierre_pared-gris']
-    .map(n => `img/fotos/${n}.webp`);
+  const pics = Array.from({ length: 10 }, (_, i) => `img/rastro/lc-${String(i + 1).padStart(2, '0')}.webp`);   /* fotos editadas en Lightroom (álbum AME 2) */
   let k = 0, lx = 0, ly = 0, loaded = false;
   lcHero.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
