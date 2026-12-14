@@ -1290,7 +1290,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 /* LATE CALL: rastro de fotos que sigue al mouse en la portada del archivo */
 const lcHero = $('.sheet__hero', lcDetail);
 if (lcHero && !reduce) {
-  const pics = Array.from({ length: 8 }, (_, i) => `img/rastro/lc-${String(i + 1).padStart(2, '0')}.webp`);   /* fotos editadas en Lightroom (álbum AME 2) */
+  const pics = Array.from({ length: 9 }, (_, i) => `img/rastro/lc-${String(i + 1).padStart(2, '0')}.webp`);   /* fotos editadas en Lightroom (álbum AME 2) */
   let k = 0, lx = 0, ly = 0, loaded = false;
   lcHero.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
