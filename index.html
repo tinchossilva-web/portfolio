@@ -882,11 +882,11 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
     <!-- fotos: solo las mejores -->
       <div class="lc__photos">
-        <figure class="lcp lcp--a" data-lc-anim style="--i:0"><img src="img/fotos/01_late-call_escalera-duo.webp" alt="Dos chicos sentados en una escalera con remeras Late Call" loading="lazy" width="825" height="1100"><figcaption class="mono"><span>01</span><span>Escalera</span></figcaption></figure>
-        <figure class="lcp" data-lc-anim style="--i:1"><img src="img/fotos/09_poster_missing-afiches.webp" alt="Afiches MISSING de Late Call en el piso" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>02</span><span>MISSING · afiches</span></figcaption></figure>
-        <figure class="lcp" data-lc-anim style="--i:2"><img src="img/fotos/10_poster_missing-en-mano.webp" alt="Afiche MISSING sostenido en la mano" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>03</span><span>MISSING · afiche</span></figcaption></figure>
-        <figure class="lcp" data-lc-anim style="--i:3"><img src="img/fotos/13_late-call_diario-sillon.webp" alt="Chica leyendo el diario Late Call en un sillón" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>04</span><span>Diario Late Call</span></figcaption></figure>
-        <figure class="lcp" data-lc-anim style="--i:4"><img src="img/fotos/14_late-call_duo-columna.webp" alt="Dos personas apoyadas en una columna con ropa Late Call" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>05</span><span>Dúo</span></figcaption></figure>
+        <figure class="lcp lcp--a" data-lc-anim style="--i:0"><img src="img/fotos/lc-galeria-1.webp" alt="Dos chicos sentados en una escalera con remeras Late Call" loading="lazy" width="825" height="1100"><figcaption class="mono"><span>01</span><span>Escalera</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:1"><img src="img/fotos/lc-galeria-2.webp" alt="Chica con remera blanca sosteniendo un afiche MISSING de Late Call" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>02</span><span>MISSING · afiche</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:2"><img src="img/fotos/lc-galeria-3.webp" alt="Chica de espaldas pegando un afiche MISSING en una persiana" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>03</span><span>MISSING · persiana</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:3"><img src="img/fotos/lc-galeria-4.webp" alt="Chico leyendo el diario Late Call sentado en un banco" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>04</span><span>Diario Late Call</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:4"><img src="img/fotos/lc-galeria-5.webp" alt="Dos personas junto a una columna con ropa Late Call" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>05</span><span>Dúo</span></figcaption></figure>
       </div>
 
     <!-- prendas -->
@@ -1290,7 +1290,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 /* LATE CALL: rastro de fotos que sigue al mouse en la portada del archivo */
 const lcHero = $('.sheet__hero', lcDetail);
 if (lcHero && !reduce) {
-  const pics = Array.from({ length: 9 }, (_, i) => `img/rastro/lc-${String(i + 1).padStart(2, '0')}.webp`);   /* fotos editadas en Lightroom (álbum AME 2) */
+  const pics = Array.from({ length: 14 }, (_, i) => `img/rastro/lc-${String(i + 1).padStart(2, '0')}.webp`);   /* fotos editadas en Lightroom (álbum AME 2) */
   let k = 0, lx = 0, ly = 0, loaded = false;
   lcHero.addEventListener('pointermove', e => {
     if (e.pointerType !== 'mouse') return;
