@@ -1,26 +1,34 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-AR">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Silva Martín — Portfolio 2026</title>
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="claude:search" content="Portfolio web de un estudiante de diseño industrial de Buenos Aires. Abre con un video en blanco y negro a pantalla completa y sigue con objetos, identidad, archivo de proyectos y contacto. Negro, blanco y cromo, con una tarjeta que cae y rompe un plato al scrollear.">
-<meta name="description" content="Silva Martín. Diseño industrial, Buenos Aires.">
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+<meta name="description" content="Silva Martín, estudiante de Diseño Industrial en FADU-UBA. Objetos, identidad de marca, contenido y esta web. Buenos Aires.">
+<!-- URL pública (las redes necesitan direcciones completas) -->
+<link rel="canonical" href="https://silvadesign.vercel.app/">
+<meta property="og:url" content="https://silvadesign.vercel.app/">
 <meta property="og:title" content="Silva Martín — Portfolio 2026">
-<meta property="og:description" content="Diseño industrial, Buenos Aires.">
+<meta property="og:description" content="Diseño industrial, Buenos Aires. Objetos, identidad y contenido.">
 <meta property="og:type" content="website">
-<meta property="og:image" content="img/vista-previa.jpg">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="https://silvadesign.vercel.app/img/vista-previa.jpg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="800">
 <meta property="og:image:alt" content="Retrato de Silva Martín">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://silvadesign.vercel.app/img/vista-previa.jpg">
+<meta name="theme-color" content="#070707">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Martín Alejo Silva","alternateName":"Silva Martín","jobTitle":"Estudiante de Diseño Industrial","knowsAbout":["Diseño industrial","Identidad de marca","Modelado 3D","Impresión 3D","Diseño web"],"alumniOf":{"@type":"CollegeOrUniversity","name":"FADU — Universidad de Buenos Aires"},"address":{"@type":"PostalAddress","addressLocality":"Buenos Aires","addressCountry":"AR"},"email":"mailto:tinchossilva@gmail.com","url":"https://silvadesign.vercel.app/","sameAs":["https://www.instagram.com/tinchossilva/","https://www.behance.net/tinchosilva1","https://www.linkedin.com/in/silva-martin/","https://www.youtube.com/@TheBlueprintLabb"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<script>(function(){var t;try{t=localStorage.getItem('ms-theme')}catch(e){}if(!t){var h=+new Date().toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:'America/Argentina/Buenos_Aires'});t=(h>=7&&h<19)?'day':'night'}document.documentElement.dataset.theme=t})();</script>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="video/poster-portada.jpg">
+<script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('ms-theme')}catch(e){}if(!t){var h=+new Date().toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:'America/Argentina/Buenos_Aires'});t=(h>=7&&h<19)?'day':'night'}document.documentElement.dataset.theme=t})();</script>
 <style>
 /* ============================================================
    SILVA MARTÍN — PORTFOLIO (negro · blanco · cromo)
@@ -48,7 +56,7 @@ body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16p
   transition:background-color .9s var(--soft),color .9s var(--soft)}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 .mono{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
 .serif,em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
 em{color:var(--dim)}
@@ -111,12 +119,12 @@ em{color:var(--dim)}
 
 /* ---------- COMÚN ---------- */
 section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
-.sec-label{color:var(--dim);margin-bottom:40px;display:flex;align-items:center;gap:12px}
+.sec-label{font:inherit;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--dim);margin-bottom:40px;display:flex;align-items:center;gap:12px}
 .sec-label::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--chrome-x)}
 .big-serif{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,88px);line-height:1.02;letter-spacing:-.02em;max-width:16ch}
 /* aparecer al scrollear: de borroso a nítido, nada sube desde abajo */
-[data-reveal]{opacity:0;filter:blur(10px);transition:opacity 1s var(--soft),filter 1s var(--soft)}
-[data-reveal].in{opacity:1;filter:none}
+.js [data-reveal]{opacity:0;filter:blur(10px);transition:opacity 1s var(--soft),filter 1s var(--soft)}
+.js [data-reveal].in{opacity:1;filter:none}
 
 /* ---------- PORTADA CON VIDEO ---------- */
 .hero{position:relative;height:100svh;min-height:560px;padding:0;overflow:hidden;background:#070707;color:#f1f0ec}
@@ -128,14 +136,33 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .hero__title{font-weight:900;text-transform:uppercase;letter-spacing:-.055em;line-height:.84;font-size:clamp(50px,9.4vw,172px);display:flex;flex-wrap:wrap;column-gap:.22em}
 .hero__title .line{position:relative;display:block;overflow:hidden;padding:.2em .04em .06em;margin-top:-.2em}
 .hero__title .split{display:inline-block}
-/* letras: con el puntero cerca se vuelven contorno (--h lo pone el JS) y una luz lenta las recorre */
-.hero__title .ch{--h:0;display:inline-block;padding-top:.22em;margin-top:-.22em;
-  color:rgb(255 255 255 / calc(1 - var(--h)));-webkit-text-stroke:calc(var(--h) * 1.6px) #fff}
-.ready .hero__title .ch{animation:heroGlow 11s linear calc(.8s + var(--gi,0) * .3s) infinite}
+/* letras: entran "impresas en 3D" — primero el contorno (como el modelo), después capa por capa
+   de abajo hacia arriba con una boquilla cromada, y al final se alisan. Con el puntero cerca
+   se vuelven contorno otra vez (--h lo pone el JS). */
+.hero__title .ch{--h:0;position:relative;display:inline-block;padding-top:.22em;margin-top:-.22em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.42)}
+.hero__title .ch::after{content:attr(data-c);position:absolute;left:0;top:0;padding-top:inherit;pointer-events:none;
+  -webkit-text-stroke:0;color:transparent;-webkit-background-clip:text;background-clip:text;
+  background-image:repeating-linear-gradient(180deg,#fff 0 .05em,rgba(255,255,255,.5) .05em .066em);
+  clip-path:inset(100% 0 0 0);transition:opacity .8s var(--soft)}
+.hero__title .ch::before{content:"";position:absolute;left:-.03em;right:-.03em;top:100%;height:3px;margin-top:-1.5px;border-radius:2px;pointer-events:none;
+  background:var(--chrome-x);background-size:200% 100%;box-shadow:0 0 14px 2px rgba(255,255,255,.55);opacity:0}
+.hero.printing .ch{animation:heroWire .7s var(--soft) calc(var(--gi) * .04s) both}
+.hero.printing .ch::after{animation:heroPrint .95s steps(16,end) var(--d) both}
+.hero.printing .ch::before{animation:heroNozzle .95s linear var(--d) both}
+@keyframes heroWire{from{-webkit-text-stroke-color:rgba(255,255,255,0)}}
+@keyframes heroPrint{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes heroNozzle{0%{top:100%;opacity:0}4%{top:96%;opacity:1}94%{top:.22em;opacity:1}100%{top:.22em;opacity:0}}
+/* impresa: relleno liso, las capas se desvanecen */
+.hero.printed .ch{color:rgb(255 255 255 / calc(1 - var(--h)));-webkit-text-stroke:calc(var(--h) * 1.6px) #fff}
+.hero.printed .ch::after{clip-path:none;opacity:0}
+.hero.printed .ch{animation:heroGlow 11s linear calc(.8s + var(--gi,0) * .3s) infinite}
 @keyframes heroGlow{
   0%{text-shadow:0 0 0 rgba(255,255,255,0),0 0 0 rgba(255,255,255,0)}
   6%{text-shadow:0 0 10px rgba(255,255,255,.95),0 0 26px rgba(255,255,255,.55)}
   13%,100%{text-shadow:0 0 0 rgba(255,255,255,0),0 0 0 rgba(255,255,255,0)}}
+.js .hero__meta{opacity:0;filter:blur(6px);transition:opacity 1s var(--soft),filter 1s var(--soft)}
+.js .hero.printed .hero__meta{opacity:1;filter:none}
 .hero__meta{display:flex;gap:10px;flex-wrap:wrap;color:rgba(241,240,236,.75)}
 .hero__meta span{border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:5px 9px}
 
@@ -227,9 +254,11 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .work__head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vh,32px)}
 .work__head .sec-label{margin:0}
 .work__count{background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.work__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(14px,2vw,24px)}
+/* 6 columnas: 3 tarjetas por fila (2 c/u) */
+.work__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(14px,2vw,24px)}
+.work__grid .pcard{grid-column:span 2}
 .work__grid .pcard--wide{grid-column:span 2}
-.work__grid .pcard--wide .pcard__img{aspect-ratio:1.66}
+.work__grid .pcard--wide .pcard__img{aspect-ratio:4/5}
 .work__grid .pcard--wide .pcard__img img{object-position:50% 60%}
 
 .pcard{display:flex;flex-direction:column;gap:12px;user-select:none;cursor:pointer;outline:none}
@@ -258,7 +287,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .pcard:focus-visible .pcard__img{outline:2px solid var(--ink);outline-offset:4px}
 /* borde cromado que aparece al pasar por una tarjeta */
 .work__grid .pcard__img::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
-  background:var(--chrome-x);background-size:240% 240%;background-position:0 0;
+  background:radial-gradient(180px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.95),transparent 70%),var(--chrome-x);background-size:100% 100%,240% 240%;background-position:0 0;
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
   opacity:0;transition:opacity .45s var(--soft),background-position 1.2s var(--ease)}
 .work__grid .pcard:hover .pcard__img::before,.work__grid .pcard:focus-visible .pcard__img::before{opacity:1;background-position:100% 100%}
@@ -319,19 +348,14 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .cs{display:grid;gap:clamp(56px,9vw,120px)}
 .cs-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--soft),transform .9s var(--ease)}
 .cs-rv.in{opacity:1;transform:none}
-.cs__gal > .cs-rv:nth-child(2),.cs__specs.cs-rv li:nth-child(2){transition-delay:.1s}
-.cs__gal > .cs-rv:nth-child(3){transition-delay:.2s}
-.cs__gal > .cs-rv:nth-child(4){transition-delay:.05s}.cs__gal > .cs-rv:nth-child(5){transition-delay:.15s}.cs__gal > .cs-rv:nth-child(6){transition-delay:.25s}
 .cs__facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cs__facts div{padding:18px 18px 18px 0;display:grid;gap:6px;min-width:0}
 .cs__facts div + div{padding-left:18px;border-left:1px solid var(--line)}
 .cs__facts dt{color:var(--dim);font-size:11px}
 .cs__facts dd{margin:0;text-transform:none;letter-spacing:.01em;font-size:13px;overflow-wrap:anywhere}
-.cs__step{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
-.cs__step--flip .cs__txt{order:2}
 .cs__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(28px,5vw,80px);align-items:start}
 .cs__steps .cs__txt h3{font-size:clamp(28px,2.8vw,44px)}
-.cs__block,.cs__final{display:grid;gap:clamp(24px,3vw,40px)}
+.cs__final{display:grid;gap:clamp(24px,3vw,40px)}
 .cs__txt{display:grid;gap:16px;align-content:start;min-width:0}
 .cs__txt--wide{max-width:760px}
 .cs__n{color:var(--dim);font-size:12px;display:flex;align-items:center;gap:12px}
@@ -339,17 +363,20 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .cs__txt h3{margin:0;font-weight:900;letter-spacing:-.045em;line-height:.95;font-size:clamp(32px,3.6vw,56px)}
 .cs__txt h3 em{font-weight:400;letter-spacing:-.01em}
 .cs__txt p{margin:0;color:var(--dim);font-size:17px;line-height:1.6;max-width:52ch}
-.cs__fig,.cs__wide,.cs__sheet{margin:0;min-width:0}
-.cs__fig a,.cs__wide a,.cs__sheet a,.cs__gal a{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
-.cs__fig img,.cs__wide img,.cs__sheet img,.cs__gal img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease)}
-.cs__fig a:hover img,.cs__wide a:hover img,.cs__gal a:hover img{transform:scale(1.025)}
-.cs__fig img{max-height:78vh;object-fit:contain}
-.cs__fig--dark a{background:#000}
-.cs__fig--soft a{background:#d6d6d6}
-.cs__gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
-.cs__gal--2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.cs__sheet{margin:0;min-width:0}
+.cs__sheet a{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+.cs__sheet img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease)}
 .cs__sheet{width:min(100%,900px);justify-self:center;display:grid;gap:12px;text-align:center}
 .cs__sheet figcaption{color:var(--dim);font-size:11px}
+.cs__duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+@media (max-width:700px){.cs__duo{grid-template-columns:1fr}}
+.cs__photo{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.cs__photo img{display:block;width:100%;height:auto}
+.cs__plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cs__plans a{display:grid;place-items:center;aspect-ratio:1/1;padding:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cs__plans img{width:100%;height:100%;object-fit:contain;transition:transform .8s var(--ease)}
+.cs__plans a:hover img{transform:scale(1.04)}
+.cs__plans span{display:block;margin-top:6px;color:var(--dim);font-size:11px;text-align:center}
 .cs__specs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line)}
 .cs__specs li{display:grid;gap:6px;padding:20px 16px 4px 0;min-width:0}
 .cs__specs b{font-weight:900;letter-spacing:-.05em;line-height:1;font-size:clamp(40px,4.4vw,68px);background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -385,8 +412,16 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 /* ============================================================
    LATE CALL — archivo de marca
    ============================================================ */
-.sheet__hero{display:grid;gap:16px;margin-bottom:clamp(30px,5vh,60px)}
+.sheet__hero{position:relative;display:grid;gap:16px;align-content:center;margin-bottom:clamp(30px,5vh,60px);
+  min-height:min(72vh,680px);border-radius:var(--r);overflow:hidden;isolation:isolate}
+.sheet__hero > *{position:relative;z-index:1}
 .sheet__hero p{color:var(--dim)}
+.sheet__hero .lc__intro{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--ink);max-width:44ch}
+.lc__hint{display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.lc__hint{display:block}}
+/* rastro de fotos: aparecen donde pasa el mouse y se desvanecen */
+.lc__trail{position:absolute;z-index:0;left:0;top:0;width:clamp(120px,13vw,190px);aspect-ratio:3/4;object-fit:cover;border-radius:8px;
+  pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.35);will-change:transform,opacity}
 .sheet__mark{width:min(100%,900px);height:auto}
 [data-theme=night] .sheet__mark{filter:invert(1)}
 /* las piezas aparecen cuando entran en pantalla; los loops corren solo si se ven */
@@ -446,7 +481,13 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 /* ============================================================
    RESPONSIVE
    ============================================================ */
-@media (max-width:1000px){.work__grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:1000px){
+  .work__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work__grid .pcard{grid-column:span 1}
+  .work__grid .pcard:first-child,.work__grid .pcard:last-child{grid-column:span 2}
+  .work__grid .pcard:last-child .pcard__img{aspect-ratio:1.66}
+  .work__grid .pcard:first-child .pcard__img{aspect-ratio:1.66}
+}
 @media (max-width:900px){
   .hud__nav{display:none}
   .menu-btn{display:inline-flex}
@@ -457,7 +498,6 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
   .pdet{grid-template-columns:1fr}
   .pcase .pdet{min-height:0}
   .cs__steps{grid-template-columns:1fr}
-  .cs__step{grid-template-columns:1fr}.cs__step--flip .cs__txt{order:0}
   .cs__facts{grid-template-columns:1fr 1fr}.cs__facts div:nth-child(3){padding-left:0;border-left:0}.cs__facts div:nth-child(n+3){border-top:1px solid var(--line)}
   .lc__tees{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -472,14 +512,15 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
   .lc__grid{grid-template-columns:1fr 1fr}.lct:first-child{grid-column:1 / -1}
 }
 @media (max-width:560px){
-  .work__grid{grid-template-columns:1fr}.work__grid .pcard--wide{grid-column:auto}.work__grid .pcard--wide .pcard__img{aspect-ratio:4/5}
-  .cs__gal{grid-template-columns:1fr 1fr}.cs__gal--2{grid-template-columns:1fr}.cs__txt p{font-size:16px}
+  .work__grid{grid-template-columns:1fr}.work__grid .pcard,.work__grid .pcard:first-child,.work__grid .pcard--wide{grid-column:auto}
+  .work__grid .pcard--wide .pcard__img,.work__grid .pcard:first-child .pcard__img{aspect-ratio:4/5}
+  .cs__txt p{font-size:16px}
 }
 @media (max-width:480px){.eps{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
-  [data-reveal]{opacity:1;filter:none}
+  .js [data-reveal],.js .hero__meta{opacity:1;filter:none}
   [data-lc-anim],.a-rise,.cs-rv{opacity:1;transform:none}
   .contact__title .jl{transform:none}
   .scrollbar{display:none}
@@ -498,7 +539,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     <a href="#trabajos">Trabajos</a>
     <a href="#contacto">Contacto</a>
   </nav>
-  <button class="theme" id="themeToggle" aria-label="Cambiar a modo día o noche">
+  <button class="theme" id="themeToggle" aria-label="Cambiar de modo">
     <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
     <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
   </button>
@@ -522,7 +563,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
   <!-- PORTADA: video -->
   <section class="hero" id="inicio">
-    <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="auto" poster="video/poster-portada.jpg" aria-hidden="true"></video>
+    <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="video/poster-portada.jpg" aria-hidden="true"></video>
     <div class="hero__text">
       <p class="hero__kicker serif">Portfolio</p>
       <h1 class="hero__title"><span class="line"><span class="split">Silva</span></span><span class="line"><span class="split">Martín</span></span></h1>
@@ -533,7 +574,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
   <!-- SOBRE MÍ -->
   <section class="about" id="sobre">
-    <div class="sec-label mono" data-reveal>Sobre mí</div>
+    <h2 class="sec-label mono" data-reveal>Sobre mí</h2>
     <div class="about__grid about__grid--photo">
       <figure class="about__photo" data-reveal><img src="img/silva-martin.webp" alt="Retrato de Silva Martín" width="800" height="800" loading="lazy"></figure>
       <div>
@@ -544,7 +585,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         </ul>
       <dl class="facts mono" data-reveal>
         <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Base</span></dt><dd>Buenos Aires, AR</dd></div>
-        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4M21.5 9.5v5"/></svg><span>Estudio</span></dt><dd>Diseño Industrial, FADU — UBA</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4M21.5 9.5v5"/></svg><span>Estudio</span></dt><dd>Diseño Industrial, FADU — UBA (desde 2025)</dd></div>
         <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Ahora</span></dt><dd>Disponible</dd></div>
         <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 12.5h18"/></svg><span>Busco</span></dt><dd>Pasantía / junior 2027</dd></div>
       </dl>
@@ -553,7 +594,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     </div>
     <aside class="madeby" data-reveal>
       <svg class="ico madeby__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>
-      <p class="madeby__t">Esta web también es un proyecto mío. <em>La diseñé y armé yo, usando Codex.</em></p>
+      <p class="madeby__t">Esta web también es un proyecto mío. <em>La diseñé y armé yo, usando Claude.</em></p>
       <span class="mono madeby__tag">Diseño · código · animación</span>
     </aside>
   </section>
@@ -572,13 +613,13 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     </div>
 
     <div class="work__head">
-      <div class="sec-label mono">Trabajos</div>
+      <h2 class="sec-label mono">Trabajos</h2>
       <span class="mono work__count">06 proyectos · 2024—2026</span>
     </div>
 
     <div class="work__grid">
-      <article class="pcard" data-open tabindex="0" role="button">
-        <div class="pcard__img dark render"><video src="img/linterna-giro.mp4" poster="img/linterna.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Render girando de la linterna de cabeza para bomberos"></video></div>
+      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Linterna de cabeza para bomberos">
+        <div class="pcard__img dark render"><video src="video/linterna-giro.mp4" poster="img/linterna.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="pcard__meta mono"><span>01</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Linterna de cabeza <em>para bomberos</em></h3>
         <div class="pcard__story" hidden data-lead="Una linterna de cabeza para bomberos que se pone rápido y se maneja con guantes.">
@@ -631,8 +672,8 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
           </div>
         </div>
       </article>
-      <article class="pcard" data-open tabindex="0" role="button">
-        <div class="pcard__img dark render"><video src="img/umbra-giro.mp4" poster="img/umbra.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Render girando del módulo del revestimiento Umbra"></video></div>
+      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Umbra, revestimiento de cartón">
+        <div class="pcard__img dark render"><video src="video/umbra-giro.mp4" poster="img/umbra.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="pcard__meta mono"><span>02</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Umbra <em>revestimiento de cartón</em></h3>
         <div class="pcard__story" hidden data-lead="Revestimiento de pared hecho con cartón descartado, inspirado en las baldosas porteñas.">
@@ -647,7 +688,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
               <div class="cs__txt cs-rv">
                 <span class="cs__n mono">01 — El material</span>
                 <h3>Material <em>con lo que se tira</em></h3>
-                <p>Cartón corrugado triturado, en remojo, mezclado con maicena, gelatina y agua caliente, y después al horno. Las cajas las juntábamos de estaciones de servicio y supermercados del barrio.</p>
+                <p>Cartón corrugado triturado, en remojo, mezclado con maicena, carbón, gelatina y agua caliente, y después al horno. Las cajas las juntábamos de estaciones de servicio y supermercados del barrio.</p>
                 <ul class="cs__recipe mono">
                   <li><b data-count="75">75</b><i>ml</i><span>agua caliente</span></li>
                   <li><b data-count="40">40</b><i>g</i><span>maicena</span></li>
@@ -675,6 +716,14 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
             </ul>
             <section class="cs__final">
               <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">El resultado</span>
+                <h3>El panel <em>terminado</em></h3>
+              </div>
+              <div class="cs__duo cs-rv">
+                <figure class="cs__photo"><img src="img/case/umbra-panel-1.webp" alt="Panel final de Umbra visto desde arriba" loading="lazy" width="1000" height="968"></figure>
+                <figure class="cs__photo"><img src="img/case/umbra-panel-2.webp" alt="Panel final de Umbra de frente, con luz rasante" loading="lazy" width="1000" height="962"></figure>
+              </div>
+              <div class="cs__txt cs__txt--wide cs-rv">
                 <span class="cs__n mono">Entrega final</span>
                 <h3>La lámina <em>que entregamos</em></h3>
               </div>
@@ -683,8 +732,8 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
           </div>
         </div>
       </article>
-      <article class="pcard" data-open tabindex="0" role="button">
-        <div class="pcard__img dark render"><video src="img/jarra-giro.mp4" poster="img/jarra.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Render girando de la jarra"></video></div>
+      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Jarra de autor">
+        <div class="pcard__img dark render"><video src="video/jarra-giro.mp4" poster="img/jarra.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="pcard__meta mono"><span>03</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Jarra <em>de autor</em></h3>
         <div class="pcard__story" hidden data-lead="Una jarra de vidrio y metal con una tapa que gira para elegir cómo servir.">
@@ -730,18 +779,95 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
           </div>
         </div>
       </article>
+      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Bob Esponja de metal, documentación técnica">
+        <div class="pcard__img type"><span class="type__t">Bob Esponja</span><span class="mono">Muñeco articulado · Metal · 21 planos</span></div>
+        <div class="pcard__meta mono"><span>04</span><span>Técnico · 2026</span></div>
+        <h3 class="pcard__title">Bob Esponja <em>de metal</em></h3>
+        <div class="pcard__story" hidden data-lead="Un muñeco articulado rediseñado en metal, con cada pieza pensada para un proceso real y 21 planos que lo explican.">
+          <div class="cs">
+            <dl class="cs__facts mono cs-rv">
+              <div><dt>Materia</dt><dd>Tecnología 1 · Cátedra Paglianiti</dd></div>
+              <div><dt>Cuándo</dt><dd>2do cuatrimestre 2026</dd></div>
+              <div><dt>Trabajo</dt><dd>En grupo</dd></div>
+              <div><dt>Créditos</dt><dd>Silva Martín, Francisco Vener e Ignacio Villarroel</dd></div>
+            </dl>
+            <div class="cs__steps">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">01 — La consigna</span>
+                <h3>Un muñeco, <em>pero de metal</em></h3>
+                <p>Tomar un muñeco y rediseñarlo para fabricarlo en metal: elegir el material y el proceso de cada pieza, y documentarlo todo con planos IRAM.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">02 — Procesos</span>
+                <h3>Cada pieza, <em>su proceso</em></h3>
+                <ul class="cs__recipe mono">
+                  <li><b>Cera</b><i>perdida</i><span>cara, brazos y zapatos</span></li>
+                  <li><b>Chapa</b><i>SAE 1010</i><span>cabeza y cuerpo: láser y plegado</span></li>
+                  <li><b>Torno</b><i>aluminio y acero</i><span>piernas y short</span></li>
+                </ul>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">03 — Uniones</span>
+                <h3>Todo <em>a la vista</em></h3>
+                <p>Sin pegamento: varillas roscadas, anillos Seeger y tuercas autofrenantes. Los hombros y la cadera giran sobre ejes, así que el muñeco se mueve.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">04 — Maqueta</span>
+                <h3>Comprobarlo <em>en escala real</em></h3>
+                <div class="cs__duo"><figure class="cs__photo"><img src="img/tp-final/maqueta-frente.webp" alt="Maqueta del muñeco de frente" loading="lazy" width="1200" height="1500"></figure><figure class="cs__photo"><img src="img/tp-final/maqueta-espalda.webp" alt="Maqueta del muñeco de espaldas" loading="lazy" width="1200" height="1500"></figure></div>
+              </div>
+            </div>
+            <ul class="cs__specs cs-rv">
+              <li><b data-count="21">21</b><span>planos</span></li>
+              <li><b data-count="14">14</b><span>posiciones en el conjunto</span></li>
+              <li><b data-count="280">280</b><span>mm de alto</span></li>
+            </ul>
+            <section class="cs__final">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">Documentación</span>
+                <h3>Los planos, <em>uno por uno</em></h3>
+              </div>
+              <ul class="cs__plans cs-rv">
+                <li><a href="img/tp-final/planos/plano-01.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-01-mini.webp" alt="Plano 1: plano de conjunto" loading="lazy" width="520" height="368"></a><span class="mono">01 · Plano de conjunto</span></li>
+                <li><a href="img/tp-final/planos/plano-02.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-02-mini.webp" alt="Plano 2: explotada general" loading="lazy" width="520" height="368"></a><span class="mono">02 · Explotada general</span></li>
+                <li><a href="img/tp-final/planos/plano-03.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-03-mini.webp" alt="Plano 3: explotada 1" loading="lazy" width="368" height="520"></a><span class="mono">03 · Explotada 1</span></li>
+                <li><a href="img/tp-final/planos/plano-04.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-04-mini.webp" alt="Plano 4: subconjunto 1" loading="lazy" width="368" height="520"></a><span class="mono">04 · Subconjunto 1</span></li>
+                <li><a href="img/tp-final/planos/plano-05.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-05-mini.webp" alt="Plano 5: explotada 2" loading="lazy" width="368" height="520"></a><span class="mono">05 · Explotada 2</span></li>
+                <li><a href="img/tp-final/planos/plano-06.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-06-mini.webp" alt="Plano 6: subconjunto 2" loading="lazy" width="368" height="520"></a><span class="mono">06 · Subconjunto 2</span></li>
+                <li><a href="img/tp-final/planos/plano-07.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-07-mini.webp" alt="Plano 7: explotada 3" loading="lazy" width="368" height="520"></a><span class="mono">07 · Explotada 3</span></li>
+                <li><a href="img/tp-final/planos/plano-08.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-08-mini.webp" alt="Plano 8: subconjunto 3" loading="lazy" width="368" height="520"></a><span class="mono">08 · Subconjunto 3</span></li>
+                <li><a href="img/tp-final/planos/plano-09.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-09-mini.webp" alt="Plano 9: eje de piernas" loading="lazy" width="368" height="520"></a><span class="mono">09 · Eje de piernas</span></li>
+                <li><a href="img/tp-final/planos/plano-10.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-10-mini.webp" alt="Plano 10: zapato" loading="lazy" width="368" height="520"></a><span class="mono">10 · Zapato</span></li>
+                <li><a href="img/tp-final/planos/plano-11.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-11-mini.webp" alt="Plano 11: seeger y espárrago" loading="lazy" width="368" height="520"></a><span class="mono">11 · Seeger y espárrago</span></li>
+                <li><a href="img/tp-final/planos/plano-12.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-12-mini.webp" alt="Plano 12: brazo" loading="lazy" width="520" height="368"></a><span class="mono">12 · Brazo</span></li>
+                <li><a href="img/tp-final/planos/plano-13.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-13-mini.webp" alt="Plano 13: tapa de hombro" loading="lazy" width="368" height="520"></a><span class="mono">13 · Tapa de hombro</span></li>
+                <li><a href="img/tp-final/planos/plano-14.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-14-mini.webp" alt="Plano 14: tuerca autofrenante" loading="lazy" width="368" height="520"></a><span class="mono">14 · Tuerca autofrenante</span></li>
+                <li><a href="img/tp-final/planos/plano-15.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-15-mini.webp" alt="Plano 15: cuerpo" loading="lazy" width="368" height="520"></a><span class="mono">15 · Cuerpo</span></li>
+                <li><a href="img/tp-final/planos/plano-16.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-16-mini.webp" alt="Plano 16: short" loading="lazy" width="368" height="520"></a><span class="mono">16 · Short</span></li>
+                <li><a href="img/tp-final/planos/plano-17.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-17-mini.webp" alt="Plano 17: eje roscado" loading="lazy" width="368" height="520"></a><span class="mono">17 · Eje roscado</span></li>
+                <li><a href="img/tp-final/planos/plano-18.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-18-mini.webp" alt="Plano 18: boca" loading="lazy" width="368" height="520"></a><span class="mono">18 · Boca</span></li>
+                <li><a href="img/tp-final/planos/plano-19.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-19-mini.webp" alt="Plano 19: ojos" loading="lazy" width="368" height="520"></a><span class="mono">19 · Ojos</span></li>
+                <li><a href="img/tp-final/planos/plano-20.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-20-mini.webp" alt="Plano 20: nariz" loading="lazy" width="368" height="520"></a><span class="mono">20 · Nariz</span></li>
+                <li><a href="img/tp-final/planos/plano-21.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-21-mini.webp" alt="Plano 21: cabeza" loading="lazy" width="520" height="368"></a><span class="mono">21 · Cabeza</span></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </article>
+      <!-- PÓSTERS: oculto hasta tener imágenes. Para mostrarlo, sacá este comentario y sumá 1 al contador.
       <article class="pcard" data-open tabindex="0" role="button">
         <div class="pcard__img ph"><span class="mono">[ Pósters — en producción ]</span></div>
         <div class="pcard__meta mono"><span>04</span><span>Identidad · 2026</span></div>
         <h3 class="pcard__title">Pósters</h3>
         <div class="pcard__more" hidden><p>Serie de pósters 50×70. En proceso.</p></div>
       </article>
-      <article class="pcard pcard--wide" data-open-lc tabindex="0" role="button" aria-label="Abrir Late Call">
-        <div class="pcard__img logo"><img src="img/lc/wordmark.webp" alt="Logo Late Call®" loading="lazy"></div>
+      -->
+      <article class="pcard pcard--wide" data-open-lc tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Late Call, mi marca de ropa">
+        <div class="pcard__img logo"><img src="img/lc/wordmark.webp" alt="Logo Late Call®" loading="lazy" width="900" height="167"></div>
         <div class="pcard__meta mono"><span>05</span><span>Identidad · 2024—2025</span></div>
         <h3 class="pcard__title">Late Call<sup>®</sup> <em>mi marca de ropa</em></h3>
       </article>
-      <article class="pcard pcard--wide" data-open data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=UUQptSMzYRhGgYEeAe3xf56A" tabindex="0" role="button">
+      <article class="pcard pcard--wide" data-open data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=UUQptSMzYRhGgYEeAe3xf56A" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: The Blueprint Lab, canal de YouTube">
         <div class="pcard__img type"><span class="type__t">The Blueprint Lab</span><span class="mono">YouTube · TikTok</span></div>
         <div class="pcard__meta mono"><span>06</span><span>Contenido · desde 2026</span></div>
         <h3 class="pcard__title">The Blueprint Lab</h3>
@@ -762,39 +888,42 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 
     <div class="lc__detail" id="lcDetail" hidden>
       <div class="sheet__hero">
-        <img src="img/lc/wordmark.webp" alt="Late Call®" class="sheet__mark">
+        <img src="img/lc/wordmark.webp" alt="Late Call®" class="sheet__mark" width="900" height="167">
         <p class="mono">Marca propia · 2024—2025 · Buenos Aires</p>
+        <!-- REVISAR: texto de presentación de la marca (escribilo con tus palabras y sumá algún dato concreto: prendas, ventas, drops) -->
+        <p class="lc__intro">Mi marca de ropa. Diseñé la identidad, las prendas, las piezas gráficas y la tienda online.</p>
+        <p class="mono lc__hint">Mové el mouse ↗</p>
       </div>
       <ul class="lc__stickers" aria-label="Stickers y parches">
-      <li data-lc-anim style="--i:0"><img src="img/lc/sticker.webp" alt="Sticker Late Call" loading="lazy"></li>
-      <li data-lc-anim style="--i:1"><img src="img/lc/oval.webp" alt="Logo oval Late Call" loading="lazy"></li>
-      <li data-lc-anim style="--i:2"><img src="img/lc/parche-living.webp" alt="Parche livinginyourmind" loading="lazy"></li>
+      <li data-lc-anim style="--i:0"><img src="img/lc/sticker.webp" alt="Sticker Late Call" loading="lazy" width="489" height="290"></li>
+      <li data-lc-anim style="--i:1"><img src="img/lc/oval.webp" alt="Logo oval Late Call" loading="lazy" width="311" height="222"></li>
+      <li data-lc-anim style="--i:2"><img src="img/lc/parche-living.webp" alt="Parche livinginyourmind" loading="lazy" width="265" height="197"></li>
     </ul>
 
     <!-- fotos: solo las mejores -->
       <div class="lc__photos">
-        <figure class="lcp lcp--a" data-lc-anim style="--i:0"><img src="img/fotos/01_late-call_escalera-duo.webp" alt="Dos chicos sentados en una escalera con remeras Late Call" loading="lazy"><figcaption class="mono"><span>01</span><span>Escalera</span></figcaption></figure>
-        <figure class="lcp" data-lc-anim style="--i:1"><img src="img/fotos/09_poster_missing-afiches.webp" alt="Afiches MISSING de Late Call en el piso" loading="lazy"><figcaption class="mono"><span>02</span><span>MISSING · afiches</span></figcaption></figure>
-        <figure class="lcp" data-lc-anim style="--i:2"><img src="img/fotos/10_poster_missing-en-mano.webp" alt="Afiche MISSING sostenido en la mano" loading="lazy"><figcaption class="mono"><span>03</span><span>MISSING · afiche</span></figcaption></figure>
-        <figure class="lcp" data-lc-anim style="--i:3"><img src="img/fotos/13_late-call_diario-sillon.webp" alt="Chica leyendo el diario Late Call en un sillón" loading="lazy"><figcaption class="mono"><span>04</span><span>Diario Late Call</span></figcaption></figure>
-        <figure class="lcp" data-lc-anim style="--i:4"><img src="img/fotos/14_late-call_duo-columna.webp" alt="Dos personas apoyadas en una columna con ropa Late Call" loading="lazy"><figcaption class="mono"><span>05</span><span>Dúo</span></figcaption></figure>
+        <figure class="lcp lcp--a" data-lc-anim style="--i:0"><img src="img/fotos/01_late-call_escalera-duo.webp" alt="Dos chicos sentados en una escalera con remeras Late Call" loading="lazy" width="825" height="1100"><figcaption class="mono"><span>01</span><span>Escalera</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:1"><img src="img/fotos/09_poster_missing-afiches.webp" alt="Afiches MISSING de Late Call en el piso" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>02</span><span>MISSING · afiches</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:2"><img src="img/fotos/10_poster_missing-en-mano.webp" alt="Afiche MISSING sostenido en la mano" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>03</span><span>MISSING · afiche</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:3"><img src="img/fotos/13_late-call_diario-sillon.webp" alt="Chica leyendo el diario Late Call en un sillón" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>04</span><span>Diario Late Call</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:4"><img src="img/fotos/14_late-call_duo-columna.webp" alt="Dos personas apoyadas en una columna con ropa Late Call" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>05</span><span>Dúo</span></figcaption></figure>
       </div>
 
     <!-- prendas -->
-    <div class="sec-label mono lc__sub" data-reveal>Prendas</div>
+    <h3 class="sec-label mono lc__sub" data-reveal>Prendas</h3>
     <ul class="lc__tees">
-      <li data-lc-anim style="--i:0"><img src="img/lc/remera-1978.webp" alt="Remera negra 1978" loading="lazy"><span class="mono">1978 · negra</span></li>
-      <li data-lc-anim style="--i:1"><img src="img/lc/remera-trio.webp" alt="Remera blanca trío" loading="lazy"><span class="mono">Trío · blanca</span></li>
-      <li data-lc-anim style="--i:2"><img src="img/lc/remera-nokias.webp" alt="Remera negra con Nokias" loading="lazy"><span class="mono">Nokia · negra</span></li>
-      <li data-lc-anim style="--i:3"><img src="img/lc/remera-baby.webp" alt="Baby tee blanca" loading="lazy"><span class="mono">Baby tee · blanca</span></li>
+      <li data-lc-anim style="--i:0"><img src="img/lc/remera-1978.webp" alt="Remera negra 1978" loading="lazy" width="422" height="301"><span class="mono">1978 · negra</span></li>
+      <li data-lc-anim style="--i:1"><img src="img/lc/remera-trio.webp" alt="Remera blanca trío" loading="lazy" width="425" height="302"><span class="mono">Trío · blanca</span></li>
+      <li data-lc-anim style="--i:2"><img src="img/lc/remera-nokias.webp" alt="Remera negra con Nokias" loading="lazy" width="408" height="291"><span class="mono">Nokia · negra</span></li>
+      <li data-lc-anim style="--i:3"><img src="img/lc/remera-baby.webp" alt="Baby tee blanca" loading="lazy" width="417" height="297"><span class="mono">Baby tee · blanca</span></li>
     </ul>
 
     <!-- sistema de objetos -->
-    <div class="sec-label mono lc__sub" data-reveal>Sistema — piezas físicas y digitales</div>
+    <h3 class="sec-label mono lc__sub" data-reveal>Sistema — piezas físicas y digitales</h3>
     <div class="lc__grid lc__grid--3">
-      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-swing" src="img/lc/tag.webp" alt="Etiqueta colgante Late Call" loading="lazy"></div><figcaption class="mono">Etiqueta</figcaption></figure>
-      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" src="img/lc/celu-camara.webp" alt="Celular fotografiando un afiche Late Call" loading="lazy"></div><figcaption class="mono">We design to stay in your head</figcaption></figure>
-      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" style="--dl:.15s" src="img/lc/celu-tienda.webp" alt="Tienda online de Late Call en un celular" loading="lazy"></div><figcaption class="mono">latecall.shop</figcaption></figure>
+      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-swing" src="img/lc/tag.webp" alt="Etiqueta colgante Late Call" loading="lazy" width="385" height="900"></div><figcaption class="mono">Etiqueta</figcaption></figure>
+      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" src="img/lc/celu-camara.webp" alt="Celular fotografiando un afiche Late Call" loading="lazy" width="450" height="900"></div><figcaption class="mono">We design to stay in your head</figcaption></figure>
+      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" style="--dl:.15s" src="img/lc/celu-tienda.webp" alt="Tienda online de Late Call en un celular" loading="lazy" width="450" height="900"></div><figcaption class="mono">latecall.shop</figcaption></figure>
     </div>
     </div>
   </section>
@@ -840,21 +969,33 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
 /* letras de la portada: se separan en spans (sin cambiar el tamaño de nada) */
 let gi = 0;
+const heroEl = $('.hero'), h1 = $('.hero__title');
+if (h1) h1.setAttribute('aria-label', $$('.split', h1).map(x => x.textContent.trim()).join(' '));   /* el lector de pantalla lee "Silva Martín", no letra por letra */
 $$('.split').forEach(el => {
-  const t = el.textContent; el.textContent = '';
-  [...t].forEach(c => { const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.style.setProperty('--gi', gi++); el.appendChild(s); });
+  const t = el.textContent; el.textContent = ''; el.setAttribute('aria-hidden', 'true');
+  [...t].forEach(c => {
+    const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; s.dataset.c = c;
+    s.style.setProperty('--gi', gi); s.style.setProperty('--d', (.45 + gi * .085).toFixed(3) + 's'); gi++;
+    el.appendChild(s);
+  });
 });
-requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('ready')));
+/* entrada: se "imprime" letra por letra; al terminar queda lisa */
+const printed = () => { heroEl.classList.remove('printing'); heroEl.classList.add('printed'); };
+if (reduce || !heroEl) { if (heroEl) printed(); }
+else {
+  heroEl.classList.add('printing');
+  setTimeout(printed, (.45 + (gi - 1) * .085 + .95) * 1000 + 80);
+}
 
 /* video de portada: vertical en celular, horizontal en compu */
 const hv = $('#heroVideo');
 if (hv) {
   const pick = () => {
     const src = innerWidth / innerHeight < .8 ? 'video/portada-vertical.mp4' : 'video/portada-horizontal.mp4';
-    if (hv.dataset.src !== src) { hv.dataset.src = src; hv.src = src; hv.play().catch(() => {}); }
+    if (hv.dataset.src !== src) { hv.dataset.src = src; hv.src = src; if (!reduce) hv.play().catch(() => {}); }
   };
-  pick(); addEventListener('resize', pick);
   if (reduce) hv.removeAttribute('autoplay');
+  pick(); addEventListener('resize', pick);
 }
 
 /* portada: las letras cerca del puntero se vuelven huecas (solo contorno).
@@ -911,14 +1052,38 @@ const secObs = new IntersectionObserver(es => es.forEach(e => {
 $$('section[id]').forEach(s => secObs.observe(s));
 
 /* día / noche */
-$('#themeToggle').addEventListener('click', () => {
+const themeBtn = $('#themeToggle');
+const themeLabel = () => themeBtn.setAttribute('aria-label', root.dataset.theme === 'day' ? 'Activar modo noche' : 'Activar modo día');
+themeLabel();
+themeBtn.addEventListener('click', () => {
   const t = root.dataset.theme === 'day' ? 'night' : 'day';
-  root.dataset.theme = t;
+  root.dataset.theme = t; themeLabel();
   try { localStorage.setItem('ms-theme', t); } catch (e) {}
 });
 
 /* mientras hay una ventana abierta (menú o proyecto), lo de atrás no se puede tocar ni recorrer con el teclado */
-const backdrop = on => [hud, $('main')].forEach(el => el.inert = on);
+const gridVids = $$('.work__grid video');
+const backdrop = on => {
+  [hud, $('main')].forEach(el => el.inert = on);
+  if (on) gridVids.forEach(v => v.pause()); else vidObs && gridVids.forEach(v => { if (v._vis) v.play().catch(() => {}); });
+};
+
+/* videos de la grilla: se cargan y reproducen solo cuando están en pantalla */
+let vidObs = null;
+if (!reduce && 'IntersectionObserver' in window) {
+  vidObs = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target; v._vis = e.isIntersecting;
+    if (e.isIntersecting && !root.classList.contains('sheet-open')) v.play().catch(() => {}); else v.pause();
+  }), { rootMargin: '120px 0px' });
+  gridVids.forEach(v => vidObs.observe(v));
+}
+
+/* tarjetas: el borde cromado sigue al mouse */
+$$('.work__grid .pcard__img').forEach(el => el.addEventListener('pointermove', e => {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+  el.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+}));
 
 /* menú para celular */
 const menu = $('#menu'), menuBtn = $('#menuBtn');
@@ -1093,7 +1258,7 @@ const projectDetail = card => {
     f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen'; f.allowFullscreen = true;
     media.appendChild(f);
   } else { media = $('.pcard__img', card).cloneNode(true); media.className += ' pdet__media'; }
-  const v = $('video', media); if (v) { v.muted = true; v.play().catch(() => {}); }
+  const v = $('video', media); if (v) { v.muted = true; v.preload = 'auto'; if (reduce) v.controls = true; else v.play().catch(() => {}); }
   const meta = $$('.pcard__meta span', card).map(x => x.textContent);
   const ttl = $('.pcard__title', card).cloneNode(true); ttl.className = 'pdet__title';
   const info = document.createElement('div'); info.className = 'pdet__info';
@@ -1140,6 +1305,33 @@ $$('[data-open],[data-open-lc]').forEach(c => {
 });
 $('#sheetClose').addEventListener('click', closeSheet);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* LATE CALL: rastro de fotos que sigue al mouse en la portada del archivo */
+const lcHero = $('.sheet__hero', lcDetail);
+if (lcHero && !reduce) {
+  const pics = ['01_late-call_escalera-duo', '04_late-call_remera-frente', '09_poster_missing-afiches', '05_late-call_cruce', '11_producto_logo-espalda',
+    '13_late-call_diario-sillon', '08_late-call_diario', '12_producto_logo-detalle', '10_poster_missing-en-mano', '06_mood_bajada-subte', '14_late-call_duo-columna', '07_cierre_pared-gris']
+    .map(n => `img/fotos/${n}.webp`);
+  let k = 0, lx = 0, ly = 0, loaded = false;
+  lcHero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (!loaded) { loaded = true; pics.forEach(src => { const i = new Image(); i.src = src; }); }
+    const r = lcHero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (Math.hypot(x - lx, y - ly) < 90) return;
+    lx = x; ly = y;
+    const img = document.createElement('img');
+    img.className = 'lc__trail'; img.src = pics[k++ % pics.length]; img.alt = ''; img.decoding = 'async';
+    lcHero.appendChild(img);
+    const w = img.offsetWidth, h = w * 4 / 3, rot = (Math.random() - .5) * 14;
+    const at = `translate(${(x - w / 2).toFixed(0)}px,${(y - h / 2).toFixed(0)}px) rotate(${rot.toFixed(1)}deg)`;
+    img.animate([
+      { transform: at + ' scale(.6)', opacity: 0 },
+      { transform: at + ' scale(1)', opacity: 1, offset: .18 },
+      { transform: at + ' scale(1)', opacity: 1, offset: .6 },
+      { transform: at + ' scale(.92)', opacity: 0 }
+    ], { duration: 1300, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => img.remove();
+  });
+}
 
 /* CONTACTO — "JUNTOS?" letra por letra */
 const jt = $('.contact__title .chrome-text');
