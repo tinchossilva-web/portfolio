@@ -240,6 +240,9 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .work__grid .pcard--wide{grid-column:span 2}
 .work__grid .pcard--wide .pcard__img{aspect-ratio:4/5}
 .work__grid .pcard--wide .pcard__img img{object-position:50% 60%}
+/* la 07 queda sola en la última fila: va a todo el ancho */
+.work__grid .pcard--full{grid-column:1 / -1}
+.work__grid .pcard--full .pcard__img{aspect-ratio:21/9}
 
 .pcard{display:flex;flex-direction:column;gap:12px;user-select:none;cursor:pointer;outline:none}
 .pcard__img{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
@@ -464,9 +467,8 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 @media (max-width:1000px){
   .work__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .work__grid .pcard{grid-column:span 1}
-  .work__grid .pcard:first-child,.work__grid .pcard:last-child{grid-column:span 2}
-  .work__grid .pcard:last-child .pcard__img{aspect-ratio:1.66}
-  .work__grid .pcard:first-child .pcard__img{aspect-ratio:1.66}
+  .work__grid .pcard--full{grid-column:1 / -1}
+  .work__grid .pcard--full .pcard__img{aspect-ratio:1.66}
 }
 @media (max-width:900px){
   .hud__nav{display:none}
@@ -492,8 +494,8 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
   .lc__grid{grid-template-columns:1fr 1fr}.lct:first-child{grid-column:1 / -1}
 }
 @media (max-width:560px){
-  .work__grid{grid-template-columns:minmax(0,1fr)}.work__grid .pcard,.work__grid .pcard:first-child,.work__grid .pcard:last-child,.work__grid .pcard--wide{grid-column:auto}
-  .work__grid .pcard--wide .pcard__img,.work__grid .pcard:first-child .pcard__img,.work__grid .pcard:last-child .pcard__img{aspect-ratio:4/5}
+  .work__grid{grid-template-columns:minmax(0,1fr)}.work__grid .pcard,.work__grid .pcard--wide,.work__grid .pcard--full{grid-column:auto}
+  .work__grid .pcard--wide .pcard__img,.work__grid .pcard--full .pcard__img{aspect-ratio:4/5}
   .cs__txt p{font-size:16px}
 }
 @media (max-width:480px){.eps{grid-template-columns:1fr}}
