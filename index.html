@@ -242,7 +242,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .work__grid .pcard--wide .pcard__img img{object-position:50% 60%}
 /* la 07 queda sola en la última fila: va a todo el ancho */
 .work__grid .pcard--full{grid-column:1 / -1}
-.work__grid .pcard--full .pcard__img{aspect-ratio:21/9}
+.work__grid .pcard--full .pcard__img{aspect-ratio:3/1}
 
 .pcard{display:flex;flex-direction:column;gap:12px;user-select:none;cursor:pointer;outline:none}
 .pcard__img{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
@@ -867,7 +867,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         </div>
       </article>
       <article class="pcard pcard--full" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: DOBLET, ahorrar con amigos">
-        <div class="pcard__img dark"><img src="img/doblet/pantallas.webp" alt="Tres pantallas de DOBLET: el chat, el inicio y los amigos" loading="lazy" width="1800" height="1389"></div>
+        <div class="pcard__img type"><span class="type__t">DOBLET</span><span class="mono">App web · Asistente de IA · Ahorro</span></div>
         <div class="pcard__meta mono"><span>07</span><span>Digital · 2026</span></div>
         <h3 class="pcard__title">DOBLET <em>ahorrar con amigos</em></h3>
         <div class="pcard__story" hidden data-lead="Una app con un asistente de IA: le contás lo que gastás, él hace las cuentas y se arma una competencia entre amigos.">
@@ -900,6 +900,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
                 <p>Definí el producto, las reglas del juego y la dirección visual. El código lo escribió Claude a partir de mis pedidos y correcciones.</p>
               </div>
             </div>
+            <figure class="cs__photo cs-rv"><img src="img/doblet/pantallas.webp" alt="Tres pantallas de DOBLET: el chat, el inicio y los amigos" loading="lazy" width="1800" height="1389"></figure>
             <figure class="cs__photo cs-rv"><img src="img/doblet/arbitro.webp" alt="Doble T, el árbitro de DOBLET" loading="lazy" width="1820" height="988"></figure>
             <div class="cs__duo"><figure class="cs__photo cs-rv"><img src="img/doblet/auras.webp" alt="Cuatro auras, los avatares de DOBLET" loading="lazy" width="1400" height="1520"></figure><figure class="cs__photo cs-rv"><img src="img/doblet/copas.webp" alt="Doce copas de la vitrina" loading="lazy" width="1400" height="1520"></figure></div>
             <figure class="cs__photo cs-rv"><img src="img/doblet/mas.webp" alt="Pantallas de mensajes, ahorros y casa" loading="lazy" width="1800" height="1389"></figure>
