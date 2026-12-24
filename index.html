@@ -1,0 +1,1351 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Silva Martín — Portfolio 2026</title>
+<link rel="icon" href="/favicon.ico?v=3" sizes="any">
+<link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png?v=3" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3">
+<meta name="description" content="Silva Martín, estudiante de Diseño Industrial en FADU-UBA. Objetos, identidad de marca, contenido y esta web. Buenos Aires.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Silva Martín — Portfolio 2026">
+<meta property="og:description" content="Diseño industrial, Buenos Aires. Objetos, identidad y contenido.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:image" content="/img/vista-previa.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="800">
+<meta property="og:image:alt" content="Retrato de Silva Martín">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="/img/vista-previa.jpg">
+<meta name="theme-color" content="#070707">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="video/poster-portada.jpg">
+<script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('ms-theme')}catch(e){}if(!t){var h=+new Date().toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:'America/Argentina/Buenos_Aires'});t=(h>=7&&h<19)?'day':'night'}document.documentElement.dataset.theme=t})();</script>
+<style>
+/* ============================================================
+   SILVA MARTÍN — PORTFOLIO (negro · blanco · cromo)
+   ============================================================ */
+:root{
+  --bg:#070707; --bg2:#101010; --ink:#f1f0ec; --dim:#8b8a86; --line:rgba(255,255,255,.13); --surface:#111111;
+  --paper:#ecebe6;
+  --chrome-x:linear-gradient(100deg,#7d7d7d 0%,#fdfdfd 22%,#5a5a5a 40%,#e9e9e9 58%,#4a4a4a 76%,#cfcfcf 100%);
+  --serif:"Instrument Serif","Times New Roman",serif;
+  --sans:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+  --pad:clamp(18px,3.2vw,48px);
+  --r:18px;
+  --ease:cubic-bezier(.16,1,.3,1);
+  --soft:cubic-bezier(.45,0,.2,1);
+}
+[data-theme=day]{
+  --bg:#ecebe6; --bg2:#e2e1dc; --ink:#111111; --dim:#66655f; --line:rgba(0,0,0,.14); --surface:#f6f5f1;
+  --paper:#ffffff;
+  --chrome-x:linear-gradient(100deg,#2b2b2b 0%,#9a9a9a 22%,#161616 40%,#b9b9b9 58%,#202020 76%,#7a7a7a 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip;
+  transition:background-color .9s var(--soft),color .9s var(--soft)}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+img{display:block;max-width:100%;height:auto}
+.mono{font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase}
+.serif,em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
+em{color:var(--dim)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.ico{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.ico .f{fill:currentColor;stroke:none}
+
+/* grano de película (textura fija, no tapa nada: sin clics y casi transparente) */
+.grain{position:fixed;inset:0;z-index:300;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* barrita de progreso de lectura, arriba de todo */
+.scrollbar{position:fixed;left:0;top:0;height:2px;width:100%;z-index:150;pointer-events:none;transform-origin:0 50%;transform:scaleX(var(--p,0));
+  background:var(--chrome-x);background-size:200% 100%}
+.sheet-open .scrollbar{display:none}
+
+/* ---------- HEADER ---------- */
+.hud{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px var(--pad);
+  transition:transform .6s var(--ease),background-color .9s var(--soft)}
+.hud.scrolled{background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.hud.hide{transform:translateY(-100%)}
+.hud:not(.scrolled){color:#f1f0ec}
+.hud__nav{display:flex;gap:24px}
+.hud__nav a{position:relative;opacity:.7;transition:opacity .3s}
+.hud__nav a:hover,.hud__nav a.on{opacity:1}
+.hud__nav a::after{content:"";position:absolute;left:0;bottom:-5px;height:1px;width:100%;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
+.hud__nav a:hover::after,.hud__nav a.on::after{transform:scaleX(1);transform-origin:left}
+.theme{position:relative;width:44px;height:44px;margin-left:auto;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;overflow:hidden}
+.theme svg{position:absolute;width:17px;height:17px;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;transition:transform .8s var(--ease),opacity .5s}
+.theme__sun circle,.theme__moon path{fill:var(--ink);stroke:none}
+[data-theme=night] .theme__sun{transform:translateY(130%) rotate(90deg);opacity:0}
+[data-theme=day] .theme__moon{transform:translateY(-130%) rotate(-90deg);opacity:0}
+.hud:not(.scrolled) .theme{border-color:rgba(255,255,255,.3)}
+.hud:not(.scrolled) .theme svg,.hud:not(.scrolled) .theme circle,.hud:not(.scrolled) .theme path{stroke:#f1f0ec}
+.hud:not(.scrolled) .theme__sun circle,.hud:not(.scrolled) .theme__moon path{fill:#f1f0ec}
+
+/* ---------- MENÚ PARA CELULAR ---------- */
+.menu-btn{display:none;align-items:center;gap:10px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:99px}
+.hud:not(.scrolled) .menu-btn{border-color:rgba(255,255,255,.3)}
+.menu-btn i{position:relative;width:14px;height:8px;border-block:1.5px solid currentColor}
+.menu{position:fixed;inset:0;z-index:250;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);padding:14px var(--pad) clamp(24px,5vh,40px)}
+.menu[hidden]{display:none}
+.menu__bar{display:flex;justify-content:space-between;align-items:center;gap:16px;color:var(--dim)}
+.menu__bar .sheet__close{color:var(--ink)}
+.menu__links{flex:1;display:flex;flex-direction:column;justify-content:center;gap:clamp(6px,2vh,18px)}
+.menu__links a{display:flex;align-items:baseline;gap:16px;padding:6px 0;border-bottom:1px solid var(--line);
+  font-weight:900;font-size:clamp(44px,13vw,88px);letter-spacing:-.05em;line-height:1.05}
+.menu__links .mono{background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.07em}
+.menu__foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--dim)}
+.menu:not([hidden]) .menu__links a{animation:menuIn .7s var(--ease) both}
+.menu__links a:nth-child(2){animation-delay:.06s!important}.menu__links a:nth-child(3){animation-delay:.12s!important}
+@keyframes menuIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:none}}
+.menu-open,.menu-open body{overflow:hidden}
+.mail{text-transform:none;letter-spacing:.02em;border-bottom:1px solid var(--line);transition:border-color .3s,color .3s}
+.mail:hover{color:var(--ink);border-color:var(--ink)}
+
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:12px 22px;border-radius:99px;background:var(--ink);color:var(--bg);font-weight:600;align-self:flex-start;
+  border:1px solid var(--ink);transition:background-color .4s,color .4s}
+.btn:hover{background:transparent;color:var(--ink)}
+
+/* ---------- COMÚN ---------- */
+section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
+.sec-label{font:inherit;font-family:var(--mono);font-size:11px;font-weight:400;color:var(--dim);margin-bottom:40px;display:flex;align-items:center;gap:12px}
+.sec-label::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--chrome-x)}
+.big-serif{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5.4vw,88px);line-height:1.02;letter-spacing:-.02em;max-width:16ch}
+/* aparecer al scrollear: de borroso a nítido, nada sube desde abajo */
+.js [data-reveal]{opacity:0;filter:blur(10px);transition:opacity 1s var(--soft),filter 1s var(--soft)}
+.js [data-reveal].in{opacity:1;filter:none}
+
+/* ---------- PORTADA CON VIDEO ---------- */
+.hero{position:relative;height:100svh;min-height:560px;padding:0;overflow:hidden;background:#070707;color:#f1f0ec}
+.hero__video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(7,7,7,.55) 0%,transparent 22%,transparent 52%,rgba(7,7,7,.9) 100%)}
+.hero__text{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(24px,5vh,56px);z-index:1;display:grid;gap:clamp(6px,1.4vh,14px)}
+.hero__kicker{font-size:clamp(30px,3.6vw,58px);line-height:1;color:#f1f0ec}
+.hero__title{font-weight:900;text-transform:uppercase;letter-spacing:-.055em;line-height:.84;font-size:clamp(50px,9.4vw,172px);display:flex;flex-wrap:wrap;column-gap:.22em}
+.hero__title .line{position:relative;display:block;overflow:hidden;padding:.2em .04em .06em;margin-top:-.2em}
+.hero__title .split{display:inline-block}
+/* letras: entran "en foco", de borrosas a nítidas una tras otra. Con el puntero cerca
+   se vuelven contorno (--h lo pone el JS). */
+.hero__title .ch{--h:0;display:inline-block;color:rgb(255 255 255 / calc(1 - var(--h)));-webkit-text-stroke:calc(var(--h) * 1.6px) #fff}
+.hero.focusing .ch{animation:heroFocus 1.3s var(--soft) calc(.1s + var(--gi) * .06s) both}
+@keyframes heroFocus{from{opacity:0;filter:blur(14px);transform:translateY(.08em)}}
+.js .hero__meta{opacity:0;filter:blur(6px);transition:opacity 1s var(--soft),filter 1s var(--soft)}
+.js .hero.printed .hero__meta{opacity:1;filter:none}
+.hero__meta{display:flex;gap:10px;flex-wrap:wrap;color:rgba(241,240,236,.75)}
+.hero__meta span{border:1px solid rgba(255,255,255,.25);border-radius:4px;padding:5px 9px}
+
+/* ---------- SOBRE MÍ ---------- */
+.about__grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);align-items:center}
+.about p{max-width:56ch;color:var(--dim);margin-top:24px;font-size:17px}
+.about__photo{position:relative;margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.about__photo img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:grayscale(1) contrast(1.05)}
+.about__photo::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--chrome-x);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;list-style:none}
+.chips li{border:1px solid var(--line);border-radius:99px;padding:8px 14px}
+.facts{border-top:1px solid var(--line);margin-top:34px}
+.facts div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:12px;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--dim);display:flex;align-items:center;gap:12px}
+.facts dt .ico{color:var(--ink);opacity:.75}
+.facts dd{text-transform:none;letter-spacing:.02em}
+/* esta web la hice yo */
+.cv{margin-top:30px}
+.cv .mono{opacity:.6}
+[data-cv][hidden]{display:none}
+.madeby{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(16px,2.4vw,32px);
+  margin-top:clamp(48px,7vw,96px);padding:clamp(20px,2.6vw,32px) clamp(20px,3vw,40px);border-radius:var(--r);background:var(--surface)}
+.madeby::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;
+  background:var(--chrome-x);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.madeby__ico{width:clamp(30px,3vw,42px);height:auto;color:var(--ink)}
+.about .madeby__t{margin:0;max-width:none;color:var(--ink);font-weight:800;letter-spacing:-.03em;line-height:1.15;font-size:clamp(20px,2.2vw,32px)}
+.about .madeby__t em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:0;color:var(--dim)}
+.madeby__tag{color:var(--dim);white-space:nowrap}
+
+/* ============================================================
+   PLATO + TARJETA EN 3D (todo en el mismo espacio, con luz y sombras)
+   ============================================================ */
+.drop{height:135vh;margin:0 calc(var(--pad)*-1) 30px}
+.drop__stage{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1100px;perspective-origin:50% 28%;
+  --S:min(76vw,600px)}
+/* luz de arriba: cono suave + pileta de luz en la mesa */
+.drop__stage::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(48% 70% at 50% -8%,rgba(255,255,255,.10),transparent 70%),
+             radial-gradient(42% 26% at 50% 70%,rgba(255,255,255,.07),transparent 75%);
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
+[data-theme=day] .drop__stage::before{background:radial-gradient(48% 70% at 50% -8%,rgba(255,255,255,.7),transparent 70%),
+             radial-gradient(42% 26% at 50% 70%,rgba(0,0,0,.05),transparent 75%)}
+.scene{position:absolute;left:50%;top:60%;width:var(--S);aspect-ratio:1;transform:translate(-50%,-50%) rotateX(60deg);transform-style:preserve-3d}
+.scene *{transform-style:preserve-3d}
+.floor{position:absolute;inset:-70%;border-radius:50%;transform:translateZ(-1px);
+  background:radial-gradient(closest-side,rgba(255,255,255,.06),transparent 72%)}
+[data-theme=day] .floor{background:radial-gradient(closest-side,rgba(0,0,0,.05),transparent 72%)}
+.plate__shadow{position:absolute;inset:-4% -6% -10% -2%;border-radius:50%;transform:translateZ(0) translate(2%,4%);
+  background:radial-gradient(closest-side,rgba(0,0,0,.75),rgba(0,0,0,.25) 70%,transparent)}
+[data-theme=day] .plate__shadow{background:radial-gradient(closest-side,rgba(0,0,0,.32),rgba(0,0,0,.1) 70%,transparent)}
+.plate,.shards,.shard,.plate__whole{position:absolute;inset:0}
+.shard{will-change:transform}
+.pl{position:absolute;inset:0;border-radius:50%;transform:translateZ(var(--z));backface-visibility:visible}
+/* canto: capas grises que se aclaran hacia arriba */
+.pl--side{background:linear-gradient(160deg,hsl(0 0% calc(4% + var(--k)*10%)),hsl(0 0% calc(1% + var(--k)*5%)) 60%,hsl(0 0% calc(10% + var(--k)*14%)))}
+/* ala cromada con reflejo de la luz */
+.pl--rim{background:
+  radial-gradient(34% 22% at 34% 20%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%),
+  radial-gradient(50% 30% at 72% 86%,rgba(255,255,255,.12),transparent 70%),
+  conic-gradient(from 200deg at 50% 50%,#121212,#3a3a3a,#060606,#2a2a2a,#020202,#262626,#121212);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.22),inset 0 -10px 18px rgba(0,0,0,.6)}
+/* fondo hundido */
+.pl--well{inset:18%;background:radial-gradient(70% 60% at 42% 36%,#3c3c3c 0%,#151515 40%,#050505 78%,#111 100%);
+  box-shadow:inset 0 18px 26px rgba(0,0,0,.8),inset 0 -3px 6px rgba(255,255,255,.14),0 0 0 1.5px rgba(255,255,255,.16),0 0 0 7px rgba(0,0,0,.35)}
+.card-shadow{position:absolute;left:50%;top:50%;width:calc(var(--S)*.74);aspect-ratio:1.45;border-radius:30%;pointer-events:none;background:radial-gradient(closest-side,rgba(0,0,0,.9),rgba(0,0,0,.5) 60%,transparent)}
+[data-theme=day] .card-shadow{background:radial-gradient(closest-side,rgba(0,0,0,.55),rgba(0,0,0,.25) 60%,transparent)}
+.drop__card{position:absolute;left:50%;top:50%;transform-origin:50% 50%;will-change:transform}
+/* la tarjeta: papel gastado */
+.card{position:relative;overflow:hidden;isolation:isolate;backface-visibility:hidden;width:calc(var(--S)*.74);aspect-ratio:1.45;
+  display:grid;place-items:center;align-content:center;gap:6px;border-radius:6px;
+  background:var(--paper);color:#151515;box-shadow:0 30px 50px rgba(0,0,0,.35)}
+.card > *{position:relative;z-index:1;mix-blend-mode:multiply;opacity:.9}
+.card .serif{font-size:calc(var(--S)*.15);line-height:1}
+.card small{color:#6a6a6a}
+.card::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;border-radius:inherit;mix-blend-mode:multiply;opacity:.32;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='d'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .38 0 0 0 0 .35 0 0 0 -2.6 1.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23d)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' seed='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14 5.6'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    linear-gradient(97deg,transparent 47.6%,rgba(0,0,0,.18) 48%,rgba(255,255,255,.5) 48.4%,transparent 49%),
+    linear-gradient(8deg,transparent 70%,rgba(0,0,0,.12) 70.3%,transparent 71%);
+  background-size:cover,180px 180px,100% 100%,100% 100%}
+.card::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);background-size:250% 100%;
+  background-position:calc(130% - var(--f,0)*120%) 0;mix-blend-mode:soft-light;pointer-events:none}
+
+/* ============================================================
+   TRABAJOS: una sola grilla
+   ============================================================ */
+.work__head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vh,32px)}
+.work__head .sec-label{margin:0}
+.work__count{background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+/* 6 columnas: 3 tarjetas por fila (2 c/u) */
+.work__grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(24px,3vw,40px) clamp(14px,2vw,24px)}
+.work__grid .pcard{grid-column:span 2}
+.work__grid .pcard--wide{grid-column:span 2}
+.work__grid .pcard--wide .pcard__img{aspect-ratio:4/5}
+.work__grid .pcard--wide .pcard__img img{object-position:50% 60%}
+/* la 07 queda sola en la última fila: va a todo el ancho */
+.work__grid .pcard--full{grid-column:1 / -1}
+.work__grid .pcard--full .pcard__img{aspect-ratio:3/1}
+
+.pcard{display:flex;flex-direction:column;gap:12px;user-select:none;cursor:pointer;outline:none}
+.pcard__img{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.pcard__img img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease),filter .6s}
+.pcard:hover .pcard__img img{transform:scale(1.04)}
+.pcard__img.dark{background:#000}
+.pcard__img.render video{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1s var(--ease)}
+.pcard:hover .pcard__img.render video{transform:scale(1.04)}
+.pcard__img.ph{display:grid;place-items:center;background:var(--surface);color:var(--dim);min-height:300px}
+.ph{border-style:dashed}
+.ph > span{color:var(--dim)}
+.pcard__img.type{display:grid;align-content:space-between;padding:20px;background:#0b0b0b;color:#f1f0ec}
+.pcard__img.type .mono{color:#8b8a86}
+.type__t{font-weight:900;font-size:clamp(28px,2.6vw,40px);line-height:.92;letter-spacing:-.05em;text-transform:uppercase}
+.pcard__img.logo{display:grid;place-items:center;background:#f1f0ec}
+.work__grid .pcard__img.logo img{width:72%;height:auto;object-fit:contain}
+.pcard:hover .pcard__img.logo img{transform:scale(1.03)}
+.work__grid .pcard__img.rev{background:#fff;display:grid;place-items:center}
+[data-theme=night] .work__grid .pcard__img.rev{background:#f1f0ec}
+.work__grid .pcard__img.rev img{width:100%;height:100%;object-fit:contain;padding:8%}
+/* "Abrir ↗" al pasar el mouse */
+.pcard__img::after{content:"Abrir ↗";position:absolute;right:12px;bottom:12px;font:500 11px/1 var(--mono);letter-spacing:.07em;text-transform:uppercase;
+  background:var(--ink);color:var(--bg);padding:8px 10px;border-radius:99px;opacity:0;transition:opacity .35s var(--soft)}
+.pcard:hover .pcard__img::after,.pcard:focus-visible .pcard__img::after{opacity:1}
+.pcard:focus-visible .pcard__img{outline:2px solid var(--ink);outline-offset:4px}
+/* borde cromado que aparece al pasar por una tarjeta */
+.work__grid .pcard__img::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;z-index:2;
+  background:radial-gradient(180px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.95),transparent 70%),var(--chrome-x);background-size:100% 100%,240% 240%;background-position:0 0;
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  opacity:0;transition:opacity .45s var(--soft),background-position 1.2s var(--ease)}
+.work__grid .pcard:hover .pcard__img::before,.work__grid .pcard:focus-visible .pcard__img::before{opacity:1;background-position:100% 100%}
+.pcard__meta{display:flex;justify-content:space-between;gap:10px;color:var(--dim)}
+.pcard__meta span:first-child{background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  transition:background-position .8s var(--ease)}
+.pcard:hover .pcard__meta span:first-child{background-position:100% 0}
+.pcard__title{font-weight:800;font-size:clamp(22px,2vw,30px);letter-spacing:-.03em;line-height:1.08}
+.pcard__title em{color:var(--dim)}
+
+/* episodios de The Blueprint Lab */
+.eps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-content:center}
+.ep{min-height:120px;border-radius:12px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+  background:linear-gradient(150deg,var(--surface),var(--bg2));border:1px solid var(--line)}
+.ep > .mono{color:var(--dim)}
+.ep b{font-size:clamp(20px,1.8vw,28px);letter-spacing:-.04em;line-height:1;font-weight:900}
+.ep i{font-style:normal;color:var(--dim);font-size:10px}
+.ep--next{border-style:dashed;background:transparent}
+.ep--next b{font-family:var(--serif);font-style:italic;font-weight:400}
+
+/* ============================================================
+   VENTANA DE PROYECTO (se expande desde la tarjeta)
+   ============================================================ */
+.sheet{position:fixed;inset:0;z-index:200}
+.sheet[hidden]{display:none}
+.sheet__panel{position:absolute;inset:0;background:var(--bg);display:flex;flex-direction:column}
+.sheet__bar{flex:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px var(--pad);border-bottom:1px solid var(--line)}
+.sheet__close{display:inline-flex;gap:10px;align-items:center;border:1px solid transparent;border-radius:99px;padding:10px 16px;min-height:40px;
+  background:linear-gradient(var(--bg),var(--bg)) padding-box,var(--chrome-x) border-box}
+.sheet__close:hover{background:var(--ink);color:var(--bg)}
+.sheet__close i{font-style:normal}
+.sheet__body{flex:1;overflow:auto;overscroll-behavior:contain;padding:clamp(24px,4vw,56px) var(--pad) clamp(60px,10vh,120px)}
+.sheet-open,.sheet-open body{overflow:hidden}
+.sheet-open .hud{visibility:hidden}
+/* ficha de proyecto */
+.pdet{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.pdet__media{aspect-ratio:4/3;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.pdet__media::after{display:none}
+.pdet__media video,.pdet__media img{width:100%;height:100%;object-fit:cover}
+.pdet__media--yt{aspect-ratio:16/9;background:#000}
+.pdet__media--yt iframe{width:100%;height:100%;border:0;display:block}
+.pdet__info{display:grid;gap:18px}
+.pdet__info > span{color:var(--dim)}
+.pdet__title{font-weight:900;font-size:clamp(40px,5.4vw,88px);letter-spacing:-.05em;line-height:.92}
+.pdet__title em{display:block;font-weight:400;letter-spacing:-.01em}
+.pdet__info p{color:var(--dim);max-width:36ch}
+.pdet__info .eps{margin:6px 0 10px}
+.pdet__info .btn{justify-self:start}
+
+/* ============================================================
+   PROYECTOS CON PROCESO (jarra, linterna, revestimiento)
+   ============================================================ */
+.pcase{display:grid;gap:clamp(56px,9vw,120px);max-width:1280px;margin:0 auto}
+.pcase .pdet{min-height:calc(100svh - 190px)}
+.pdet__lead{font-size:clamp(18px,1.5vw,22px);color:var(--ink)!important;max-width:30ch!important;line-height:1.4}
+.pdet__down{color:var(--dim);font-size:12px;animation:pdDown 2.4s var(--soft) infinite}
+@keyframes pdDown{0%,100%{transform:none;opacity:.6}50%{transform:translateY(5px);opacity:1}}
+.cs{display:grid;gap:clamp(56px,9vw,120px)}
+.cs-rv{opacity:0;transform:translateY(28px);transition:opacity .9s var(--soft),transform .9s var(--ease)}
+.cs-rv.in{opacity:1;transform:none}
+.cs__facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cs__facts div{padding:18px 18px 18px 0;display:grid;gap:6px;min-width:0}
+.cs__facts div + div{padding-left:18px;border-left:1px solid var(--line)}
+.cs__facts dt{color:var(--dim);font-size:11px}
+.cs__facts dd{margin:0;text-transform:none;letter-spacing:.01em;font-size:13px;overflow-wrap:anywhere}
+.cs__steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,5vw,72px) clamp(28px,5vw,80px);align-items:start}
+.cs__steps .cs__txt h3{font-size:clamp(28px,2.8vw,44px)}
+.cs__final{display:grid;gap:clamp(24px,3vw,40px)}
+.cs__txt{display:grid;gap:16px;align-content:start;min-width:0}
+.cs__txt--wide{max-width:760px}
+.cs__n{color:var(--dim);font-size:12px;display:flex;align-items:center;gap:12px}
+.cs__n::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--chrome-x)}
+.cs__txt h3{margin:0;font-weight:900;letter-spacing:-.045em;line-height:.95;font-size:clamp(32px,3.6vw,56px)}
+.cs__txt h3 em{font-weight:400;letter-spacing:-.01em}
+.cs__txt p{margin:0;color:var(--dim);font-size:17px;line-height:1.6;max-width:52ch}
+.cs__sheet{margin:0;min-width:0}
+.cs__sheet a{display:block;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:#fff}
+.cs__sheet img{display:block;width:100%;height:auto;transition:transform 1.2s var(--ease)}
+.cs__sheet{width:min(100%,900px);justify-self:center;display:grid;gap:12px;text-align:center}
+.cs__sheet figcaption{color:var(--dim);font-size:11px}
+.cs__duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2vw,20px)}
+@media (max-width:700px){.cs__duo{grid-template-columns:1fr}}
+.cs__photo{margin:0;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
+.cs__photo img{display:block;width:100%;height:auto}
+.cs__plans{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.cs__plans a{display:grid;place-items:center;aspect-ratio:1/1;padding:10px;background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.cs__plans img{width:100%;height:100%;object-fit:contain;transition:transform .8s var(--ease)}
+.cs__plans a:hover img{transform:scale(1.04)}
+.cs__plans span{display:block;margin-top:6px;color:var(--dim);font-size:11px;text-align:center}
+.cs__specs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-top:1px solid var(--line)}
+.cs__specs li{display:grid;gap:6px;padding:20px 16px 4px 0;min-width:0}
+.cs__specs b{font-weight:900;letter-spacing:-.05em;line-height:1;font-size:clamp(40px,4.4vw,68px);background:var(--chrome-x);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.cs__specs span{color:var(--dim);font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.cs__specs--in{margin-top:8px}
+.cs__specs--in b{font-size:clamp(34px,3.2vw,48px)}
+.cs__recipe{list-style:none;margin:0;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.cs__recipe li{display:grid;grid-template-columns:auto auto 1fr;align-items:baseline;gap:8px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cs__recipe b{font-family:var(--sans);font-weight:900;font-size:clamp(34px,3.4vw,52px);letter-spacing:-.05em;line-height:1;min-width:2.2ch;text-align:right}
+.cs__recipe i{font-style:normal;color:var(--dim)}
+.cs__recipe span{text-align:right;color:var(--dim)}
+/* perillas: tapa de la jarra y perilla de la linterna */
+.dial{display:flex;align-items:center;gap:22px;margin-top:10px}
+.dial__face{--a:0deg;position:relative;flex:none;width:96px;height:96px;border-radius:50%;transform:rotate(var(--a));transition:transform .8s cubic-bezier(.5,1.6,.4,1)}
+.dial--knob .dial__face{background:radial-gradient(circle at 35% 30%,#ff6b5a,#d4161c 55%,#8a0a0e);
+  -webkit-mask:radial-gradient(circle,#000 62%,transparent 63%),repeating-conic-gradient(#000 0 7deg,transparent 7deg 15deg);mask:radial-gradient(circle,#000 62%,transparent 63%),repeating-conic-gradient(#000 0 7deg,transparent 7deg 15deg);box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.dial--knob .dial__mark{position:absolute;left:50%;top:10px;width:4px;height:22px;margin-left:-2px;border-radius:2px;background:#fff}
+.dial--lid .dial__face{background:radial-gradient(circle at 40% 35%,#4a4a4a,#111 70%);border:3px solid #6a6a6a;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.dial--lid .dial__mark{position:absolute;top:50%;right:-6px;width:16px;height:22px;margin-top:-11px;border-radius:3px;background:#d8d8d8}
+.dial--lid .dial__slots{position:absolute;top:50%;left:-6px;width:16px;height:22px;margin-top:-11px;border-radius:3px;background:repeating-linear-gradient(90deg,#d8d8d8 0 2px,transparent 2px 4px)}
+.dial__opts{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.dial__opts li{cursor:pointer;color:var(--dim);display:flex;align-items:center;gap:10px;transition:color .4s}
+.dial__opts li::before{content:"";width:8px;height:8px;border-radius:50%;border:1px solid currentColor;transition:background .4s}
+.dial__opts li.on{color:var(--ink)}
+.dial__opts li.on::before{background:currentColor}
+/* trama de baldosas que se rearma */
+.trama{display:grid;grid-template-columns:repeat(4,1fr);width:min(100%,260px);aspect-ratio:1;margin-top:10px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.trama i{--r:0deg;display:block;transform:rotate(var(--r));transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.trama svg{display:block;width:100%;height:100%}
+.trama .b{fill:var(--surface);stroke:var(--line)}
+.trama .m{fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round}
+
+/* ============================================================
+   LATE CALL — archivo de marca
+   ============================================================ */
+.sheet__hero{position:relative;display:grid;gap:16px;align-content:center;margin-bottom:clamp(30px,5vh,60px);
+  min-height:min(72vh,680px);border-radius:var(--r);overflow:hidden;isolation:isolate}
+.sheet__hero > *{position:relative;z-index:1}
+.sheet__hero p{color:var(--dim)}
+.sheet__hero .lc__intro{font-family:var(--sans);text-transform:none;letter-spacing:0;font-size:clamp(17px,1.5vw,21px);line-height:1.45;color:var(--ink);max-width:44ch}
+.lc__hint{display:none}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){.lc__hint{display:block}}
+/* rastro de fotos: aparecen donde pasa el mouse y se desvanecen */
+.lc__trail{position:absolute;z-index:0;left:0;top:0;width:clamp(120px,13vw,190px);aspect-ratio:3/4;object-fit:cover;border-radius:8px;
+  pointer-events:none;box-shadow:0 18px 40px rgba(0,0,0,.35);will-change:transform,opacity}
+.sheet__mark{width:min(100%,900px);height:auto}
+[data-theme=night] .sheet__mark{filter:invert(1)}
+/* las piezas aparecen cuando entran en pantalla; los loops corren solo si se ven */
+[data-lc-anim]{opacity:0;transition:opacity 1s var(--soft),transform 1.1s var(--ease);transition-delay:calc(var(--i,0) * .08s)}
+[data-lc-anim].in{opacity:1}
+.lc__stickers{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px);max-width:900px}
+.lc__stickers li{aspect-ratio:1;display:grid;place-items:center;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12%}
+.lc__stickers img{max-height:100%;object-fit:contain;animation:lcBob 5.5s var(--soft) infinite alternate;animation-delay:calc(var(--i) * -1.1s);animation-play-state:paused}
+.lc__stickers li.live img{animation-play-state:running}
+.lc__stickers li:hover img{animation-play-state:paused;transform:rotate(-6deg) scale(1.08);transition:transform .5s var(--ease)}
+@keyframes lcBob{0%{transform:translateY(-5%) rotate(-3deg)}100%{transform:translateY(5%) rotate(3deg)}}
+/* fotos */
+.lc__photos{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,2vw,24px);margin-top:clamp(50px,8vh,90px);align-items:start}
+.lcp img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:var(--r);border:1px solid var(--line);transition:transform 1s var(--ease)}
+.lcp:hover img{transform:scale(1.015)}
+.lcp figcaption{display:flex;justify-content:space-between;gap:10px;color:var(--dim);margin-top:12px}
+.lcp--a{grid-row:span 2;display:flex;flex-direction:column}
+.lcp--a img{flex:1;aspect-ratio:auto;height:100%;min-height:0}
+/* prendas */
+.lc__sub{margin-top:clamp(60px,10vh,110px)}
+.lc__tees{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
+.lc__tees li{display:flex;flex-direction:column;gap:12px;align-items:center;padding:clamp(14px,2vw,28px);border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.lc__tees img{width:100%;height:auto;transition:transform .9s var(--ease)}
+.lc__tees li:hover img{transform:translateY(-6px) rotate(-2deg) scale(1.04)}
+.lc__tees span{color:var(--dim)}
+/* sistema: piezas físicas y digitales */
+.lc__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,2vw,24px)}
+.lct{display:flex;flex-direction:column;gap:12px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:clamp(14px,1.8vw,24px);overflow:hidden}
+.lct figcaption{color:var(--dim);flex:none}
+.lct__art{flex:none;height:clamp(260px,34vw,500px);overflow:hidden;display:grid;place-items:center}
+.lct__art img{max-width:100%;max-height:clamp(260px,34vw,500px);width:auto;object-fit:contain}
+.a-swing{transform-origin:50% 0;animation:lcSwing 4.2s var(--soft) infinite alternate;animation-play-state:paused}
+.live .a-swing{animation-play-state:running}
+@keyframes lcSwing{from{transform:rotate(5deg)}to{transform:rotate(-5deg)}}
+.a-rise{transform:scale(.94);opacity:0;transition:transform 1.4s var(--ease) var(--dl,0s),opacity 1s var(--soft) var(--dl,0s)}
+.in .a-rise{transform:none;opacity:1}
+
+/* ---------- CONTACTO ---------- */
+.contact{min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px;isolation:isolate}
+.contact__kicker{color:var(--dim)}
+.contact__title{line-height:.92}
+.contact__title .serif{font-size:clamp(56px,11vw,190px)}
+/* "JUNTOS?" liso (negro de día, blanco de noche), letra por letra */
+.contact__title .chrome-text{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .06em;
+  font-weight:900;letter-spacing:-.06em;text-transform:uppercase;font-size:clamp(52px,10.5vw,180px);white-space:nowrap;color:var(--ink)}
+.contact__title .jl{display:inline-block;transform:translateY(105%)}
+.contact__title.in .jl{animation:jlUp .9s cubic-bezier(.2,.9,.2,1) calc(.15s + var(--i) * .07s) forwards,jlWave 7s ease-in-out calc(2.2s + var(--i) * .09s) infinite}
+@keyframes jlUp{to{transform:none}}
+@keyframes jlWave{0%,6%{transform:none}3%{transform:translateY(-7%)}}
+.contact__links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;max-width:900px;margin-top:10px}
+.contact__links a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:12px 20px;border:1px solid var(--line);border-radius:99px;font-weight:600;font-size:17px;
+  transition:background-color .4s,color .4s,border-color .4s}
+.contact__links a .ico{width:20px;height:20px;opacity:.85}
+.contact__links a:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.contact__foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;width:100%;margin-top:auto;padding-top:60px;color:var(--dim)}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width:1000px){
+  .work__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .work__grid .pcard{grid-column:span 1}
+  .work__grid .pcard--full{grid-column:1 / -1}
+  .work__grid .pcard--full .pcard__img{aspect-ratio:1.66}
+}
+@media (max-width:900px){
+  .hud__nav{display:none}
+  .menu-btn{display:inline-flex}
+  .about__grid{grid-template-columns:1fr}
+  .about__photo{max-width:420px}
+  .contact__foot{flex-direction:column;align-items:center}
+  .drop__stage{--S:min(88vw,520px)}
+  .pdet{grid-template-columns:1fr}
+  .pcase .pdet{min-height:0}
+  .cs__steps{grid-template-columns:1fr}
+  .cs__facts{grid-template-columns:1fr 1fr}.cs__facts div:nth-child(3){padding-left:0;border-left:0}.cs__facts div:nth-child(n+3){border-top:1px solid var(--line)}
+  .lc__tees{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){.madeby{grid-template-columns:auto minmax(0,1fr)}.madeby__tag{grid-column:1 / -1}}
+@media (min-width:701px){
+  .lcp--a{position:relative;align-self:stretch}
+  .lcp--a img{position:absolute;left:0;right:0;top:0;bottom:30px;width:100%;height:calc(100% - 30px)}
+  .lcp--a figcaption{position:absolute;left:0;right:0;bottom:0;margin:0}
+}
+@media (max-width:700px){
+  .lc__photos{grid-template-columns:1fr 1fr}.lcp--a{grid-column:1 / -1;grid-row:auto}.lcp--a img{aspect-ratio:3/4}
+  .lc__grid{grid-template-columns:1fr 1fr}.lct:first-child{grid-column:1 / -1}
+}
+@media (max-width:560px){
+  .work__grid{grid-template-columns:minmax(0,1fr)}.work__grid .pcard,.work__grid .pcard--wide,.work__grid .pcard--full{grid-column:auto}
+  .work__grid .pcard--wide .pcard__img,.work__grid .pcard--full .pcard__img{aspect-ratio:4/5}
+  .cs__txt p{font-size:16px}
+}
+@media (max-width:480px){.eps{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js [data-reveal],.js .hero__meta{opacity:1;filter:none}
+  [data-lc-anim],.a-rise,.cs-rv{opacity:1;transform:none}
+  .contact__title .jl{transform:none}
+  .scrollbar{display:none}
+}
+</style>
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+<i class="scrollbar" aria-hidden="true"></i>
+
+<header class="hud">
+  <button class="menu-btn mono" id="menuBtn" aria-expanded="false" aria-controls="menu"><i aria-hidden="true"></i>Menú</button>
+  <nav class="hud__nav mono" aria-label="Secciones">
+    <a href="#sobre">Sobre mí</a>
+    <a href="#trabajos">Trabajos</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+  <button class="theme" id="themeToggle" aria-label="Cambiar de modo">
+    <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+    <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+  </button>
+</header>
+
+<!-- menú para celular -->
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="Menú" hidden>
+  <div class="menu__bar">
+    <span class="mono">Menú</span>
+    <button class="sheet__close mono" id="menuClose">Cerrar <i>✕</i></button>
+  </div>
+  <nav class="menu__links" aria-label="Secciones">
+    <a href="#sobre"><span class="mono">01</span>Sobre mí</a>
+    <a href="#trabajos"><span class="mono">02</span>Trabajos</a>
+    <a href="#contacto"><span class="mono">03</span>Contacto</a>
+  </nav>
+  <p class="menu__foot mono"><span>Buenos Aires</span></p>
+</div>
+
+<main id="top">
+
+  <!-- PORTADA: video -->
+  <section class="hero" id="inicio">
+    <video class="hero__video" id="heroVideo" autoplay muted loop playsinline preload="metadata" poster="video/poster-portada.jpg" aria-hidden="true"></video>
+    <div class="hero__text">
+      <p class="hero__kicker serif">Portfolio</p>
+      <h1 class="hero__title"><span class="line"><span class="split">Silva</span></span><span class="line"><span class="split">Martín</span></span></h1>
+      <p class="hero__meta mono"><span>Diseño industrial</span><span>Buenos Aires</span><span>2026</span></p>
+    </div>
+  </section>
+
+
+  <!-- SOBRE MÍ -->
+  <section class="about" id="sobre">
+    <h2 class="sec-label mono" data-reveal>Sobre mí</h2>
+    <div class="about__grid about__grid--photo">
+      <figure class="about__photo" data-reveal><img src="img/silva-martin.webp" alt="Retrato de Silva Martín" width="800" height="800" loading="lazy"></figure>
+      <div>
+        <h2 class="big-serif" data-reveal>Pienso el objeto <em>y cómo se presenta.</em></h2>
+        <p data-reveal>Estudio Diseño Industrial en FADU, Universidad de Buenos Aires (UBA). Me gusta llevar las ideas a algo físico: modelar, imprimir y probar. Después armo cómo se muestran.</p>
+        <ul class="chips mono" data-reveal>
+          <li>Fusion 360</li><li>Rhino</li><li>Blender</li><li>CLO 3D</li><li>Impresión 3D</li><li>Illustrator</li><li>Photoshop</li><li>Lightroom</li><li>After Effects</li><li>Premiere</li>
+        </ul>
+      <dl class="facts mono" data-reveal>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg><span>Base</span></dt><dd>Buenos Aires, AR</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9.5 12 5l9.5 4.5L12 14zM6.5 11.5v4c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4M21.5 9.5v5"/></svg><span>Estudio</span></dt><dd>Diseño Industrial, FADU — UBA (desde 2025)</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Ahora</span></dt><dd>Disponible</dd></div>
+        <div><dt><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3 12.5h18"/></svg><span>Busco</span></dt><dd>Pasantía, junior 2027 o freelance</dd></div>
+      </dl>
+      </div>
+    </div>
+    <aside class="madeby" data-reveal>
+      <svg class="ico madeby__ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 6l-3 12"/></svg>
+      <p class="madeby__t">Esta web también es un proyecto mío. <em>La diseñé y armé yo, usando Claude.</em></p>
+      <span class="mono madeby__tag">Diseño · código · animación</span>
+    </aside>
+  </section>
+
+  <!-- TRABAJOS: una sola grilla, ordenada -->
+  <section class="work" id="trabajos">
+    <div class="drop" data-drop>
+      <div class="drop__stage">
+        <div class="scene">
+          <i class="floor"></i><i class="plate__shadow"></i>
+          <div class="plate" aria-hidden="true"><div class="shards"></div></div>
+          <i class="card-shadow"></i>
+          <div class="drop__card"><div class="card"><span class="serif">Trabajos</span><small class="mono">Objetos · Identidad · Digital</small></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="work__head">
+      <h2 class="sec-label mono">Trabajos</h2>
+      <span class="mono work__count">07 proyectos · 2024—2026</span>
+    </div>
+
+    <div class="work__grid">
+      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Linterna de cabeza para bomberos">
+        <div class="pcard__img dark render"><video src="video/linterna-giro.mp4" poster="img/linterna.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="pcard__meta mono"><span>01</span><span>Objeto · 2026</span></div>
+        <h3 class="pcard__title">Linterna de cabeza <em>para bomberos</em></h3>
+        <div class="pcard__story" hidden data-lead="Una linterna de cabeza para bomberos que se pone rápido y se maneja con guantes.">
+          <div class="cs">
+            <dl class="cs__facts mono cs-rv">
+              <div><dt>Materia</dt><dd>Diseño 1 · Cátedra Sanguinetti</dd></div>
+              <div><dt>Cuándo</dt><dd>1er cuatrimestre 2026</dd></div>
+              <div><dt>Trabajo</dt><dd>Individual</dd></div>
+              <div><dt>Entrega</dt><dd>Lámina A2 y render</dd></div>
+            </dl>
+            <div class="cs__steps">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">01 — Investigación</span>
+                <h3>Del carburo <em>al LED</em></h3>
+                <p>Empecé por la historia, desde las lámparas de carburo de los mineros hasta el LED, y por dónde se usan hoy: minería, trabajos eléctricos y rescate.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">02 — Pruebas</span>
+                <h3>Probarla <em>en la cabeza</em></h3>
+                <p>Con todo el peso adelante se cansa el cuello y la luz encandila al que tenés enfrente. Lo bueno: manos libres y luz adonde mirás.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">03 — El problema</span>
+                <h3>Qué necesita <em>un bombero</em></h3>
+                <p>Polvo, agua, calor y golpes. Se trabaja rápido, con guantes gruesos y muchas veces sin ver bien.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">04 — Propuesta</span>
+                <h3>Una perilla grande <em>y listo</em></h3>
+                <p>De tres propuestas salió una vincha con banda protectora y elástico atrás, que se pone en un segundo. Todo se maneja con una perilla roja pensada para usar con guantes.</p>
+                <div class="dial dial--knob cs-rv" data-dial>
+                  <div class="dial__face" aria-hidden="true"><i class="dial__mark"></i></div>
+                  <ol class="dial__opts mono"><li data-a="0">Frontal</li><li data-a="120">Lateral</li><li data-a="240">Off</li></ol>
+                </div>
+              </div>
+            </div>
+            <ul class="cs__specs cs-rv">
+              <li><b data-count="3">3</b><span>LED para luz amplia</span></li>
+              <li><b data-count="2">2</b><span>focos para luz concentrada</span></li>
+              <li><b data-count="3">3</b><span>posiciones de la perilla</span></li>
+              <li><b>USB-C</b><span>para cargarla</span></li>
+            </ul>
+            <section class="cs__final">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">Entrega final</span>
+                <h3>La lámina <em>que entregué</em></h3>
+              </div>
+              <figure class="cs__sheet cs-rv"><a href="img/case/linterna-lamina.webp" target="_blank" rel="noopener"><img src="img/case/linterna-lamina.webp" alt="Lámina final de la linterna de bomberos" loading="lazy" width="1700" height="2404"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+            </section>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Umbra, revestimiento de cartón">
+        <div class="pcard__img dark render"><video src="video/umbra-giro.mp4" poster="img/umbra.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="pcard__meta mono"><span>02</span><span>Objeto · 2026</span></div>
+        <h3 class="pcard__title">Umbra <em>revestimiento de cartón</em></h3>
+        <div class="pcard__story" hidden data-lead="Revestimiento de pared hecho con cartón descartado, inspirado en las baldosas porteñas.">
+          <div class="cs">
+            <dl class="cs__facts mono cs-rv">
+              <div><dt>Materia</dt><dd>Diseño 1 · Cátedra Sanguinetti</dd></div>
+              <div><dt>Cuándo</dt><dd>2do cuatrimestre 2026</dd></div>
+              <div><dt>Trabajo</dt><dd>En dupla</dd></div>
+              <div><dt>Créditos</dt><dd>Silva Martín y Ulises Borakievich</dd></div>
+            </dl>
+            <div class="cs__steps">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">01 — El material</span>
+                <h3>Material <em>con lo que se tira</em></h3>
+                <p>Cartón corrugado triturado, en remojo, mezclado con maicena, carbón, gelatina y agua caliente, y después al horno. Las cajas las juntábamos de estaciones de servicio y supermercados del barrio.</p>
+                <ul class="cs__recipe mono">
+                  <li><b data-count="75">75</b><i>ml</i><span>agua caliente</span></li>
+                  <li><b data-count="40">40</b><i>g</i><span>maicena</span></li>
+                  <li><b data-count="25">25</b><i>g</i><span>carbón</span></li>
+                  <li><b data-count="20">20</b><i>g</i><span>cartón</span></li>
+                  <li><b data-count="4">4</b><i>g</i><span>gelatina</span></li>
+                </ul>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">02 — La idea</span>
+                <h3>Las baldosas porteñas, <em>en la pared</em></h3>
+                <p>Tomamos la geometría de las baldosas clásicas de Buenos Aires. Un mismo módulo, girado, arma tramas distintas.</p>
+                <div class="trama cs-rv" data-trama aria-hidden="true"></div>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">03 — Molde y contramolde</span>
+                <h3>El problema <em>era el relleno</em></h3>
+                <p>El módulo macizo tardaba en secar, criaba hongos y gastaba mucho material. Con un contramolde le sacamos material donde no se ve: seca más rápido, sale más barato y no se tuerce.</p>
+              </div>
+            </div>
+            <ul class="cs__specs cs-rv">
+              <li><b data-count="35">35</b><span>% menos material por módulo</span></li>
+              <li><b data-count="95">95</b><span>mm de lado</span></li>
+              <li><b data-count="30">30</b><span>mm de alto</span></li>
+            </ul>
+            <section class="cs__final">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">El resultado</span>
+                <h3>El panel <em>terminado</em></h3>
+              </div>
+              <div class="cs__duo cs-rv">
+                <figure class="cs__photo"><img src="img/case/umbra-panel-1.webp" alt="Panel final de Umbra visto desde arriba" loading="lazy" width="1000" height="968"></figure>
+                <figure class="cs__photo"><img src="img/case/umbra-panel-2.webp" alt="Panel final de Umbra de frente, con luz rasante" loading="lazy" width="1000" height="962"></figure>
+              </div>
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">Entrega final</span>
+                <h3>La lámina <em>que entregamos</em></h3>
+              </div>
+              <figure class="cs__sheet cs-rv"><a href="img/case/rev-lamina.webp" target="_blank" rel="noopener"><img src="img/case/rev-lamina.webp" alt="Lámina final del revestimiento Umbra" loading="lazy" width="1700" height="2405"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+            </section>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Jarra de autor">
+        <div class="pcard__img dark render"><video src="video/jarra-giro.mp4" poster="img/jarra.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
+        <div class="pcard__meta mono"><span>03</span><span>Objeto · 2026</span></div>
+        <h3 class="pcard__title">Jarra <em>de autor</em></h3>
+        <div class="pcard__story" hidden data-lead="Una jarra de vidrio y metal con una tapa que gira para elegir cómo servir.">
+          <div class="cs">
+            <dl class="cs__facts mono cs-rv">
+              <div><dt>Materia</dt><dd>Diseño 1 · Cátedra Sanguinetti</dd></div>
+              <div><dt>Cuándo</dt><dd>1er cuatrimestre 2026</dd></div>
+              <div><dt>Trabajo</dt><dd>En grupo</dd></div>
+              <div><dt>Entrega</dt><dd>Lámina, planos y render</dd></div>
+            </dl>
+            <div class="cs__steps">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">01 — Análisis</span>
+                <h3>Mirar jarras <em>que ya existen</em></h3>
+                <p>Analizamos forma, material, agarre y capacidad, y cómo se usan al servir. Todo pasa entre el agarre y el pico.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">02 — La forma</span>
+                <h3>Vidrio con una curva <em>para la mano</em></h3>
+                <p>Un cilindro de vidrio que se curva donde va la mano, entre dos anillos de metal. El de abajo hace de apoyo para que el vidrio no toque la mesa.</p>
+                <ul class="cs__specs cs__specs--in">
+                  <li><b data-count="120">120</b><span>mm de diámetro</span></li>
+                  <li><b data-count="251">251</b><span>mm de alto</span></li>
+                </ul>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">03 — La tapa</span>
+                <h3>Girar <em>para elegir</em></h3>
+                <p>Tres posiciones: cerrada para guardarla, abierta para un chorro amplio y con ranuras para filtrar lo sólido.</p>
+                <div class="dial dial--lid cs-rv" data-dial>
+                  <div class="dial__face" aria-hidden="true"><i class="dial__mark"></i><i class="dial__slots"></i></div>
+                  <ol class="dial__opts mono"><li data-a="0">Cerrada</li><li data-a="-90">Abierta</li><li data-a="90">Filtro</li></ol>
+                </div>
+              </div>
+            </div>
+            <section class="cs__final">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">Entrega final</span>
+                <h3>La lámina <em>que entregamos</em></h3>
+              </div>
+              <figure class="cs__sheet cs-rv"><a href="img/case/jarra-lamina.webp" target="_blank" rel="noopener"><img src="img/case/jarra-lamina.webp" alt="Lámina final de la jarra" loading="lazy" width="1700" height="2267"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+            </section>
+          </div>
+        </div>
+      </article>
+      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Bob Esponja de metal, documentación técnica">
+        <div class="pcard__img type"><span class="type__t">Bob Esponja</span><span class="mono">Muñeco articulado · Metal · 21 planos</span></div>
+        <div class="pcard__meta mono"><span>04</span><span>Técnico · 2026</span></div>
+        <h3 class="pcard__title">Bob Esponja <em>de metal</em></h3>
+        <div class="pcard__story" hidden data-lead="Un muñeco articulado rediseñado en metal, con cada pieza pensada para un proceso real y 21 planos que lo explican.">
+          <div class="cs">
+            <dl class="cs__facts mono cs-rv">
+              <div><dt>Materia</dt><dd>Tecnología 1 · Cátedra Paglianiti</dd></div>
+              <div><dt>Cuándo</dt><dd>2do cuatrimestre 2026</dd></div>
+              <div><dt>Trabajo</dt><dd>En grupo</dd></div>
+              <div><dt>Créditos</dt><dd>Silva Martín, Francisco Vener e Ignacio Villarroel</dd></div>
+            </dl>
+            <div class="cs__steps">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">01 — La consigna</span>
+                <h3>Un muñeco, <em>pero de metal</em></h3>
+                <p>Tomar un muñeco y rediseñarlo para fabricarlo en metal: elegir el material y el proceso de cada pieza, y documentarlo todo con planos IRAM.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">02 — Procesos</span>
+                <h3>Cada pieza, <em>su proceso</em></h3>
+                <ul class="cs__recipe mono">
+                  <li><b>Cera</b><i>perdida</i><span>cara, brazos y zapatos</span></li>
+                  <li><b>Chapa</b><i>SAE 1010</i><span>cabeza y cuerpo: láser y plegado</span></li>
+                  <li><b>Torno</b><i>aluminio y acero</i><span>piernas y short</span></li>
+                </ul>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">03 — Uniones</span>
+                <h3>Todo <em>a la vista</em></h3>
+                <p>Sin pegamento: varillas roscadas, anillos Seeger y tuercas autofrenantes. Los hombros y la cadera giran sobre ejes, así que el muñeco se mueve.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">04 — Maqueta</span>
+                <h3>Comprobarlo <em>en escala real</em></h3>
+                <div class="cs__duo"><figure class="cs__photo"><img src="img/tp-final/maqueta-frente.webp" alt="Maqueta del muñeco de frente" loading="lazy" width="1200" height="1500"></figure><figure class="cs__photo"><img src="img/tp-final/maqueta-espalda.webp" alt="Maqueta del muñeco de espaldas" loading="lazy" width="1200" height="1500"></figure></div>
+              </div>
+            </div>
+            <ul class="cs__specs cs-rv">
+              <li><b data-count="21">21</b><span>planos</span></li>
+              <li><b data-count="14">14</b><span>posiciones en el conjunto</span></li>
+              <li><b data-count="280">280</b><span>mm de alto</span></li>
+            </ul>
+            <section class="cs__final">
+              <div class="cs__txt cs__txt--wide cs-rv">
+                <span class="cs__n mono">Documentación</span>
+                <h3>Los planos, <em>uno por uno</em></h3>
+              </div>
+              <ul class="cs__plans cs-rv">
+                <li><a href="img/tp-final/planos/plano-01.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-01-mini.webp" alt="Plano 1: plano de conjunto" loading="lazy" width="520" height="368"></a><span class="mono">01 · Plano de conjunto</span></li>
+                <li><a href="img/tp-final/planos/plano-02.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-02-mini.webp" alt="Plano 2: explotada general" loading="lazy" width="520" height="368"></a><span class="mono">02 · Explotada general</span></li>
+                <li><a href="img/tp-final/planos/plano-03.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-03-mini.webp" alt="Plano 3: explotada 1" loading="lazy" width="368" height="520"></a><span class="mono">03 · Explotada 1</span></li>
+                <li><a href="img/tp-final/planos/plano-04.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-04-mini.webp" alt="Plano 4: subconjunto 1" loading="lazy" width="368" height="520"></a><span class="mono">04 · Subconjunto 1</span></li>
+                <li><a href="img/tp-final/planos/plano-05.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-05-mini.webp" alt="Plano 5: explotada 2" loading="lazy" width="368" height="520"></a><span class="mono">05 · Explotada 2</span></li>
+                <li><a href="img/tp-final/planos/plano-06.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-06-mini.webp" alt="Plano 6: subconjunto 2" loading="lazy" width="368" height="520"></a><span class="mono">06 · Subconjunto 2</span></li>
+                <li><a href="img/tp-final/planos/plano-07.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-07-mini.webp" alt="Plano 7: explotada 3" loading="lazy" width="368" height="520"></a><span class="mono">07 · Explotada 3</span></li>
+                <li><a href="img/tp-final/planos/plano-08.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-08-mini.webp" alt="Plano 8: subconjunto 3" loading="lazy" width="368" height="520"></a><span class="mono">08 · Subconjunto 3</span></li>
+                <li><a href="img/tp-final/planos/plano-09.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-09-mini.webp" alt="Plano 9: eje de piernas" loading="lazy" width="368" height="520"></a><span class="mono">09 · Eje de piernas</span></li>
+                <li><a href="img/tp-final/planos/plano-10.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-10-mini.webp" alt="Plano 10: zapato" loading="lazy" width="368" height="520"></a><span class="mono">10 · Zapato</span></li>
+                <li><a href="img/tp-final/planos/plano-11.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-11-mini.webp" alt="Plano 11: seeger y espárrago" loading="lazy" width="368" height="520"></a><span class="mono">11 · Seeger y espárrago</span></li>
+                <li><a href="img/tp-final/planos/plano-12.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-12-mini.webp" alt="Plano 12: brazo" loading="lazy" width="520" height="368"></a><span class="mono">12 · Brazo</span></li>
+                <li><a href="img/tp-final/planos/plano-13.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-13-mini.webp" alt="Plano 13: tapa de hombro" loading="lazy" width="368" height="520"></a><span class="mono">13 · Tapa de hombro</span></li>
+                <li><a href="img/tp-final/planos/plano-14.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-14-mini.webp" alt="Plano 14: tuerca autofrenante" loading="lazy" width="368" height="520"></a><span class="mono">14 · Tuerca autofrenante</span></li>
+                <li><a href="img/tp-final/planos/plano-15.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-15-mini.webp" alt="Plano 15: cuerpo" loading="lazy" width="368" height="520"></a><span class="mono">15 · Cuerpo</span></li>
+                <li><a href="img/tp-final/planos/plano-16.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-16-mini.webp" alt="Plano 16: short" loading="lazy" width="368" height="520"></a><span class="mono">16 · Short</span></li>
+                <li><a href="img/tp-final/planos/plano-17.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-17-mini.webp" alt="Plano 17: eje roscado" loading="lazy" width="368" height="520"></a><span class="mono">17 · Eje roscado</span></li>
+                <li><a href="img/tp-final/planos/plano-18.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-18-mini.webp" alt="Plano 18: boca" loading="lazy" width="368" height="520"></a><span class="mono">18 · Boca</span></li>
+                <li><a href="img/tp-final/planos/plano-19.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-19-mini.webp" alt="Plano 19: ojos" loading="lazy" width="368" height="520"></a><span class="mono">19 · Ojos</span></li>
+                <li><a href="img/tp-final/planos/plano-20.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-20-mini.webp" alt="Plano 20: nariz" loading="lazy" width="368" height="520"></a><span class="mono">20 · Nariz</span></li>
+                <li><a href="img/tp-final/planos/plano-21.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-21-mini.webp" alt="Plano 21: cabeza" loading="lazy" width="520" height="368"></a><span class="mono">21 · Cabeza</span></li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </article>
+      <!-- PÓSTERS: oculto hasta tener imágenes. Para mostrarlo, sacá este comentario y sumá 1 al contador.
+      <article class="pcard" data-open tabindex="0" role="button">
+        <div class="pcard__img ph"><span class="mono">[ Pósters — en producción ]</span></div>
+        <div class="pcard__meta mono"><span>04</span><span>Identidad · 2026</span></div>
+        <h3 class="pcard__title">Pósters</h3>
+        <div class="pcard__more" hidden><p>Serie de pósters 50×70. En proceso.</p></div>
+      </article>
+      -->
+      <article class="pcard pcard--wide" data-open-lc tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Late Call, mi marca de ropa">
+        <div class="pcard__img logo"><img src="img/lc/wordmark.webp" alt="Logo Late Call®" loading="lazy" width="900" height="167"></div>
+        <div class="pcard__meta mono"><span>05</span><span>Identidad · 2024—2025</span></div>
+        <h3 class="pcard__title">Late Call<sup>®</sup> <em>mi marca de ropa</em></h3>
+      </article>
+      <article class="pcard pcard--wide" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: The Blueprint Lab, canal de YouTube">
+        <div class="pcard__img type"><span class="type__t">The Blueprint Lab</span><span class="mono">YouTube · TikTok</span></div>
+        <div class="pcard__meta mono"><span>06</span><span>Contenido · desde 2026</span></div>
+        <h3 class="pcard__title">The Blueprint Lab</h3>
+        <div class="pcard__more" hidden>
+          <p>Canal de YouTube y TikTok sobre el diseño que hay en los objetos de todos los días.</p>
+          <div class="eps">
+          <article class="ep"><span class="mono">Ep. 01</span><b>Juicero</b><i class="mono">La exprimidora de 400 dólares</i></article>
+          <article class="ep"><span class="mono">Ep. 02</span><b>BIC Cristal</b><i class="mono">La birome más vendida del mundo</i></article>
+          <article class="ep"><span class="mono">Ep. 03</span><b>Teclados</b><i class="mono">Un diseño de 1984 que seguimos copiando</i></article>
+          <article class="ep"><span class="mono">Ep. 04</span><b>LEGO</b><i class="mono">El ladrillo de 1958 que todavía encaja</i></article>
+          <article class="ep"><span class="mono">Ep. 05</span><b>Magiclick</b><i class="mono">El encendedor con garantía de 104 años</i></article>
+          <article class="ep ep--next"><span class="mono">Ep. 06</span><b>Próximamente</b><i class="mono">En producción</i></article>
+        </div>
+        </div>
+      </article>
+      <article class="pcard pcard--full" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: DOBLET, ahorrar con amigos">
+        <div class="pcard__img type"><span class="type__t">DOBLET</span><span class="mono">App web · Asistente de IA · Ahorro</span></div>
+        <div class="pcard__meta mono"><span>07</span><span>Digital · 2026</span></div>
+        <h3 class="pcard__title">DOBLET <em>ahorrar con amigos</em></h3>
+        <div class="pcard__story" hidden data-lead="Una app con un asistente de IA: le contás lo que gastás, él hace las cuentas y se arma una competencia entre amigos.">
+          <div class="cs">
+            <dl class="cs__facts mono cs-rv">
+              <div><dt>Qué</dt><dd>App web con asistente de IA</dd></div>
+              <div><dt>Hice</dt><dd>Idea, UX/UI, identidad</dd></div>
+              <div><dt>Código</dt><dd>Escrito con Claude</dd></div>
+              <div><dt>Estado</dt><dd>En prueba privada</dd></div>
+            </dl>
+            <div class="cs__steps">
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">01 — El asistente</span>
+                <h3>Hablar en vez <em>de llenar planillas</em></h3>
+                <p>Le escribís, le mandás un audio o la foto del ticket. La IA entiende el gasto, te lo muestra y lo guarda recién cuando le decís que sí.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">02 — La regla</span>
+                <h3>Gana quien guarda más, <em>no quien más tiene</em></h3>
+                <p>Lo que cobraste es tu 100% y cada gasto resta. Tus amigos ven tu porcentaje, nunca tus montos.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">03 — El árbitro</span>
+                <h3>Doble T <em>cobra todo</em></h3>
+                <p>Es la app hecha personaje: felicita, se enoja y chicanea. Los fallos salen de reglas y datos reales, no de una IA que improvisa.</p>
+              </div>
+              <div class="cs__txt cs-rv">
+                <span class="cs__n mono">04 — Cómo se hizo</span>
+                <h3>Lo empecé solo, <em>dirigiendo a una IA</em></h3>
+                <p>Definí el producto, las reglas del juego y la dirección visual. El código lo escribió Claude a partir de mis pedidos y correcciones.</p>
+              </div>
+            </div>
+            <figure class="cs__photo cs-rv"><img src="img/doblet/pantallas.webp" alt="Tres pantallas de DOBLET: el chat, el inicio y los amigos" loading="lazy" width="1800" height="1389"></figure>
+            <figure class="cs__photo cs-rv"><img src="img/doblet/arbitro.webp" alt="Doble T, el árbitro de DOBLET" loading="lazy" width="1820" height="988"></figure>
+            <div class="cs__duo"><figure class="cs__photo cs-rv"><img src="img/doblet/auras.webp" alt="Cuatro auras, los avatares de DOBLET" loading="lazy" width="1400" height="1520"></figure><figure class="cs__photo cs-rv"><img src="img/doblet/copas.webp" alt="Doce copas de la vitrina" loading="lazy" width="1400" height="1520"></figure></div>
+            <figure class="cs__photo cs-rv"><img src="img/doblet/mas.webp" alt="Pantallas de mensajes, ahorros y casa" loading="lazy" width="1800" height="1389"></figure>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <div class="lc__detail" id="lcDetail" hidden>
+      <div class="sheet__hero">
+        <img src="img/lc/wordmark.webp" alt="Late Call®" class="sheet__mark" width="900" height="167">
+        <p class="mono">Marca propia · 2024—2025 · Buenos Aires</p>
+        <!-- REVISAR: texto de presentación de la marca (escribilo con tus palabras y sumá algún dato concreto: prendas, ventas, drops) -->
+        <p class="lc__intro">Mi marca de ropa. Diseñé la identidad, las prendas, las piezas gráficas y la tienda online.</p>
+        <p class="mono lc__hint">Mové el mouse ↗</p>
+      </div>
+      <ul class="lc__stickers" aria-label="Stickers y parches">
+      <li data-lc-anim style="--i:0"><img src="img/lc/sticker.webp" alt="Sticker Late Call" loading="lazy" width="489" height="290"></li>
+      <li data-lc-anim style="--i:1"><img src="img/lc/oval.webp" alt="Logo oval Late Call" loading="lazy" width="311" height="222"></li>
+      <li data-lc-anim style="--i:2"><img src="img/lc/parche-living.webp" alt="Parche livinginyourmind" loading="lazy" width="265" height="197"></li>
+    </ul>
+
+    <!-- fotos: solo las mejores -->
+      <div class="lc__photos">
+        <figure class="lcp lcp--a" data-lc-anim style="--i:0"><img src="img/fotos/lc-galeria-1.webp" alt="Dos chicos sentados en una escalera con remeras Late Call" loading="lazy" width="825" height="1100"><figcaption class="mono"><span>01</span><span>Escalera</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:1"><img src="img/fotos/lc-galeria-2.webp" alt="Chica con remera blanca sosteniendo un afiche MISSING de Late Call" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>02</span><span>MISSING · afiche</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:2"><img src="img/fotos/lc-galeria-3.webp" alt="Chica de espaldas pegando un afiche MISSING en una persiana" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>03</span><span>MISSING · persiana</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:3"><img src="img/fotos/lc-galeria-4.webp" alt="Chico leyendo el diario Late Call sentado en un banco" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>04</span><span>Diario Late Call</span></figcaption></figure>
+        <figure class="lcp" data-lc-anim style="--i:4"><img src="img/fotos/lc-galeria-5.webp" alt="Dos personas junto a una columna con ropa Late Call" loading="lazy" width="733" height="1100"><figcaption class="mono"><span>05</span><span>Dúo</span></figcaption></figure>
+      </div>
+
+    <!-- prendas -->
+    <h3 class="sec-label mono lc__sub" data-reveal>Prendas</h3>
+    <ul class="lc__tees">
+      <li data-lc-anim style="--i:0"><img src="img/lc/remera-1978.webp" alt="Remera negra 1978" loading="lazy" width="422" height="301"><span class="mono">1978 · negra</span></li>
+      <li data-lc-anim style="--i:1"><img src="img/lc/remera-trio.webp" alt="Remera blanca trío" loading="lazy" width="425" height="302"><span class="mono">Trío · blanca</span></li>
+      <li data-lc-anim style="--i:2"><img src="img/lc/remera-nokias.webp" alt="Remera negra con Nokias" loading="lazy" width="408" height="291"><span class="mono">Nokia · negra</span></li>
+      <li data-lc-anim style="--i:3"><img src="img/lc/remera-baby.webp" alt="Baby tee blanca" loading="lazy" width="417" height="297"><span class="mono">Baby tee · blanca</span></li>
+    </ul>
+
+    <!-- sistema de objetos -->
+    <h3 class="sec-label mono lc__sub" data-reveal>Sistema — piezas físicas y digitales</h3>
+    <div class="lc__grid lc__grid--3">
+      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-swing" src="img/lc/tag.webp" alt="Etiqueta colgante Late Call" loading="lazy" width="385" height="900"></div><figcaption class="mono">Etiqueta</figcaption></figure>
+      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" src="img/lc/celu-camara.webp" alt="Celular fotografiando un afiche Late Call" loading="lazy" width="450" height="900"></div><figcaption class="mono">We design to stay in your head</figcaption></figure>
+      <figure class="lct lct--tall" data-lc-anim><div class="lct__art"><img class="a-rise" style="--dl:.15s" src="img/lc/celu-tienda.webp" alt="Tienda online de Late Call en un celular" loading="lazy" width="450" height="900"></div><figcaption class="mono">Tienda online</figcaption></figure>
+    </div>
+    </div>
+  </section>
+
+
+  <!-- CONTACTO -->
+  <section class="contact" id="contacto">
+    <p class="mono contact__kicker" data-reveal>Pasantías · freelance · proyectos</p>
+    <h2 class="contact__title" data-reveal><span class="serif">¿Trabajamos</span><br><span class="chrome-text">juntos?</span></h2>
+    <p class="contact__kicker" data-reveal>Escribime por el chat de Fiverr.</p>
+    <div class="contact__foot mono">
+      <span>© 2026 Silva Martín</span>
+      <span>Buenos Aires · <span id="clock">--:--</span></span>
+    </div>
+  </section>
+
+</main>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
+  <div class="sheet__panel">
+    <div class="sheet__bar">
+      <span class="mono" id="sheetTitle">—</span>
+      <button class="sheet__close mono" id="sheetClose">Cerrar <i>✕</i></button>
+    </div>
+    <div class="sheet__body" id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+/* SILVA MARTÍN — portfolio */
+{
+const $ = (s, c = document) => c.querySelector(s);
+const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const root = document.documentElement;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+
+/* letras de la portada: se separan en spans (sin cambiar el tamaño de nada) */
+let gi = 0;
+const heroEl = $('.hero'), h1 = $('.hero__title');
+if (h1) h1.setAttribute('aria-label', $$('.split', h1).map(x => x.textContent.trim()).join(' '));   /* el lector de pantalla lee "Silva Martín", no letra por letra */
+$$('.split').forEach(el => {
+  const t = el.textContent; el.textContent = ''; el.setAttribute('aria-hidden', 'true');
+  [...t].forEach(c => {
+    const s = document.createElement('span'); s.className = 'ch'; s.textContent = c; 
+    s.style.setProperty('--gi', gi); gi++;
+    el.appendChild(s);
+  });
+});
+/* entrada: las letras entran en foco; los datos de abajo aparecen hacia el final */
+const printed = () => heroEl.classList.add('printed');
+if (reduce || !heroEl) { if (heroEl) printed(); }
+else {
+  heroEl.classList.add('focusing');
+  setTimeout(printed, (.1 + (gi - 1) * .06 + 1.3) * 1000 * .75);
+  setTimeout(() => heroEl.classList.remove('focusing'), (.1 + (gi - 1) * .06 + 1.3) * 1000 + 100);
+}
+
+/* video de portada: vertical en celular, horizontal en compu */
+const hv = $('#heroVideo');
+if (hv) {
+  const pick = () => {
+    const src = innerWidth / innerHeight < .8 ? 'video/portada-vertical.mp4' : 'video/portada-horizontal.mp4';
+    if (hv.dataset.src !== src) { hv.dataset.src = src; hv.src = src; if (!reduce) hv.play().catch(() => {}); }
+  };
+  if (reduce) hv.removeAttribute('autoplay');
+  pick(); addEventListener('resize', pick);
+}
+
+/* portada: las letras cerca del puntero se vuelven huecas (solo contorno).
+   Si nadie toca nada, una barrida automática cada tanto. */
+const ht = $('.hero__title');
+if (ht && !reduce) {
+  const chs = $$('.ch', ht), hero = $('.hero');
+  let boxes = [], lastMove = 0, sweeping = false;
+  const measure = () => { boxes = chs.map(c => { const r = c.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }); };
+  const paint = (x, y, R) => chs.forEach((c, i) => {
+    const [cx, cy] = boxes[i]; const d = Math.hypot(cx - x, (cy - y) * 1.4);
+    c.style.setProperty('--h', clamp(1 - d / R).toFixed(3));
+  });
+  const clear = () => chs.forEach(c => c.style.setProperty('--h', 0));
+  hero.addEventListener('pointermove', e => { if (e.pointerType !== 'mouse' || sweeping) return; lastMove = performance.now(); if (!boxes.length) measure(); paint(e.clientX, e.clientY, Math.max(150, innerWidth * .11)); });
+  hero.addEventListener('pointerleave', clear);
+  addEventListener('resize', () => boxes = []);
+  addEventListener('scroll', () => { boxes = []; }, { passive: true });
+  const sweep = () => {
+    if (sweeping || scrollY > innerHeight * .4 || document.hidden || performance.now() - lastMove < 5000) return;
+    measure(); sweeping = true;
+    const bx = boxes, r = ht.getBoundingClientRect(), t0 = performance.now(), dur = 1500;   /* bx: copia, por si un scroll borra las medidas a mitad de la barrida */
+    const fr = now => {
+      const k = clamp((now - t0) / dur), x = r.left - 120 + (r.width + 240) * k;
+      chs.forEach((c, i) => { const d = Math.abs(bx[i][0] - x); c.style.setProperty('--h', clamp(1 - d / 130).toFixed(3)); });
+      if (k < 1) requestAnimationFrame(fr); else { clear(); sweeping = false; }
+    };
+    requestAnimationFrame(fr);
+  };
+  setTimeout(() => { sweep(); setInterval(sweep, 6500); }, 2600);
+}
+
+/* reloj */
+const clock = $('#clock');
+const tick = () => clock.textContent = new Date().toLocaleTimeString('es-AR', { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: 'America/Argentina/Buenos_Aires' });
+tick(); setInterval(tick, 20000);
+
+/* aparecer al scrollear */
+const revObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); revObs.unobserve(e.target); } }), { threshold: .12 });
+$$('[data-reveal]').forEach(el => revObs.observe(el));
+
+/* menú: marca la sección actual */
+const hud = $('.hud');
+let lastY = 0;
+const navLinks = $$('.hud__nav a');
+const secObs = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
+}), { rootMargin: '-45% 0px -50% 0px' });
+$$('section[id]').forEach(s => secObs.observe(s));
+
+/* día / noche */
+const themeBtn = $('#themeToggle');
+const themeLabel = () => themeBtn.setAttribute('aria-label', root.dataset.theme === 'day' ? 'Activar modo noche' : 'Activar modo día');
+themeLabel();
+themeBtn.addEventListener('click', () => {
+  const t = root.dataset.theme === 'day' ? 'night' : 'day';
+  root.dataset.theme = t; themeLabel();
+  try { localStorage.setItem('ms-theme', t); } catch (e) {}
+});
+
+/* mientras hay una ventana abierta (menú o proyecto), lo de atrás no se puede tocar ni recorrer con el teclado */
+const gridVids = $$('.work__grid video');
+const backdrop = on => {
+  [hud, $('main')].forEach(el => el.inert = on);
+  if (on) gridVids.forEach(v => v.pause()); else vidObs && gridVids.forEach(v => { if (v._vis) v.play().catch(() => {}); });
+};
+
+/* videos de la grilla: se cargan y reproducen solo cuando están en pantalla */
+let vidObs = null;
+if (!reduce && 'IntersectionObserver' in window) {
+  vidObs = new IntersectionObserver(es => es.forEach(e => {
+    const v = e.target; v._vis = e.isIntersecting;
+    if (e.isIntersecting && !root.classList.contains('sheet-open')) v.play().catch(() => {}); else v.pause();
+  }), { rootMargin: '120px 0px' });
+  gridVids.forEach(v => vidObs.observe(v));
+}
+
+/* tarjetas: el borde cromado sigue al mouse */
+$$('.work__grid .pcard__img').forEach(el => el.addEventListener('pointermove', e => {
+  const r = el.getBoundingClientRect();
+  el.style.setProperty('--mx', (e.clientX - r.left).toFixed(0) + 'px');
+  el.style.setProperty('--my', (e.clientY - r.top).toFixed(0) + 'px');
+}));
+
+/* menú para celular */
+const menu = $('#menu'), menuBtn = $('#menuBtn');
+const openMenu = () => {
+  menu.hidden = false; root.classList.add('menu-open'); backdrop(true);
+  menuBtn.setAttribute('aria-expanded', 'true');
+  $('a', menu).focus({ preventScroll: true });
+};
+const closeMenu = (back = true) => {
+  if (menu.hidden) return;
+  menu.hidden = true; root.classList.remove('menu-open'); backdrop(false);
+  menuBtn.setAttribute('aria-expanded', 'false');
+  if (back) menuBtn.focus({ preventScroll: true });
+};
+menuBtn.addEventListener('click', openMenu);
+$('#menuClose').addEventListener('click', () => closeMenu());
+$$('.menu__links a', menu).forEach(a => a.addEventListener('click', () => closeMenu(false)));
+addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+matchMedia('(min-width: 901px)').addEventListener('change', e => { if (e.matches) closeMenu(false); });
+
+/* plato en 3D: la tarjeta cae desde arriba, se apoya, y el plato se parte en pedazos */
+const smooth = t => t * t * (3 - 2 * t);
+const N = 9, TH = 14, TILT = 60, BASE = -14;   /* pedazos · espesor del plato (px) · inclinación · giro de la tarjeta */
+const rand = (i, k) => { const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return x - Math.floor(x); };
+/* un plato = capas apiladas en Z: canto (varias) + ala cromada + fondo hundido */
+const layers = clip => {
+  const cp = clip ? ';clip-path:' + clip : '';
+  let h = '';
+  for (let z = 0; z < TH; z += 3.5) h += `<i class="pl pl--side" style="--z:${z}px;--k:${(z / TH).toFixed(2)}${cp}"></i>`;
+  h += `<i class="pl pl--rim" style="--z:${TH}px${cp}"></i>`;
+  h += `<i class="pl pl--well" style="--z:${TH + .4}px${cp}"></i>`;
+  return h;
+};
+const drops = $$('[data-drop]').map((el, di) => {
+  const box = $('.shards', el);
+  const whole = document.createElement('div'); whole.className = 'plate__whole'; whole.innerHTML = layers(''); box.before(whole);
+  const cx = 48 + rand(di, 1) * 4, cy = 46 + rand(di, 2) * 8;
+  const angs = [...Array(N)].map((_, i) => (i + rand(di * 9 + i, 3) * .6) / N * Math.PI * 2);
+  const pt = (a, r, ox = 50, oy = 50) => `${(ox + Math.cos(a) * r).toFixed(1)}% ${(oy + Math.sin(a) * r).toFixed(1)}%`;
+  const mids = angs.map((a, i) => pt(a + (rand(i, 4) - .5) * .25, 14 + rand(i, 5) * 16, cx, cy));
+  const shards = angs.map((a0, i) => {
+    const j = (i + 1) % N, a1 = angs[j] + (j === 0 ? Math.PI * 2 : 0), am = (a0 + a1) / 2;
+    const sh = document.createElement('div'); sh.className = 'shard';
+    sh.innerHTML = layers(`polygon(${cx}% ${cy}%, ${mids[i]}, ${pt(a0, 90)}, ${pt(am, 90)}, ${pt(a1, 90)}, ${mids[j]})`);
+    box.appendChild(sh);
+    return { sh, dx: Math.cos(am), dy: Math.sin(am), spin: (rand(i, 6) - .5) * 70, far: .5 + rand(i, 7) * .6,
+      tx: (rand(i, 8) - .5) * 50, ty: (rand(i, 9) - .5) * 50, lift: .6 + rand(i, 10) * .6 };
+  });
+  return { el, whole, scene: $('.scene', el), card: $('.drop__card', el), cs: $('.card-shadow', el), shards, shadow: $('.plate__shadow', el) };
+});
+const updDrops = () => {
+  const H = innerHeight;
+  drops.forEach(d => {
+    const r = d.el.getBoundingClientRect();
+    if (r.bottom < -50 || r.top > H + 50) return;
+    const S = d.scene.offsetWidth;
+    /* cuando la escena llega arriba, la tarjeta cae y rompe el plato en menos de un segundo */
+    if (!d.t0 && r.top <= H * .04) { d.t0 = performance.now(); playDrops(); }
+    if (d.t0 && r.top > H * .6) d.t0 = 0;    /* si volvés para arriba, se rearma */
+    const f = reduce ? 1 : d.t0 ? clamp((performance.now() - d.t0) / 560) : 0;
+    const t = clamp(f / .42);                 /* cae con gravedad */
+    const b = clamp((f - .42) / .58);         /* el plato se parte */
+    const zTop = (H * .6 + S * .4) / 1.16, rest = TH + 2;
+    let z = rest + (zTop - rest) * (1 - (.35 * t + .65 * t * t));
+    if (r.top > 0) z += r.top / 1.16 + 40;   /* mientras la escena entra, la tarjeta sigue fuera de la pantalla (nunca se ve cortada) */
+    const fallY = -(z - rest) * .58;          /* compensa la inclinación: cae derecho en pantalla, sin acercarse a cámara */
+    if (b > 0) z = rest + Math.sin(Math.PI * clamp(b * 4)) * 10;   /* golpe y rebote chiquito, apoyada sobre los pedazos */
+    const rx = -TILT * (1 - smooth(t));        /* arriba mira a cámara; al final queda acostada */
+    const rz = BASE * (1 - t * .5) + (b > 0 ? Math.sin(b * 30) * 2 * (1 - b) : 0) + b * BASE * .25;
+    d.card.style.transform = `translate(-50%,-50%) translate3d(0,${fallY.toFixed(1)}px,${z.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) rotateX(${rx.toFixed(2)}deg)`;
+    d.card.style.setProperty('--f', t.toFixed(3));
+    /* sombra de la tarjeta: más chica y nítida cuanto más cerca */
+    const near = clamp(1 - (z - rest) / (zTop * .8));
+    const surf = b > .45 ? 1 : rest - 1.4;
+    d.cs.style.transform = `translate(-50%,-50%) translateZ(${surf.toFixed(1)}px) rotateZ(${rz.toFixed(2)}deg) scale(${(1.25 - near * .27).toFixed(3)},${(1.25 - near * .27) * (.25 + .75 * smooth(t))})`;
+    d.cs.style.opacity = (.12 + near * .6).toFixed(3);
+    const broken = b > 0;
+    d.whole.style.display = broken ? 'none' : '';
+    const e = 1 - Math.pow(1 - clamp(b * 1.6), 3);
+    d.shards.forEach(s => {
+      s.sh.style.display = broken ? '' : 'none';
+      if (!broken) return;
+      const out = e * S * (.52 + s.far * .2);
+      const away = clamp((e - .55) / .3);   /* solo se levantan cuando ya salieron de abajo de la tarjeta */
+      const arc = Math.sin(Math.PI * clamp(b * 1.6)) * S * .16 * s.lift * (1 - Math.max(0, s.dy) * .7) * away;
+      const tilt = Math.sin(Math.PI * clamp(b * 1.6)) * away;
+      s.sh.style.transform = `translate3d(${(s.dx * out).toFixed(1)}px,${(s.dy * out).toFixed(1)}px,${arc.toFixed(1)}px) rotateZ(${(s.spin * e).toFixed(1)}deg) rotateX(${(s.tx * tilt).toFixed(1)}deg) rotateY(${(s.ty * tilt).toFixed(1)}deg)`;
+    });
+    d.shadow.style.opacity = (1 - e).toFixed(3);
+  });
+};
+let playing = false;
+const playDrops = () => {
+  if (playing) return; playing = true;
+  const loop = () => { updDrops(); if (drops.some(d => d.t0 && performance.now() - d.t0 < 600)) requestAnimationFrame(loop); else { playing = false; updDrops(); } };
+  requestAnimationFrame(loop);
+};
+
+/* al scrollear: header que se esconde, barrita de progreso y plato */
+const sbar = $('.scrollbar');
+let ticking = false;
+const onScroll = () => {
+  const y = scrollY;
+  hud.classList.toggle('scrolled', y > 40);
+  hud.classList.toggle('hide', y > lastY && y > innerHeight * .8);
+  lastY = y;
+  sbar.style.setProperty('--p', (y / Math.max(1, root.scrollHeight - innerHeight)).toFixed(4));
+  if (!ticking) { ticking = true; requestAnimationFrame(() => { updDrops(); ticking = false; }); }
+};
+addEventListener('scroll', onScroll, { passive: true });
+addEventListener('resize', updDrops);
+updDrops();
+
+/* LATE CALL: piezas que se animan al entrar; los loops corren solo en pantalla */
+const lcObs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) e.target.classList.add('in');
+  e.target.classList.toggle('live', e.isIntersecting);
+}), { threshold: .2 });
+$$('[data-lc-anim]').forEach(el => lcObs.observe(el));
+
+/* PROYECTOS CON PROCESO: aparecen al bajar, números que cuentan, perillas que giran y una trama que se arma */
+const sheet = $('#sheet'), panel = $('.sheet__panel', sheet), sbody = $('#sheetBody'), stitle = $('#sheetTitle');
+let caseTimers = [];
+const caseFx = node => {
+  const count = el => {
+    const to = +el.dataset.count, t0 = performance.now(), d = 1100;
+    if (reduce) { el.textContent = to; return; }
+    const step = now => { const k = Math.min(1, (now - t0) / d); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  };
+  const dial = el => {
+    const items = $$('.dial__opts li', el), face = $('.dial__face', el); let k = 0;
+    const set = () => { items.forEach((li, j) => li.classList.toggle('on', j === k)); face.style.setProperty('--a', items[k].dataset.a + 'deg'); };
+    set(); if (!reduce) caseTimers.push(setInterval(() => { k = (k + 1) % items.length; set(); }, 2200));
+    items.forEach((li, j) => {
+      li.tabIndex = 0; li.setAttribute('role', 'button');
+      li.addEventListener('click', () => { k = j; set(); });
+      li.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); k = j; set(); } });
+    });
+  };
+  const trama = el => {
+    const cells = [];
+    for (let i = 0; i < 16; i++) { const c = document.createElement('i'); c.innerHTML = '<svg viewBox="0 0 40 40"><path d="M0 0H40V40H0Z" class="b"/><path d="M0 22C12 22 18 16 18 4V0" class="m"/><path d="M40 18C28 18 22 24 22 36V40" class="m"/></svg>'; el.appendChild(c); cells.push(c); }
+    const pats = [i => (i % 2 + Math.floor(i / 4) % 2 * 2) * 90, i => ((i + Math.floor(i / 4)) % 4) * 90, i => (Math.floor(i / 4) % 2 ? 180 : 0) + (i % 2 ? 90 : 0), () => 0];
+    let p = 0; const set = () => cells.forEach((c, i) => c.style.setProperty('--r', pats[p](i) + 'deg'));
+    set(); if (!reduce) caseTimers.push(setInterval(() => { p = (p + 1) % pats.length; set(); }, 2600));
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const t = e.target; t.classList.add('in'); io.unobserve(t);
+    $$('[data-count]', t).forEach(count);
+    if (t.matches('[data-dial]')) dial(t); $$('[data-dial]', t).forEach(dial);
+    if (t.matches('[data-trama]')) trama(t);
+  }), { root: sbody, threshold: .15 });
+  $$('.cs-rv', node).forEach(el => io.observe(el));
+};
+
+/* TARJETAS QUE SE EXPANDEN: un proyecto o Late Call se abre a pantalla completa desde su tarjeta */
+const lcDetail = $('#lcDetail'), lcHome = lcDetail.parentNode;
+let from = null, opened = null;
+const rectClip = el => {
+  const r = el.getBoundingClientRect();
+  return `inset(${Math.max(0, r.top).toFixed(0)}px ${Math.max(0, innerWidth - r.right).toFixed(0)}px ${Math.max(0, innerHeight - r.bottom).toFixed(0)}px ${Math.max(0, r.left).toFixed(0)}px round 18px)`;
+};
+const projectDetail = card => {
+  const wrap = document.createElement('div'); wrap.className = 'pdet';
+  let media;
+  if (card.dataset.embed) {   /* The Blueprint Lab: los videos del canal, directo de YouTube */
+    media = document.createElement('div'); media.className = 'pcard__img pdet__media pdet__media--yt';
+    const f = document.createElement('iframe');
+    f.src = card.dataset.embed; f.title = 'Videos de The Blueprint Lab';
+    f.allow = 'accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen'; f.allowFullscreen = true;
+    media.appendChild(f);
+  } else { media = $('.pcard__img', card).cloneNode(true); media.className += ' pdet__media'; }
+  const v = $('video', media); if (v) { v.muted = true; v.preload = 'auto'; if (reduce) v.controls = true; else v.play().catch(() => {}); }
+  const meta = $$('.pcard__meta span', card).map(x => x.textContent);
+  const ttl = $('.pcard__title', card).cloneNode(true); ttl.className = 'pdet__title';
+  const info = document.createElement('div'); info.className = 'pdet__info';
+  info.innerHTML = `<span class="mono">${meta[0]} — ${meta[1]}</span>`;
+  info.appendChild(ttl);
+  const title = `${meta[0]} · ${ttl.textContent.trim()}`;
+  const story = $('.pcard__story', card);
+  if (story) {
+    info.insertAdjacentHTML('beforeend', `<p class="pdet__lead">${story.dataset.lead}</p><span class="pdet__down mono">Bajá para ver el proceso ↓</span>`);
+    wrap.append(media, info);
+    const box = document.createElement('div'); box.className = 'pcase';
+    box.append(wrap, ...story.cloneNode(true).children);
+    return { node: box, title, story: true };
+  }
+  const more = $('.pcard__more', card).cloneNode(true); more.hidden = false; info.appendChild(more);
+  wrap.append(media, info);
+  return { node: wrap, title };
+};
+const openSheet = (src, kind) => {
+  if (opened) return;
+  from = src; opened = kind;
+  if (kind === 'lc') { lcDetail.hidden = false; sbody.appendChild(lcDetail); stitle.textContent = 'Late Call® · Archivo de marca'; }
+  else { const p = projectDetail(src); sbody.appendChild(p.node); stitle.textContent = p.title; if (p.story) caseFx(p.node); }
+  sheet.hidden = false; sbody.scrollTop = 0;
+  root.classList.add('sheet-open'); backdrop(true);
+  if (!reduce) panel.animate([{ clipPath: rectClip(src) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 760, easing: 'cubic-bezier(.16,1,.3,1)' });
+  sbody.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 1 : 500, delay: reduce ? 0 : 180, fill: 'backwards' });
+  $('#sheetClose').focus({ preventScroll: true });
+};
+const closeSheet = () => {
+  if (!opened) return;
+  const done = () => {
+    sheet.hidden = true; root.classList.remove('sheet-open'); backdrop(false);
+    if (opened === 'lc') { lcDetail.hidden = true; lcHome.appendChild(lcDetail); } else { sbody.innerHTML = ''; caseTimers.forEach(clearInterval); caseTimers = []; }
+    opened = null; from.focus({ preventScroll: true });
+  };
+  if (reduce) return done();
+  panel.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: rectClip(from) }], { duration: 560, easing: 'cubic-bezier(.7,0,.2,1)' }).onfinish = done;
+};
+$$('[data-open],[data-open-lc]').forEach(c => {
+  const go = () => openSheet(c, c.hasAttribute('data-open-lc') ? 'lc' : 'p');
+  c.addEventListener('click', go);
+  c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
+});
+$('#sheetClose').addEventListener('click', closeSheet);
+addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+/* LATE CALL: rastro de fotos que sigue al mouse en la portada del archivo */
+const lcHero = $('.sheet__hero', lcDetail);
+if (lcHero && !reduce) {
+  const pics = Array.from({ length: 14 }, (_, i) => `img/rastro/lc-${String(i + 1).padStart(2, '0')}.webp`);   /* fotos editadas en Lightroom (álbum AME 2) */
+  let k = 0, lx = 0, ly = 0, loaded = false;
+  lcHero.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse') return;
+    if (!loaded) { loaded = true; pics.forEach(src => { const i = new Image(); i.src = src; }); }
+    const r = lcHero.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+    if (Math.hypot(x - lx, y - ly) < 90) return;
+    lx = x; ly = y;
+    const img = document.createElement('img');
+    img.className = 'lc__trail'; img.src = pics[k++ % pics.length]; img.alt = ''; img.decoding = 'async';
+    lcHero.appendChild(img);
+    const w = img.offsetWidth, h = w * 4 / 3, rot = (Math.random() - .5) * 14;
+    const at = `translate(${(x - w / 2).toFixed(0)}px,${(y - h / 2).toFixed(0)}px) rotate(${rot.toFixed(1)}deg)`;
+    img.animate([
+      { transform: at + ' scale(.6)', opacity: 0 },
+      { transform: at + ' scale(1)', opacity: 1, offset: .18 },
+      { transform: at + ' scale(1)', opacity: 1, offset: .6 },
+      { transform: at + ' scale(.92)', opacity: 0 }
+    ], { duration: 1300, easing: 'cubic-bezier(.16,1,.3,1)' }).onfinish = () => img.remove();
+  });
+}
+
+/* CONTACTO — "JUNTOS?" letra por letra */
+const jt = $('.contact__title .chrome-text');
+const jtxt = jt.textContent; jt.textContent = ''; jt.setAttribute('aria-label', jtxt);
+[...jtxt].forEach((c, i) => { const s = document.createElement('span'); s.className = 'jl'; s.textContent = c; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); jt.appendChild(s); });
+}
+</script>
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+</body>
+</html>
