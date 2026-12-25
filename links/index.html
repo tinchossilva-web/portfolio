@@ -42,6 +42,8 @@ footer{text-align:center}
 footer a{color:var(--dim);text-decoration:none}
 .in{opacity:0;filter:blur(10px);animation:in 1.1s var(--soft) calc(var(--i) * .07s) forwards}
 @keyframes in{to{opacity:1;filter:none}}
+nav a span{white-space:nowrap}
+@media (max-width:359px){nav a{padding:0 14px;font-size:15px}}
 @media (prefers-reduced-motion:reduce){.in{animation:none;opacity:1;filter:none}nav a{transition:none}}
 </style>
 </head>
