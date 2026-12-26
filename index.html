@@ -281,9 +281,8 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .work__grid .pcard--wide{grid-column:span 2}
 .work__grid .pcard--wide .pcard__img{aspect-ratio:4/5}
 .work__grid .pcard--wide .pcard__img img{object-position:50% 60%}
-/* la 07 queda sola en la última fila: va a todo el ancho */
-.work__grid .pcard--full{grid-column:1 / -1}
-.work__grid .pcard--full .pcard__img{aspect-ratio:3/1}
+/* la 01 (linterna) se muestra en la película de arriba: acá solo guarda el contenido de su ficha */
+.js .work__grid .pcard--film{display:none}
 
 .pcard{display:flex;flex-direction:column;gap:12px;user-select:none;cursor:pointer;outline:none}
 .pcard__img{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;border:1px solid var(--line)}
@@ -508,8 +507,6 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 @media (max-width:1000px){
   .work__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .work__grid .pcard{grid-column:span 1}
-  .work__grid .pcard--full{grid-column:1 / -1}
-  .work__grid .pcard--full .pcard__img{aspect-ratio:1.66}
 }
 @media (max-width:900px){
   .hud__nav{display:none}
@@ -535,8 +532,8 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
   .lc__grid{grid-template-columns:1fr 1fr}.lct:first-child{grid-column:1 / -1}
 }
 @media (max-width:560px){
-  .work__grid{grid-template-columns:minmax(0,1fr)}.work__grid .pcard,.work__grid .pcard--wide,.work__grid .pcard--full{grid-column:auto}
-  .work__grid .pcard--wide .pcard__img,.work__grid .pcard--full .pcard__img{aspect-ratio:4/5}
+  .work__grid{grid-template-columns:minmax(0,1fr)}.work__grid .pcard,.work__grid .pcard--wide{grid-column:auto}
+  .work__grid .pcard--wide .pcard__img{aspect-ratio:4/5}
   .cs__txt p{font-size:16px}
 }
 @media (max-width:480px){.eps{grid-template-columns:1fr}}
@@ -652,7 +649,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
           <p class="h">Luz <em>adonde mirás</em></p>
           <button class="btn" type="button" id="filmOpen">Ver el proyecto</button>
         </div>
-        <a class="film__skip mono" href="#grilla">Todos los trabajos ↓</a>
+        <a class="film__skip mono" href="#grilla">Más trabajos ↓</a>
       </div>
     </div>
 
@@ -662,7 +659,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     </div>
 
     <div class="work__grid">
-      <article class="pcard" id="cardLinterna" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Linterna de cabeza para bomberos">
+      <article class="pcard pcard--film" id="cardLinterna" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Linterna de cabeza para bomberos">
         <div class="pcard__img dark render"><video src="video/linterna-giro.mp4" poster="img/linterna.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="pcard__meta mono"><span>01</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Linterna de cabeza <em>para bomberos</em></h3>
@@ -928,7 +925,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
           <a class="btn" href="https://www.youtube.com/@TheBlueprintLabb" target="_blank" rel="noopener">Ver el canal ↗</a>
         </div>
       </article>
-      <article class="pcard pcard--full" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: DOBLET, ahorrar con amigos">
+      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: DOBLET, ahorrar con amigos">
         <div class="pcard__img type"><span class="type__t">DOBLET</span><span class="mono">App web · Asistente de IA · Ahorro</span></div>
         <div class="pcard__meta mono"><span>07</span><span>Digital · 2026</span></div>
         <h3 class="pcard__title">DOBLET <em>ahorrar con amigos</em></h3>
