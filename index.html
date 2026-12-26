@@ -229,6 +229,47 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
   background-position:calc(130% - var(--f,0)*120%) 0;mix-blend-mode:soft-light;pointer-events:none}
 
 /* ============================================================
+   PELÍCULA: la linterna se desarma, se arma y se prende con el scroll
+   ============================================================ */
+.film{display:none;position:relative;margin:0 calc(var(--pad)*-1) clamp(60px,10vh,120px);height:calc(var(--largo,5.2)*100vh + 100svh)}
+.js .film{display:block}
+.film__stage{position:sticky;top:0;height:100svh;overflow:hidden;background:#070707;color:#f1f0ec;clip-path:inset(var(--ey,0px) var(--ex,0px) round var(--er,0px))}
+.film__cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* recuadro que coincide con la imagen: las etiquetas se ubican en % de la película */
+.film__box{position:absolute;pointer-events:none}
+.film__lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.film__lines line{stroke:#f1f0ec;stroke-width:1;vector-effect:non-scaling-stroke}
+.film__lab{position:absolute;display:grid;gap:3px;width:max-content;max-width:26ch;opacity:0}
+.film__lab b{white-space:nowrap;font-weight:800;letter-spacing:-.02em;line-height:1.1;font-size:clamp(15px,1.5vw,24px)}
+.film__lab span{color:#a3a29d;font-size:clamp(12px,1vw,15px);line-height:1.35}
+.film__lab.r{text-align:right;justify-items:end}
+.film__cap{position:absolute;left:var(--pad);right:var(--pad);display:grid;gap:clamp(8px,1.6vh,16px);justify-items:start;opacity:0;visibility:hidden}
+.film__cap .mono{color:#a3a29d}
+.film__cap h3,.film__cap .h{font-weight:900;letter-spacing:-.05em;line-height:.94;font-size:clamp(38px,min(6vw,8.6vh),108px)}
+.film__cap h3 em,.film__cap .h em{color:#a3a29d;font-weight:400;letter-spacing:-.01em}
+.film__cap h3 em{display:block}
+.film__cap p:not(.h){color:#c4c3be;font-size:clamp(15px,1.25vw,19px);line-height:1.45;max-width:56ch;text-wrap:balance}
+.film__cap--b{bottom:clamp(24px,5vh,56px)}
+.film__cap--t{top:clamp(76px,10vh,104px)}
+.film__cap .btn{background:#f1f0ec;color:#070707;border-color:#f1f0ec;margin-top:4px}
+.film__cap .btn:hover{background:transparent;color:#f1f0ec}
+.film__skip{position:absolute;right:var(--pad);bottom:clamp(24px,5vh,56px);min-height:44px;display:inline-flex;align-items:center;color:#c4c3be}
+.film__skip:hover{color:#fff}
+@media (max-width:700px){
+  .film__lab span{display:none}
+  .film__lab b{white-space:normal;max-width:10ch}
+  .film__cap--b{bottom:max(64px,9vh)}
+  .film__skip{bottom:14px}
+}
+/* celular acostado: solo lo que entra */
+@media (max-height:500px) and (orientation:landscape){
+  .film__lab span,.film__cap--t p:not(.h){display:none}
+  .film__cap--t{top:20px}
+  .film__cap--b{bottom:16px}
+  .film__skip{bottom:4px}
+}
+
+/* ============================================================
    TRABAJOS: una sola grilla
    ============================================================ */
 .work__head{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(20px,3vh,32px)}
@@ -594,13 +635,34 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
       </div>
     </div>
 
-    <div class="work__head">
+    <!-- PELÍCULA: el scroll mueve la linterna (js/cinematic-scroll.js + video/linterna/) -->
+    <div class="film" id="film" role="group" aria-label="Linterna de cabeza para bomberos, pieza por pieza">
+      <div class="film__stage">
+        <canvas class="film__cv" role="img" aria-label="La linterna se separa en piezas, se vuelve a armar, la perilla gira y se prenden las tres luces"></canvas>
+        <div class="film__box" aria-hidden="true"><svg class="film__lines"></svg></div>
+        <div class="film__cap film__cap--b" data-cap="0">
+          <span class="mono">01 · Objeto · 2026</span>
+          <h3>Linterna de cabeza <em>para bomberos</em></h3>
+        </div>
+        <div class="film__cap film__cap--t" data-cap="1">
+          <p class="h">Una perilla grande <em>y listo</em></p>
+          <p>Off, Frontal o Lateral. Se gira con los guantes puestos.</p>
+        </div>
+        <div class="film__cap film__cap--b" data-cap="2">
+          <p class="h">Luz <em>adonde mirás</em></p>
+          <button class="btn" type="button" id="filmOpen">Ver el proyecto</button>
+        </div>
+        <a class="film__skip mono" href="#grilla">Todos los trabajos ↓</a>
+      </div>
+    </div>
+
+    <div class="work__head" id="grilla">
       <h2 class="sec-label mono">Trabajos</h2>
       <span class="mono work__count">07 proyectos · 2024—2026</span>
     </div>
 
     <div class="work__grid">
-      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Linterna de cabeza para bomberos">
+      <article class="pcard" id="cardLinterna" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Linterna de cabeza para bomberos">
         <div class="pcard__img dark render"><video src="video/linterna-giro.mp4" poster="img/linterna.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="pcard__meta mono"><span>01</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Linterna de cabeza <em>para bomberos</em></h3>
@@ -1303,14 +1365,14 @@ const projectDetail = card => {
   wrap.append(media, info);
   return { node: wrap, title };
 };
-const openSheet = (src, kind) => {
+const openSheet = (src, kind, desde = src) => {   /* desde: el elemento del que se expande la ventana */
   if (opened) return;
-  from = src; opened = kind;
+  from = desde; opened = kind;
   if (kind === 'lc') { lcDetail.hidden = false; sbody.appendChild(lcDetail); stitle.textContent = 'Late Call® · Archivo de marca'; }
   else { const p = projectDetail(src); sbody.appendChild(p.node); stitle.textContent = p.title; if (p.story) caseFx(p.node); }
   sheet.hidden = false; sbody.scrollTop = 0;
   root.classList.add('sheet-open'); backdrop(true);
-  if (!reduce) panel.animate([{ clipPath: rectClip(src) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 760, easing: 'cubic-bezier(.16,1,.3,1)' });
+  if (!reduce) panel.animate([{ clipPath: rectClip(desde) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 760, easing: 'cubic-bezier(.16,1,.3,1)' });
   sbody.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 1 : 500, delay: reduce ? 0 : 180, fill: 'backwards' });
   $('#sheetClose').focus({ preventScroll: true });
 };
@@ -1329,6 +1391,7 @@ $$('[data-open],[data-open-lc]').forEach(c => {
   c.addEventListener('click', go);
   c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 });
+$('#filmOpen').addEventListener('click', e => openSheet($('#cardLinterna'), 'p', e.currentTarget));
 $('#sheetClose').addEventListener('click', closeSheet);
 addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
 
@@ -1362,6 +1425,96 @@ const jt = $('.contact__title .chrome-text');
 const jtxt = jt.textContent; jt.textContent = ''; jt.setAttribute('aria-label', jtxt);
 [...jtxt].forEach((c, i) => { const s = document.createElement('span'); s.className = 'jl'; s.textContent = c; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true'); jt.appendChild(s); });
 }
+</script>
+<script type="module">
+/* PELÍCULA DE LA LINTERNA: el scroll es el botón de play, para adelante y para atrás */
+import { createFilm } from './js/cinematic-scroll.js';
+const el = document.getElementById('film'), stage = el.querySelector('.film__stage'), cv = el.querySelector('canvas');
+const box = el.querySelector('.film__box'), svg = el.querySelector('svg'), caps = [...el.querySelectorAll('[data-cap]')], skip = el.querySelector('.film__skip');
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = (a, b, x) => { const t = clamp((x - a) / (b - a)); return t * t * (3 - 2 * t); };
+const table = (T, x) => { let i = 1; while (i < T.length - 1 && x > T[i][0]) i++; const [a, p] = T[i - 1], [b, q] = T[i]; return p + (q - p) * clamp((x - a) / (b - a)); };
+
+/* guion: [pantallas de scroll, cuadro]. Casi quieto donde se lee, rápido en el medio */
+const LARGO = 5.2;
+const GUION = [[0, 0], [.45, 14], [1.35, 64], [2.2, 81], [3, 109], [3.2, 113], [3.65, 127], [4.3, 152], [4.65, 166], [LARGO, 175]];
+/* los tres clips se unen en estos cuadros */
+const CORTES = [[0, 0], [72, 1], [120, 2], [175, 3]];
+/* cada texto: entra de, entra a, sale de, sale a (en pantallas de scroll) */
+const TEXTOS = [[-.35, .02, .45, .75], [2.9, 3.1, 3.65, 3.9], [4.45, 4.7, 99, 100]];
+const ETIQUETAS = [1.3, 2.25];
+
+/* dónde está cada pieza en la imagen, cada 4 cuadros desde el 56 (sale del modelo 3D) */
+const PUNTOS = {
+  h: { perilla: [[0.854,0.651],[0.854,0.649],[0.853,0.648],[0.854,0.646],[0.854,0.64],[0.854,0.631],[0.853,0.627],[0.849,0.628],[0.83,0.659],[0.777,0.722],[0.69,0.763]], led: [[0.276,0.766],[0.275,0.777],[0.275,0.779],[0.277,0.78],[0.284,0.784],[0.294,0.789],[0.298,0.791],[0.297,0.786],[0.256,0.753],[0.163,0.672],[0.098,0.565]], focal: [[0.2818,0.4481],[0.2774,0.452],[0.2767,0.4526],[0.2764,0.4536],[0.2752,0.4575],[0.2739,0.4624],[0.2733,0.4649],[0.2727,0.4645],[0.2614,0.4537],[0.2435,0.422],[0.264,0.3865]], banda: [[0.298,0.213],[0.296,0.22],[0.295,0.221],[0.296,0.222],[0.298,0.225],[0.3,0.229],[0.301,0.23],[0.301,0.239],[0.277,0.264],[0.223,0.283],[0.192,0.291]], elas: [[0.64,0.202],[0.629,0.199],[0.627,0.199],[0.626,0.198],[0.618,0.197],[0.608,0.195],[0.603,0.194],[0.604,0.198],[0.628,0.232],[0.683,0.302],[0.752,0.38]] },
+  v: { perilla: [[0.886,0.554],[0.89,0.553],[0.891,0.553],[0.891,0.553],[0.891,0.55],[0.892,0.547],[0.892,0.545],[0.887,0.545],[0.855,0.552],[0.772,0.562],[0.643,0.558]], led: [[0.295,0.615],[0.301,0.62],[0.302,0.621],[0.304,0.621],[0.311,0.623],[0.321,0.624],[0.326,0.625],[0.324,0.623],[0.271,0.606],[0.143,0.561],[0.019,0.5]], focal: [[0.248,0.4789],[0.2495,0.4815],[0.2497,0.482],[0.2494,0.4823],[0.2484,0.484],[0.2472,0.486],[0.2467,0.4871],[0.2455,0.4867],[0.2224,0.4768],[0.1724,0.4487],[0.149,0.4116]], banda: [[0.49,0.669],[0.493,0.669],[0.494,0.669],[0.495,0.669],[0.501,0.669],[0.508,0.669],[0.511,0.669],[0.51,0.667],[0.467,0.655],[0.344,0.624],[0.172,0.565]], elas: [[0.728,0.391],[0.722,0.39],[0.721,0.39],[0.719,0.39],[0.711,0.389],[0.701,0.387],[0.696,0.387],[0.696,0.388],[0.712,0.4],[0.738,0.419],[0.752,0.433]] }
+};
+/* etiqueta: nombre, dato (de la lámina) y lugar en la imagen: x, y, alineada a la derecha, borde del que sale la línea (1 arriba, 0 abajo) */
+const PIEZAS = {
+  focal: ['Doble focal', 'Concentra la luz en un punto'], banda: ['Banda protectora', 'Más cómoda y no se desliza'], elas: ['Elástico', 'Se pone rápido'],
+  perilla: ['Perilla', 'Para usar con guantes'], led: ['Triple LED', 'Luz amplia y pareja'] };
+const LUGARES = {
+  h: { banda: [.04, .10, 0, 0], focal: [.04, .44, 0, 0], led: [.04, .80, 0, 1], elas: [.96, .10, 1, 0], perilla: [.96, .76, 1, 1] },
+  v: { focal: [.05, .27, 0, 0], elas: [.95, .27, 1, 0], led: [.05, .70, 0, 1], banda: [.42, .74, 0, 1], perilla: [.95, .66, 1, 1] } };
+
+const labs = Object.entries(PIEZAS).map(([k, [n, d]], i) => {
+  const l = document.createElement('div'); l.className = 'film__lab'; l.innerHTML = `<b>${n}</b><span>${d}</span>`; box.appendChild(l);
+  const ln = document.createElementNS('http://www.w3.org/2000/svg', 'line'); svg.appendChild(ln);
+  return { k, l, ln, i };
+});
+
+let film = null, modo = '', W = 0, H = 0, bw = 0, bh = 0, s = null, near = false, raf = 0, prev = 0, quiet = 0;
+const crear = m => {
+  modo = m;
+  const n = m === 'v' ? 'vertical' : 'horizontal', u = (t, x) => `video/linterna/${n}-${t}.${x}`;
+  film = createFilm(cv, { clips: [1, 2, 3].map(t => u(t, 'mp4')), stills: [1, 2, 3, 4].map(t => u(t, 'webp')), fit: 'contain', background: '#070707', stillsOnly: !!navigator.connection?.saveData });
+};
+const medir = () => {
+  W = stage.clientWidth; H = stage.clientHeight;
+  const m = W / H < .9 ? 'v' : 'h'; if (near && m !== modo) crear(m);
+  const ar = m === 'v' ? 9 / 16 : 16 / 9; bw = Math.min(W, H * ar); bh = bw / ar;
+  Object.assign(box.style, { width: bw + 'px', height: bh + 'px', left: (W - bw) / 2 + 'px', top: (H - bh) / 2 + 'px' });
+  labs.forEach(o => {
+    const [x, y, der] = LUGARES[m][o.k]; o.l.classList.toggle('r', !!der);
+    Object.assign(o.l.style, der ? { right: (1 - x) * 100 + '%', left: 'auto', top: y * 100 + '%' } : { left: x * 100 + '%', right: 'auto', top: y * 100 + '%' });
+    o.w = o.l.offsetWidth; o.h = o.l.offsetHeight;
+  });
+  quiet = 0;
+};
+const ver = (n, o) => { n.style.opacity = o.toFixed(3); n.style.visibility = o > .01 ? 'visible' : 'hidden'; };
+const pintar = () => {
+  const f = table(GUION, s); film.draw(table(CORTES, f));
+  caps.forEach((c, i) => { const [a, b, d, e] = TEXTOS[i], o = ease(a, b, s) * (1 - ease(d, e, s)); ver(c, o); c.style.transform = reduce ? '' : `translateY(${((1 - ease(a, b, s)) * 24 - ease(d, e, s) * 24).toFixed(1)}px)`; });
+  ver(skip, 1 - ease(4.2, 4.45, s));
+  const P = PUNTOS[modo], q = clamp((f - 56) / 4, 0, 9.999), j = Math.floor(q), z = q - j;
+  labs.forEach(({ k, l, ln, i, w, h }) => {
+    const en = ease(ETIQUETAS[0] + i * .05, ETIQUETAS[0] + .2 + i * .05, s), sa = 1 - ease(ETIQUETAS[1], ETIQUETAS[1] + .16, s), o = en * sa;
+    ver(l, o); ver(ln, o * .7); if (o < .01) return;
+    const [x, y, der, arriba] = LUGARES[modo][k], a = P[k][j], b = P[k][j + 1];
+    const px = (a[0] + (b[0] - a[0]) * z) * bw, py = (a[1] + (b[1] - a[1]) * z) * bh;
+    /* la línea nace en la pieza y llega al borde del texto, sin tocarlo */
+    const lx = clamp(px, der ? x * bw - w : x * bw, der ? x * bw : x * bw + w), ly = arriba ? y * bh - 8 : y * bh + h + 8;
+    ln.setAttribute('x1', px); ln.setAttribute('y1', py); ln.setAttribute('x2', px + (lx - px) * en); ln.setAttribute('y2', py + (ly - py) * en);
+  });
+};
+const cuadro = now => {
+  raf = 0; if (!near) return;
+  const dt = Math.min(64, now - prev); prev = now;
+  const r = el.getBoundingClientRect(), recorrido = Math.max(1, el.offsetHeight - H);
+  const meta = r.top > 0 ? -r.top / H : clamp(-r.top / recorrido) * LARGO;
+  s = s === null || reduce ? meta : s + (meta - s) * (1 - Math.exp(-dt / 120));
+  if (Math.abs(meta - s) > .0004 || !film.ready) quiet = now; else s = meta;
+  /* el escenario se abre al entrar y se cierra al salir */
+  const entra = ease(0, .7, r.top / H), sale = ease(0, .7, 1 - r.bottom / H), e = reduce ? 0 : Math.max(entra, sale);
+  stage.style.setProperty('--ex', (e * (sale ? 8 : W * .06)).toFixed(1) + 'px');   /* al salir casi no se angosta, para no tapar el texto */ stage.style.setProperty('--ey', (e * H * .04).toFixed(1) + 'px'); stage.style.setProperty('--er', (e * 28).toFixed(1) + 'px');
+  if (now - quiet < 600) pintar();
+  raf = requestAnimationFrame(cuadro);
+};
+addEventListener('resize', medir);
+document.fonts?.ready.then(medir);
+/* los clips se bajan recién cuando la sección está por llegar */
+new IntersectionObserver(es => { near = es.at(-1).isIntersecting; if (near) { medir(); prev = performance.now(); quiet = prev; raf ||= requestAnimationFrame(cuadro); } }, { rootMargin: '150% 0px' }).observe(el);
 </script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
