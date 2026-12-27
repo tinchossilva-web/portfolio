@@ -18,6 +18,8 @@ Abrirlo con doble clic (`file://`) también funciona, pero no aparecen el botón
 - `js/`: motor del scroll de la linterna (`cinematic-scroll.js`) y `mp4box`, código libre de terceros. Licencias en `js/LICENCIAS.txt`.
 - `video/linterna/`: la película de la linterna que se mueve con el scroll, en 3 clips que se unen (horizontal y vertical) más sus imágenes fijas de respaldo. El guion (qué se ve en cada punto del scroll) está en `index.html`, en el script `PELÍCULA DE LA LINTERNA`.
 - `js/photoswipe/`: visor con zoom de planos, láminas y fotos. Se carga recién al tocar una imagen.
+- `modelos/`: objetos en 3D (`.glb`) y la luz de estudio (`estudio.hdr`). Para sumar otro, poné `data-model` y `data-model-alt` en su tarjeta. El visor es `js/model-viewer/` y se carga recién al tocar "Girar en 3D".
+- `js/liquid-metal.js`: cromo líquido del logo de Late Call. Usa `img/lc/wordmark-liquido.webp`, que se genera a partir del logo.
 - `fonts/`: las tres tipografías del sitio, guardadas acá. Licencias en `fonts/LICENCIAS.txt`.
 - `linterna/`, `umbra/`, `jarra/`, `bob-esponja/`, `late-call/`, `blueprint-lab/`, `doblet/`: el link para compartir de cada proyecto (ej. `/jarra/`). Muestran su vista previa (`img/links/`) y abren el proyecto en el portfolio. Si sumás un proyecto, ponele `data-slug` a su tarjeta y copiá una de estas carpetas.
 - `cv/silva-martin-cv.pdf`: si existe, los botones "Descargar CV" aparecen solos.
