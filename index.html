@@ -302,6 +302,13 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .pcard__img.type{display:grid;align-content:space-between;padding:20px;background:#0b0b0b;color:#f1f0ec}
 .pcard__img.type .mono{color:#8b8a86}
 .type__t{font-weight:900;font-size:clamp(28px,2.6vw,40px);line-height:.92;letter-spacing:-.05em;text-transform:uppercase}
+/* portada con texto e ilustración: en blanco y negro, toma color al pasar el mouse y adentro de la ficha */
+.pcard__img.type--art{grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;gap:14px;background:radial-gradient(circle at 50% 52%,#343434,#0b0b0b 74%)}
+.pcard__img.type--art img{width:100%;height:100%;min-height:0;object-fit:contain;filter:grayscale(1) contrast(1.12) brightness(1.12);transition:transform 1s var(--ease),filter .6s var(--soft)}
+.pcard__img.type--luz{background:#0b0b0b}
+.pcard__img.type--luz img{mix-blend-mode:screen;filter:grayscale(1) contrast(1.1) brightness(1.35)}
+.pcard__img.type--art.pdet__media img,.pcard:focus-visible .pcard__img.type--art img{filter:none}
+@media (hover:hover){.pcard:hover .pcard__img.type--art img{filter:none}}
 .pcard__img.logo{display:grid;place-items:center;background:#f1f0ec}
 .work__grid .pcard__img.logo img{width:72%;height:auto;object-fit:contain}
 .pcard:hover .pcard__img.logo img{transform:scale(1.03)}
@@ -857,7 +864,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         </div>
       </article>
       <article class="pcard" data-open data-slug="bob-esponja" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Bob Esponja de metal, documentación técnica">
-        <div class="pcard__img type"><span class="type__t">Bob Esponja</span><span class="mono">Muñeco articulado · Metal · 21 planos</span></div>
+        <div class="pcard__img type type--art"><span class="type__t">Bob Esponja</span><img src="img/tp-final/portada-cara.webp" alt="Cara de la maqueta de Bob Esponja" loading="lazy" width="900" height="869"><span class="mono">Muñeco articulado · Metal · 21 planos</span></div>
         <div class="pcard__meta mono"><span>04</span><span>Técnico · 2026</span></div>
         <h3 class="pcard__title">Bob Esponja <em>de metal</em></h3>
         <div class="pcard__story" hidden data-lead="Un muñeco articulado rediseñado en metal, con cada pieza pensada para un proceso real y 21 planos que lo explican.">
@@ -962,7 +969,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         </div>
       </article>
       <article class="pcard" data-open data-slug="doblet" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: DOBLET, ahorrar con amigos">
-        <div class="pcard__img type"><span class="type__t">DOBLET</span><span class="mono">App web · Asistente de IA · Ahorro</span></div>
+        <div class="pcard__img type type--art type--luz"><span class="type__t">DOBLET</span><img src="img/doblet/portada-auras.webp" alt="Tres auras de DOBLET: un mago, un cocinero y un rey" loading="lazy" width="1000" height="1080"><span class="mono">App web · Asistente de IA · Ahorro</span></div>
         <div class="pcard__meta mono"><span>07</span><span>Digital · 2026</span></div>
         <h3 class="pcard__title">DOBLET <em>ahorrar con amigos</em></h3>
         <div class="pcard__story" hidden data-lead="Una app con un asistente de IA: le contás lo que gastás, él hace las cuentas y se arma una competencia entre amigos.">
