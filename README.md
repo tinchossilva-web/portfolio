@@ -17,6 +17,9 @@ Abrirlo con doble clic (`file://`) también funciona, pero no aparecen el botón
 - `video/`: portada (horizontal y vertical) y giros de producto. Exportados a 1280 px o menos, sin audio y con `+faststart`.
 - `js/`: motor del scroll de la linterna (`cinematic-scroll.js`) y `mp4box`, código libre de terceros. Licencias en `js/LICENCIAS.txt`.
 - `video/linterna/`: la película de la linterna que se mueve con el scroll, en 3 clips que se unen (horizontal y vertical) más sus imágenes fijas de respaldo. El guion (qué se ve en cada punto del scroll) está en `index.html`, en el script `PELÍCULA DE LA LINTERNA`.
+- `js/photoswipe/`: visor con zoom de planos, láminas y fotos. Se carga recién al tocar una imagen.
+- `fonts/`: las tres tipografías del sitio, guardadas acá. Licencias en `fonts/LICENCIAS.txt`.
+- `linterna/`, `umbra/`, `jarra/`, `bob-esponja/`, `late-call/`, `blueprint-lab/`, `doblet/`: el link para compartir de cada proyecto (ej. `/jarra/`). Muestran su vista previa (`img/links/`) y abren el proyecto en el portfolio. Si sumás un proyecto, ponele `data-slug` a su tarjeta y copiá una de estas carpetas.
 - `cv/silva-martin-cv.pdf`: si existe, los botones "Descargar CV" aparecen solos.
 
 ## Antes de publicar

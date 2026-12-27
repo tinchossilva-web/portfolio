@@ -24,12 +24,17 @@
 <meta name="twitter:image" content="https://silvadesign.vercel.app/img/vista-previa.jpg">
 <meta name="theme-color" content="#070707">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Martín Alejo Silva","alternateName":"Silva Martín","jobTitle":"Estudiante de Diseño Industrial","knowsAbout":["Diseño industrial","Identidad de marca","Modelado 3D","Impresión 3D","Diseño web"],"alumniOf":{"@type":"CollegeOrUniversity","name":"FADU — Universidad de Buenos Aires"},"address":{"@type":"PostalAddress","addressLocality":"Buenos Aires","addressCountry":"AR"},"email":"mailto:tinchossilva@gmail.com","url":"https://silvadesign.vercel.app/","sameAs":["https://www.instagram.com/tinchossilva/","https://www.behance.net/tinchosilva1","https://www.linkedin.com/in/silva-martin/","https://www.fiverr.com/tinchossilva","https://www.youtube.com/@TheBlueprintLabb"]}</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/instrument-serif-latin-400-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="video/poster-portada.jpg">
 <script>document.documentElement.classList.add('js');(function(){var t;try{t=localStorage.getItem('ms-theme')}catch(e){}if(!t){var h=+new Date().toLocaleString('en-US',{hour:'numeric',hour12:false,timeZone:'America/Argentina/Buenos_Aires'});t=(h>=7&&h<19)?'day':'night'}document.documentElement.dataset.theme=t})();</script>
 <style>
+/* tipografías propias (carpeta fonts/) */
+@font-face{font-family:"Archivo";font-weight:100 900;font-display:swap;src:url(fonts/archivo-latin-wght-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin-400-italic.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:100 800;font-display:swap;src:url(fonts/jetbrains-mono-latin-wght-normal.woff2) format("woff2")}
 /* ============================================================
    SILVA MARTÍN — PORTFOLIO (negro · blanco · cromo)
    ============================================================ */
@@ -343,6 +348,16 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .sheet__close:hover{background:var(--ink);color:var(--bg)}
 .sheet__close i{font-style:normal}
 .sheet__body{flex:1;overflow:auto;overscroll-behavior:contain;padding:clamp(24px,4vw,56px) var(--pad) clamp(60px,10vh,120px)}
+.sheet__acts{display:flex;align-items:center;gap:8px;flex:none}
+.sheet__link{color:var(--dim);padding:10px 12px;min-height:40px;white-space:nowrap;transition:color .35s var(--soft)}
+.sheet__link:hover,.sheet__link.ok{color:var(--ink)}
+.sheet__bar > .mono{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* fotos, láminas y planos con zoom (PhotoSwipe) */
+.zoomable{cursor:zoom-in}
+.zoomable:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.pswp{--pswp-bg:#070707;--pswp-icon-color:#f1f0ec;--pswp-icon-color-secondary:#070707;--pswp-placeholder-bg:#111}
+.pswp__counter{font-family:var(--mono);font-size:12px}
+.pswp__txt{position:absolute;left:0;right:0;bottom:0;padding:14px 20px calc(16px + env(safe-area-inset-bottom));text-align:center;color:#f1f0ec;background:#070707}
 .sheet-open,.sheet-open body{overflow:hidden}
 .sheet-open .hud{visibility:hidden}
 /* ficha de proyecto */
@@ -659,7 +674,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
     </div>
 
     <div class="work__grid">
-      <article class="pcard pcard--film" id="cardLinterna" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Linterna de cabeza para bomberos">
+      <article class="pcard pcard--film" id="cardLinterna" data-open data-slug="linterna" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Linterna de cabeza para bomberos">
         <div class="pcard__img dark render"><video src="video/linterna-giro.mp4" poster="img/linterna.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="pcard__meta mono"><span>01</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Linterna de cabeza <em>para bomberos</em></h3>
@@ -708,12 +723,12 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
                 <span class="cs__n mono">Entrega final</span>
                 <h3>La lámina <em>que entregué</em></h3>
               </div>
-              <figure class="cs__sheet cs-rv"><a href="img/case/linterna-lamina.webp" target="_blank" rel="noopener"><img src="img/case/linterna-lamina.webp" alt="Lámina final de la linterna de bomberos" loading="lazy" width="1700" height="2404"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+              <figure class="cs__sheet cs-rv"><a href="img/case/linterna-lamina.webp" data-w="1700" data-h="2404" target="_blank" rel="noopener"><img src="img/case/linterna-lamina.webp" alt="Lámina final de la linterna de bomberos" loading="lazy" width="1700" height="2404"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
             </section>
           </div>
         </div>
       </article>
-      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Umbra, revestimiento de cartón">
+      <article class="pcard" data-open data-slug="umbra" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Umbra, revestimiento de cartón">
         <div class="pcard__img dark render"><video src="video/umbra-giro.mp4" poster="img/umbra.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="pcard__meta mono"><span>02</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Umbra <em>revestimiento de cartón</em></h3>
@@ -768,12 +783,12 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
                 <span class="cs__n mono">Entrega final</span>
                 <h3>La lámina <em>que entregamos</em></h3>
               </div>
-              <figure class="cs__sheet cs-rv"><a href="img/case/rev-lamina.webp" target="_blank" rel="noopener"><img src="img/case/rev-lamina.webp" alt="Lámina final del revestimiento Umbra" loading="lazy" width="1700" height="2405"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+              <figure class="cs__sheet cs-rv"><a href="img/case/rev-lamina.webp" data-w="1700" data-h="2405" target="_blank" rel="noopener"><img src="img/case/rev-lamina.webp" alt="Lámina final del revestimiento Umbra" loading="lazy" width="1700" height="2405"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
             </section>
           </div>
         </div>
       </article>
-      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Jarra de autor">
+      <article class="pcard" data-open data-slug="jarra" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Jarra de autor">
         <div class="pcard__img dark render"><video src="video/jarra-giro.mp4" poster="img/jarra.jpg" muted loop playsinline preload="none" aria-hidden="true"></video></div>
         <div class="pcard__meta mono"><span>03</span><span>Objeto · 2026</span></div>
         <h3 class="pcard__title">Jarra <em>de autor</em></h3>
@@ -815,12 +830,12 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
                 <span class="cs__n mono">Entrega final</span>
                 <h3>La lámina <em>que entregamos</em></h3>
               </div>
-              <figure class="cs__sheet cs-rv"><a href="img/case/jarra-lamina.webp" target="_blank" rel="noopener"><img src="img/case/jarra-lamina.webp" alt="Lámina final de la jarra" loading="lazy" width="1700" height="2267"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
+              <figure class="cs__sheet cs-rv"><a href="img/case/jarra-lamina.webp" data-w="1700" data-h="2267" target="_blank" rel="noopener"><img src="img/case/jarra-lamina.webp" alt="Lámina final de la jarra" loading="lazy" width="1700" height="2267"></a><figcaption class="mono">Tocá para verla completa</figcaption></figure>
             </section>
           </div>
         </div>
       </article>
-      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Bob Esponja de metal, documentación técnica">
+      <article class="pcard" data-open data-slug="bob-esponja" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Bob Esponja de metal, documentación técnica">
         <div class="pcard__img type"><span class="type__t">Bob Esponja</span><span class="mono">Muñeco articulado · Metal · 21 planos</span></div>
         <div class="pcard__meta mono"><span>04</span><span>Técnico · 2026</span></div>
         <h3 class="pcard__title">Bob Esponja <em>de metal</em></h3>
@@ -869,27 +884,27 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
                 <h3>Los planos, <em>uno por uno</em></h3>
               </div>
               <ul class="cs__plans cs-rv">
-                <li><a href="img/tp-final/planos/plano-01.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-01-mini.webp" alt="Plano 1: plano de conjunto" loading="lazy" width="520" height="368"></a><span class="mono">01 · Plano de conjunto</span></li>
-                <li><a href="img/tp-final/planos/plano-02.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-02-mini.webp" alt="Plano 2: explotada general" loading="lazy" width="520" height="368"></a><span class="mono">02 · Explotada general</span></li>
-                <li><a href="img/tp-final/planos/plano-03.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-03-mini.webp" alt="Plano 3: explotada 1" loading="lazy" width="368" height="520"></a><span class="mono">03 · Explotada 1</span></li>
-                <li><a href="img/tp-final/planos/plano-04.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-04-mini.webp" alt="Plano 4: subconjunto 1" loading="lazy" width="368" height="520"></a><span class="mono">04 · Subconjunto 1</span></li>
-                <li><a href="img/tp-final/planos/plano-05.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-05-mini.webp" alt="Plano 5: explotada 2" loading="lazy" width="368" height="520"></a><span class="mono">05 · Explotada 2</span></li>
-                <li><a href="img/tp-final/planos/plano-06.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-06-mini.webp" alt="Plano 6: subconjunto 2" loading="lazy" width="368" height="520"></a><span class="mono">06 · Subconjunto 2</span></li>
-                <li><a href="img/tp-final/planos/plano-07.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-07-mini.webp" alt="Plano 7: explotada 3" loading="lazy" width="368" height="520"></a><span class="mono">07 · Explotada 3</span></li>
-                <li><a href="img/tp-final/planos/plano-08.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-08-mini.webp" alt="Plano 8: subconjunto 3" loading="lazy" width="368" height="520"></a><span class="mono">08 · Subconjunto 3</span></li>
-                <li><a href="img/tp-final/planos/plano-09.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-09-mini.webp" alt="Plano 9: eje de piernas" loading="lazy" width="368" height="520"></a><span class="mono">09 · Eje de piernas</span></li>
-                <li><a href="img/tp-final/planos/plano-10.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-10-mini.webp" alt="Plano 10: zapato" loading="lazy" width="368" height="520"></a><span class="mono">10 · Zapato</span></li>
-                <li><a href="img/tp-final/planos/plano-11.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-11-mini.webp" alt="Plano 11: seeger y espárrago" loading="lazy" width="368" height="520"></a><span class="mono">11 · Seeger y espárrago</span></li>
-                <li><a href="img/tp-final/planos/plano-12.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-12-mini.webp" alt="Plano 12: brazo" loading="lazy" width="520" height="368"></a><span class="mono">12 · Brazo</span></li>
-                <li><a href="img/tp-final/planos/plano-13.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-13-mini.webp" alt="Plano 13: tapa de hombro" loading="lazy" width="368" height="520"></a><span class="mono">13 · Tapa de hombro</span></li>
-                <li><a href="img/tp-final/planos/plano-14.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-14-mini.webp" alt="Plano 14: tuerca autofrenante" loading="lazy" width="368" height="520"></a><span class="mono">14 · Tuerca autofrenante</span></li>
-                <li><a href="img/tp-final/planos/plano-15.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-15-mini.webp" alt="Plano 15: cuerpo" loading="lazy" width="368" height="520"></a><span class="mono">15 · Cuerpo</span></li>
-                <li><a href="img/tp-final/planos/plano-16.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-16-mini.webp" alt="Plano 16: short" loading="lazy" width="368" height="520"></a><span class="mono">16 · Short</span></li>
-                <li><a href="img/tp-final/planos/plano-17.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-17-mini.webp" alt="Plano 17: eje roscado" loading="lazy" width="368" height="520"></a><span class="mono">17 · Eje roscado</span></li>
-                <li><a href="img/tp-final/planos/plano-18.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-18-mini.webp" alt="Plano 18: boca" loading="lazy" width="368" height="520"></a><span class="mono">18 · Boca</span></li>
-                <li><a href="img/tp-final/planos/plano-19.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-19-mini.webp" alt="Plano 19: ojos" loading="lazy" width="368" height="520"></a><span class="mono">19 · Ojos</span></li>
-                <li><a href="img/tp-final/planos/plano-20.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-20-mini.webp" alt="Plano 20: nariz" loading="lazy" width="368" height="520"></a><span class="mono">20 · Nariz</span></li>
-                <li><a href="img/tp-final/planos/plano-21.webp" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-21-mini.webp" alt="Plano 21: cabeza" loading="lazy" width="520" height="368"></a><span class="mono">21 · Cabeza</span></li>
+                <li><a href="img/tp-final/planos/plano-01.webp" data-w="2481" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-01-mini.webp" alt="Plano 1: plano de conjunto" loading="lazy" width="520" height="368"></a><span class="mono">01 · Plano de conjunto</span></li>
+                <li><a href="img/tp-final/planos/plano-02.webp" data-w="2481" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-02-mini.webp" alt="Plano 2: explotada general" loading="lazy" width="520" height="368"></a><span class="mono">02 · Explotada general</span></li>
+                <li><a href="img/tp-final/planos/plano-03.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-03-mini.webp" alt="Plano 3: explotada 1" loading="lazy" width="368" height="520"></a><span class="mono">03 · Explotada 1</span></li>
+                <li><a href="img/tp-final/planos/plano-04.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-04-mini.webp" alt="Plano 4: subconjunto 1" loading="lazy" width="368" height="520"></a><span class="mono">04 · Subconjunto 1</span></li>
+                <li><a href="img/tp-final/planos/plano-05.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-05-mini.webp" alt="Plano 5: explotada 2" loading="lazy" width="368" height="520"></a><span class="mono">05 · Explotada 2</span></li>
+                <li><a href="img/tp-final/planos/plano-06.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-06-mini.webp" alt="Plano 6: subconjunto 2" loading="lazy" width="368" height="520"></a><span class="mono">06 · Subconjunto 2</span></li>
+                <li><a href="img/tp-final/planos/plano-07.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-07-mini.webp" alt="Plano 7: explotada 3" loading="lazy" width="368" height="520"></a><span class="mono">07 · Explotada 3</span></li>
+                <li><a href="img/tp-final/planos/plano-08.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-08-mini.webp" alt="Plano 8: subconjunto 3" loading="lazy" width="368" height="520"></a><span class="mono">08 · Subconjunto 3</span></li>
+                <li><a href="img/tp-final/planos/plano-09.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-09-mini.webp" alt="Plano 9: eje de piernas" loading="lazy" width="368" height="520"></a><span class="mono">09 · Eje de piernas</span></li>
+                <li><a href="img/tp-final/planos/plano-10.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-10-mini.webp" alt="Plano 10: zapato" loading="lazy" width="368" height="520"></a><span class="mono">10 · Zapato</span></li>
+                <li><a href="img/tp-final/planos/plano-11.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-11-mini.webp" alt="Plano 11: seeger y espárrago" loading="lazy" width="368" height="520"></a><span class="mono">11 · Seeger y espárrago</span></li>
+                <li><a href="img/tp-final/planos/plano-12.webp" data-w="2481" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-12-mini.webp" alt="Plano 12: brazo" loading="lazy" width="520" height="368"></a><span class="mono">12 · Brazo</span></li>
+                <li><a href="img/tp-final/planos/plano-13.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-13-mini.webp" alt="Plano 13: tapa de hombro" loading="lazy" width="368" height="520"></a><span class="mono">13 · Tapa de hombro</span></li>
+                <li><a href="img/tp-final/planos/plano-14.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-14-mini.webp" alt="Plano 14: tuerca autofrenante" loading="lazy" width="368" height="520"></a><span class="mono">14 · Tuerca autofrenante</span></li>
+                <li><a href="img/tp-final/planos/plano-15.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-15-mini.webp" alt="Plano 15: cuerpo" loading="lazy" width="368" height="520"></a><span class="mono">15 · Cuerpo</span></li>
+                <li><a href="img/tp-final/planos/plano-16.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-16-mini.webp" alt="Plano 16: short" loading="lazy" width="368" height="520"></a><span class="mono">16 · Short</span></li>
+                <li><a href="img/tp-final/planos/plano-17.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-17-mini.webp" alt="Plano 17: eje roscado" loading="lazy" width="368" height="520"></a><span class="mono">17 · Eje roscado</span></li>
+                <li><a href="img/tp-final/planos/plano-18.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-18-mini.webp" alt="Plano 18: boca" loading="lazy" width="368" height="520"></a><span class="mono">18 · Boca</span></li>
+                <li><a href="img/tp-final/planos/plano-19.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-19-mini.webp" alt="Plano 19: ojos" loading="lazy" width="368" height="520"></a><span class="mono">19 · Ojos</span></li>
+                <li><a href="img/tp-final/planos/plano-20.webp" data-w="1241" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-20-mini.webp" alt="Plano 20: nariz" loading="lazy" width="368" height="520"></a><span class="mono">20 · Nariz</span></li>
+                <li><a href="img/tp-final/planos/plano-21.webp" data-w="2481" data-h="1754" target="_blank" rel="noopener"><img src="img/tp-final/planos/plano-21-mini.webp" alt="Plano 21: cabeza" loading="lazy" width="520" height="368"></a><span class="mono">21 · Cabeza</span></li>
               </ul>
             </section>
           </div>
@@ -903,12 +918,12 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         <div class="pcard__more" hidden><p>Serie de pósters 50×70. En proceso.</p></div>
       </article>
       -->
-      <article class="pcard pcard--wide" data-open-lc tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Late Call, mi marca de ropa">
+      <article class="pcard pcard--wide" data-open-lc data-slug="late-call" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Late Call, mi marca de ropa">
         <div class="pcard__img logo"><img src="img/lc/wordmark.webp" alt="Logo Late Call®" loading="lazy" width="900" height="167"></div>
         <div class="pcard__meta mono"><span>05</span><span>Identidad · 2024—2025</span></div>
         <h3 class="pcard__title">Late Call<sup>®</sup> <em>mi marca de ropa</em></h3>
       </article>
-      <article class="pcard pcard--wide" data-open data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=UUQptSMzYRhGgYEeAe3xf56A" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: The Blueprint Lab, canal de YouTube">
+      <article class="pcard pcard--wide" data-open data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=UUQptSMzYRhGgYEeAe3xf56A" data-slug="blueprint-lab" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: The Blueprint Lab, canal de YouTube">
         <div class="pcard__img type"><span class="type__t">The Blueprint Lab</span><span class="mono">YouTube · TikTok</span></div>
         <div class="pcard__meta mono"><span>06</span><span>Contenido · desde 2026</span></div>
         <h3 class="pcard__title">The Blueprint Lab</h3>
@@ -925,7 +940,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
           <a class="btn" href="https://www.youtube.com/@TheBlueprintLabb" target="_blank" rel="noopener">Ver el canal ↗</a>
         </div>
       </article>
-      <article class="pcard" data-open tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: DOBLET, ahorrar con amigos">
+      <article class="pcard" data-open data-slug="doblet" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: DOBLET, ahorrar con amigos">
         <div class="pcard__img type"><span class="type__t">DOBLET</span><span class="mono">App web · Asistente de IA · Ahorro</span></div>
         <div class="pcard__meta mono"><span>07</span><span>Digital · 2026</span></div>
         <h3 class="pcard__title">DOBLET <em>ahorrar con amigos</em></h3>
@@ -1036,7 +1051,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
   <div class="sheet__panel">
     <div class="sheet__bar">
       <span class="mono" id="sheetTitle">—</span>
-      <button class="sheet__close mono" id="sheetClose">Cerrar <i>✕</i></button>
+      <div class="sheet__acts"><button class="sheet__link mono" type="button" id="sheetLink">Copiar link</button><button class="sheet__close mono" id="sheetClose">Cerrar <i>✕</i></button></div>
     </div>
     <div class="sheet__body" id="sheetBody"></div>
   </div>
@@ -1362,35 +1377,103 @@ const projectDetail = card => {
   wrap.append(media, info);
   return { node: wrap, title };
 };
-const openSheet = (src, kind, desde = src) => {   /* desde: el elemento del que se expande la ventana */
+let slug = '';   /* proyecto abierto ahora */
+const openSheet = (src, kind, desde = src, quick = reduce) => {   /* desde: el elemento del que se expande la ventana */
   if (opened) return;
+  slug = src.dataset.slug;
   from = desde; opened = kind;
   if (kind === 'lc') { lcDetail.hidden = false; sbody.appendChild(lcDetail); stitle.textContent = 'Late Call® · Archivo de marca'; }
   else { const p = projectDetail(src); sbody.appendChild(p.node); stitle.textContent = p.title; if (p.story) caseFx(p.node); }
+  zoomables();
+  linkBtn.textContent = 'Copiar link'; linkBtn.classList.remove('ok');
   sheet.hidden = false; sbody.scrollTop = 0;
   root.classList.add('sheet-open'); backdrop(true);
-  if (!reduce) panel.animate([{ clipPath: rectClip(desde) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 760, easing: 'cubic-bezier(.16,1,.3,1)' });
+  if (!quick) panel.animate([{ clipPath: rectClip(desde) }, { clipPath: 'inset(0px 0px 0px 0px round 0px)' }], { duration: 760, easing: 'cubic-bezier(.16,1,.3,1)' });
   sbody.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduce ? 1 : 500, delay: reduce ? 0 : 180, fill: 'backwards' });
   $('#sheetClose').focus({ preventScroll: true });
 };
+let closing = false;
 const closeSheet = () => {
-  if (!opened) return;
+  if (!opened || closing) return;
+  closing = true;
   const done = () => {
     sheet.hidden = true; root.classList.remove('sheet-open'); backdrop(false);
     if (opened === 'lc') { lcDetail.hidden = true; lcHome.appendChild(lcDetail); } else { sbody.innerHTML = ''; caseTimers.forEach(clearInterval); caseTimers = []; }
-    opened = null; from.focus({ preventScroll: true });
+    opened = null; closing = false; slug = ''; from.focus({ preventScroll: true });
+    syncSheet();
   };
   if (reduce) return done();
   panel.animate([{ clipPath: 'inset(0px 0px 0px 0px round 0px)' }, { clipPath: rectClip(from) }], { duration: 560, easing: 'cubic-bezier(.7,0,.2,1)' }).onfinish = done;
 };
 $$('[data-open],[data-open-lc]').forEach(c => {
-  const go = () => openSheet(c, c.hasAttribute('data-open-lc') ? 'lc' : 'p');
+  const go = () => goProject(c.dataset.slug);
   c.addEventListener('click', go);
   c.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
 });
-$('#filmOpen').addEventListener('click', e => openSheet($('#cardLinterna'), 'p', e.currentTarget));
-$('#sheetClose').addEventListener('click', closeSheet);
-addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+$('#filmOpen').addEventListener('click', () => goProject('linterna'));
+$('#sheetClose').addEventListener('click', () => leaveProject());
+addEventListener('keydown', e => { if (e.key === 'Escape' && !e.defaultPrevented && !pswp) leaveProject(); });
+
+/* UN LINK POR PROYECTO: abrir uno deja #jarra, #umbra… en la dirección, y "atrás" lo cierra.
+   Para compartir se usa /jarra/, /umbra/… (carpetas con la vista previa de cada proyecto) */
+const cardOf = s => $$('[data-slug]').find(c => c.dataset.slug === s);
+const inUrl = () => { const s = location.hash.slice(1); return cardOf(s) ? s : ''; };
+function syncSheet(quick) {
+  const s = inUrl();
+  if (s === slug || closing) return;
+  if (opened) return closeSheet();   /* al terminar de cerrarse vuelve a mirar la dirección */
+  const c = cardOf(s);
+  openSheet(c, c.hasAttribute('data-open-lc') ? 'lc' : 'p', s === 'linterna' ? $('#filmOpen') : c, quick || reduce);
+}
+const goProject = s => { if (opened) return; history.pushState({ project: 1 }, '', '#' + s); syncSheet(); };
+const leaveProject = () => {
+  if (!opened || closing) return;
+  if (history.state && history.state.project) history.back();
+  else { history.replaceState(null, '', location.pathname + location.search); syncSheet(); }
+};
+addEventListener('popstate', () => { if (pswp) { pswp.close(); if (inUrl() === slug) return; } syncSheet(); });
+const linkBtn = $('#sheetLink');
+linkBtn.addEventListener('click', async () => {
+  const url = `${location.origin}/${slug}/`;
+  try { await navigator.clipboard.writeText(url); linkBtn.textContent = 'Link copiado'; linkBtn.classList.add('ok'); setTimeout(() => { linkBtn.textContent = 'Copiar link'; linkBtn.classList.remove('ok'); }, 2000); }
+  catch (e) { prompt('Copiá el link:', url); }
+});
+
+/* ZOOM: planos, láminas y fotos se abren acá mismo (js/photoswipe/, se carga recién al tocar una) */
+let pswp = null, pswpLoading = false;
+const ZOOM = '.cs__plans a, .cs__sheet a, .cs__photo img, .lcp img';
+function zoomables() {
+  $$(ZOOM, sbody).forEach(el => { el.classList.add('zoomable'); if (el.tagName === 'IMG') { el.tabIndex = 0; el.setAttribute('role', 'button'); } });
+}
+const openZoom = async el => {
+  if (pswp || pswpLoading) return;
+  pswpLoading = true;
+  const set = el.closest('.cs__plans, .lc__photos');
+  const list = $$(ZOOM, set || sbody).filter(x => set || !x.closest('.cs__plans, .lc__photos'));
+  const items = list.map(x => {
+    const img = x.tagName === 'IMG' ? x : $('img', x), cap = $('.mono', x.closest('li, figure'));
+    return { src: x.href || img.getAttribute('src'), width: +(x.dataset.w || img.getAttribute('width')), height: +(x.dataset.h || img.getAttribute('height')),
+      msrc: img.currentSrc || img.src, alt: img.alt, element: x, txt: x.closest('.cs__plans') ? cap.textContent : x.closest('.lcp') ? cap.lastElementChild.textContent : img.alt };
+  });
+  try {
+    if (!$('#pswpCss')) await new Promise((ok, no) => { const l = document.createElement('link'); l.id = 'pswpCss'; l.rel = 'stylesheet'; l.href = 'js/photoswipe/photoswipe.css'; l.onload = ok; l.onerror = () => { l.remove(); no(); }; document.head.prepend(l); });
+    const { default: PhotoSwipe } = await import('./js/photoswipe/photoswipe.esm.min.js');
+    if (!opened || closing) return;
+    pswp = new PhotoSwipe({ dataSource: items, index: list.indexOf(el), bgOpacity: 1, loop: false, showHideAnimationType: reduce ? 'none' : 'fade', returnFocus: false,
+      paddingFn: v => ({ top: 60, bottom: 64, left: v.x > 700 ? 70 : 12, right: v.x > 700 ? 70 : 12 }), wheelToZoom: true,
+      closeTitle: 'Cerrar', zoomTitle: 'Acercar', arrowPrevTitle: 'Anterior', arrowNextTitle: 'Siguiente', errorMsg: 'No se pudo cargar la imagen' });
+    pswp.on('uiRegister', () => pswp.ui.registerElement({ name: 'txt', className: 'pswp__txt mono', appendTo: 'root', order: 9, onInit: (n, p) => p.on('change', () => { n.textContent = p.currSlide.data.txt; }) }));
+    pswp.on('destroy', () => { const i = pswp.currIndex; pswp = null; if (history.state && history.state.zoom) history.back(); if (opened && !closing) list[i].focus({ preventScroll: true }); });
+    history.pushState({ zoom: 1, project: history.state && history.state.project }, '');
+    pswp.init();
+  } catch (e) { pswp = null; open(items[list.indexOf(el)].src, '_blank'); }
+  finally { pswpLoading = false; }
+};
+sbody.addEventListener('click', e => { const el = e.target.closest(ZOOM); if (!el || e.metaKey || e.ctrlKey) return; e.preventDefault(); openZoom(el); });
+sbody.addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('img.zoomable')) { e.preventDefault(); openZoom(e.target); } });
+
+/* si entran con el link de un proyecto, se abre directo y al cerrarlo quedan en Trabajos */
+if (inUrl()) { history.replaceState(null, ''); $('#grilla').scrollIntoView({ behavior: 'instant' }); syncSheet(true); }
 
 /* LATE CALL: rastro de fotos que sigue al mouse en la portada del archivo */
 const lcHero = $('.sheet__hero', lcDetail);
