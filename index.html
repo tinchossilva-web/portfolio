@@ -302,16 +302,19 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
 .pcard__img.type{display:grid;align-content:space-between;padding:20px;background:#0b0b0b;color:#f1f0ec}
 .pcard__img.type .mono{color:#8b8a86}
 .type__t{font-weight:900;font-size:clamp(28px,2.6vw,40px);line-height:.92;letter-spacing:-.05em;text-transform:uppercase}
-/* portada con texto e ilustración: en blanco y negro, toma color al pasar el mouse y adentro de la ficha */
+/* portada con texto y un dibujo plano: blanco, toma color al pasar el mouse */
 .pcard__img.type--art{grid-template-rows:auto minmax(0,1fr) auto;align-content:stretch;gap:14px;background:radial-gradient(circle at 50% 52%,#343434,#0b0b0b 74%)}
-.pcard__img.type--art img{width:100%;height:100%;min-height:0;object-fit:contain;filter:grayscale(1) contrast(1.12) brightness(1.12);transition:transform 1s var(--ease),filter .6s var(--soft)}
-.pcard__img.type--luz{background:#0b0b0b}
-.pcard__img.type--luz img{mix-blend-mode:screen;filter:grayscale(1) contrast(1.1) brightness(1.35)}
-.pcard__img.type--art.pdet__media img,.pcard:focus-visible .pcard__img.type--art img{filter:none}
-@media (hover:hover){.pcard:hover .pcard__img.type--art img{filter:none}}
-.type--yt svg{align-self:center;justify-self:center;width:62%;max-height:100%;fill:#f1f0ec;transition:transform 1s var(--ease),fill .6s var(--soft)}
-.pcard:focus-visible .type--yt svg{fill:#f00}
-@media (hover:hover){.pcard:hover .type--yt svg{fill:#f00;transform:scale(1.04)}}
+.type--art svg{align-self:center;justify-self:center;width:62%;height:auto;max-height:100%;color:#f1f0ec;transition:transform 1s var(--ease)}
+.type--bob svg,.type--au svg{width:56%}
+.type--art svg,.type--art .au{transition:transform 1s var(--ease),color .6s var(--soft)}
+.pcard:focus-visible .type--yt svg{color:#f00}
+.pcard:focus-visible .type--bob svg{color:#f6cf1f}
+@media (hover:hover){
+  .pcard:hover .type--art svg{transform:scale(1.04)}
+  .pcard:hover .type--yt svg{color:#f00}
+  .pcard:hover .type--bob svg{color:#f6cf1f}
+  .pcard:hover .au:nth-child(1){color:#b79bff}.pcard:hover .au:nth-child(2){color:#7db4ff}.pcard:hover .au:nth-child(3){color:#ff8fb8}
+}
 .pcard__img.logo{display:grid;place-items:center;background:#f1f0ec}
 .work__grid .pcard__img.logo img{width:72%;height:auto;object-fit:contain}
 .pcard:hover .pcard__img.logo img{transform:scale(1.03)}
@@ -867,7 +870,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         </div>
       </article>
       <article class="pcard" data-open data-slug="bob-esponja" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: Bob Esponja de metal, documentación técnica">
-        <div class="pcard__img type type--art"><span class="type__t">Bob Esponja</span><img src="img/tp-final/portada-cara.webp" alt="Cara de la maqueta de Bob Esponja" loading="lazy" width="900" height="869"><span class="mono">Muñeco articulado · Metal · 21 planos</span></div>
+        <div class="pcard__img type type--art type--bob"><span class="type__t">Bob Esponja</span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="1" y="1" width="22" height="22" rx="2.4" fill="currentColor"/><g fill="none" stroke="#161616" stroke-width=".75" stroke-linecap="round" stroke-linejoin="round"><circle cx="8.45" cy="9.2" r="3.45"/><circle cx="15.55" cy="9.2" r="3.45"/><path d="M5.4 14.6c2.4 4 10.8 4 13.2 0M9.7 17.3v2h2v-1.75M12.3 17.55v1.75h2v-2"/></g><g fill="#161616"><circle cx="9.3" cy="9.2" r="1.25"/><circle cx="14.7" cy="9.2" r="1.25"/><circle cx="4" cy="4.2" r="1.1"/><circle cx="19.9" cy="19.6" r="1.3"/></g></svg><span class="mono">Muñeco articulado · Metal · 21 planos</span></div>
         <div class="pcard__meta mono"><span>04</span><span>Técnico · 2026</span></div>
         <h3 class="pcard__title">Bob Esponja <em>de metal</em></h3>
         <div class="pcard__story" hidden data-lead="Un muñeco articulado rediseñado en metal, con cada pieza pensada para un proceso real y 21 planos que lo explican.">
@@ -955,7 +958,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         <h3 class="pcard__title">Late Call<sup>®</sup> <em>mi marca de ropa</em></h3>
       </article>
       <article class="pcard pcard--wide" data-open data-embed="https://www.youtube-nocookie.com/embed/videoseries?list=UUQptSMzYRhGgYEeAe3xf56A" data-slug="blueprint-lab" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: The Blueprint Lab, canal de YouTube">
-        <div class="pcard__img type type--art type--yt"><span class="type__t">The Blueprint Lab</span><svg viewBox="0 3 24 18" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="mono">YouTube · TikTok</span></div>
+        <div class="pcard__img type type--art type--yt"><span class="type__t">The Blueprint Lab</span><svg viewBox="0 3 24 18" aria-hidden="true"><path fill="currentColor" d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg><span class="mono">YouTube · TikTok</span></div>
         <div class="pcard__meta mono"><span>06</span><span>Contenido · desde 2026</span></div>
         <h3 class="pcard__title">The Blueprint Lab</h3>
         <div class="pcard__more" hidden>
@@ -972,7 +975,7 @@ section{position:relative;padding:clamp(80px,12vh,140px) var(--pad)}
         </div>
       </article>
       <article class="pcard" data-open data-slug="doblet" tabindex="0" role="button" aria-haspopup="dialog" aria-label="Abrir proyecto: DOBLET, ahorrar con amigos">
-        <div class="pcard__img type type--art type--luz"><span class="type__t">DOBLET</span><img src="img/doblet/portada-auras.webp" alt="Tres auras de DOBLET: un mago, un cocinero y un rey" loading="lazy" width="1000" height="1080"><span class="mono">App web · Asistente de IA · Ahorro</span></div>
+        <div class="pcard__img type type--art type--au"><span class="type__t">DOBLET</span><svg aria-hidden="true" viewBox="0 0 24 24"><g class="au"><path fill="none" stroke="currentColor" stroke-width=".34" d="M17.38 6.40L17.44 6.88L17.42 7.36L17.32 7.83L17.14 8.27L16.89 8.68L16.59 9.05L16.26 9.38L15.91 9.68L15.56 9.96L15.20 10.22L14.84 10.46L14.47 10.68L14.09 10.88L13.69 11.05L13.28 11.18L12.86 11.27L12.43 11.31L12.00 11.31L11.57 11.28L11.15 11.22L10.73 11.14L10.31 11.05L9.88 10.95L9.44 10.83L9.01 10.67L8.58 10.48L8.16 10.24L7.79 9.93L7.47 9.57L7.22 9.16L7.05 8.71L6.96 8.23L6.95 7.75L6.99 7.28L7.07 6.83L7.18 6.40L7.28 5.99L7.38 5.59L7.47 5.19L7.55 4.78L7.64 4.37L7.76 3.95L7.90 3.53L8.10 3.13L8.35 2.75L8.65 2.41L8.99 2.10L9.37 1.85L9.78 1.64L10.20 1.47L10.64 1.33L11.09 1.23L11.54 1.15L12.00 1.11L12.46 1.12L12.92 1.18L13.37 1.29L13.80 1.47L14.19 1.70L14.54 1.99L14.86 2.32L15.13 2.67L15.38 3.02L15.60 3.38L15.82 3.72L16.05 4.06L16.29 4.40L16.55 4.75L16.80 5.11L17.03 5.51L17.23 5.94Z"/><circle cx="12" cy="6.4" r="3.9" fill="currentColor"/><g fill="#161616"><circle cx="10.79" cy="5.91" r="0.50"/><circle cx="13.21" cy="5.91" r="0.50"/></g><path d="M11.01 7.39q0.99 0.90 1.98 0" fill="none" stroke="#161616" stroke-width="0.45" stroke-linecap="round"/></g><g class="au"><path fill="none" stroke="currentColor" stroke-width=".34" d="M11.34 16.70L11.28 17.14L11.20 17.58L11.09 18.01L10.94 18.43L10.76 18.83L10.53 19.20L10.27 19.55L9.97 19.86L9.64 20.14L9.30 20.40L8.96 20.63L8.60 20.86L8.25 21.09L7.88 21.32L7.50 21.54L7.09 21.76L6.66 21.95L6.20 22.09L5.72 22.16L5.24 22.16L4.76 22.07L4.31 21.89L3.90 21.63L3.54 21.31L3.23 20.95L2.96 20.56L2.72 20.18L2.50 19.80L2.29 19.43L2.09 19.07L1.88 18.71L1.68 18.35L1.49 17.96L1.33 17.56L1.21 17.14L1.14 16.70L1.12 16.26L1.15 15.81L1.24 15.37L1.36 14.94L1.51 14.52L1.70 14.10L1.91 13.70L2.15 13.31L2.43 12.93L2.75 12.58L3.10 12.28L3.50 12.03L3.94 11.84L4.39 11.73L4.86 11.69L5.32 11.71L5.77 11.79L6.20 11.89L6.61 12.00L7.01 12.11L7.40 12.21L7.80 12.30L8.21 12.38L8.64 12.47L9.08 12.59L9.51 12.75L9.93 12.97L10.32 13.25L10.65 13.58L10.92 13.97L11.12 14.40L11.26 14.86L11.34 15.32L11.37 15.79L11.37 16.25Z"/><circle cx="6.2" cy="16.7" r="3.9" fill="currentColor"/><g fill="#161616"><circle cx="4.99" cy="16.20" r="0.50"/><circle cx="7.42" cy="16.20" r="0.50"/></g><path d="M5.21 17.69q0.99 0.90 1.98 0" fill="none" stroke="#161616" stroke-width="0.45" stroke-linecap="round"/></g><g class="au"><path fill="none" stroke="currentColor" stroke-width=".34" d="M22.66 16.70L22.57 17.12L22.47 17.52L22.36 17.92L22.26 18.32L22.16 18.73L22.05 19.16L21.93 19.59L21.77 20.03L21.56 20.46L21.29 20.86L20.96 21.22L20.58 21.51L20.14 21.72L19.67 21.85L19.19 21.90L18.71 21.88L18.25 21.82L17.80 21.73L17.37 21.61L16.95 21.49L16.55 21.37L16.15 21.24L15.75 21.10L15.35 20.93L14.97 20.74L14.61 20.50L14.27 20.23L13.97 19.91L13.70 19.57L13.45 19.21L13.23 18.83L13.04 18.43L12.86 18.02L12.70 17.60L12.56 17.16L12.46 16.70L12.41 16.23L12.43 15.75L12.51 15.28L12.68 14.83L12.91 14.42L13.22 14.06L13.57 13.74L13.96 13.47L14.35 13.25L14.74 13.05L15.11 12.86L15.48 12.67L15.83 12.47L16.18 12.26L16.55 12.05L16.94 11.84L17.36 11.66L17.80 11.53L18.26 11.45L18.73 11.45L19.19 11.52L19.63 11.66L20.06 11.86L20.45 12.10L20.82 12.38L21.17 12.69L21.49 13.01L21.78 13.36L22.05 13.72L22.29 14.11L22.48 14.52L22.62 14.94L22.71 15.38L22.74 15.83L22.73 16.27Z"/><circle cx="17.8" cy="16.7" r="3.9" fill="currentColor"/><g fill="#161616"><circle cx="16.59" cy="16.20" r="0.50"/><circle cx="19.02" cy="16.20" r="0.50"/></g><path d="M16.81 17.69q0.99 0.90 1.98 0" fill="none" stroke="#161616" stroke-width="0.45" stroke-linecap="round"/></g></svg><span class="mono">App web · Asistente de IA · Ahorro</span></div>
         <div class="pcard__meta mono"><span>07</span><span>Digital · 2026</span></div>
         <h3 class="pcard__title">DOBLET <em>ahorrar con amigos</em></h3>
         <div class="pcard__story" hidden data-lead="Una app con un asistente de IA: le contás lo que gastás, él hace las cuentas y se arma una competencia entre amigos.">
